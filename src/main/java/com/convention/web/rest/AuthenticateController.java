@@ -3,6 +3,7 @@ package com.convention.web.rest;
 import static com.convention.security.SecurityUtils.AUTHORITIES_KEY;
 import static com.convention.security.SecurityUtils.JWT_ALGORITHM;
 
+import com.convention.service.TentativesConnexionService;
 import com.convention.web.rest.vm.LoginVM;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.Valid;
@@ -46,7 +47,17 @@ public class AuthenticateController {
 
     private final AuthenticationManagerBuilder authenticationManagerBuilder;
 
-    public AuthenticateController(JwtEncoder jwtEncoder, AuthenticationManagerBuilder authenticationManagerBuilder) {
+    private final TentativesConnexionService tentatives;
+    private final com.convention.service.JournalAuditService journal;
+
+    public AuthenticateController(
+        JwtEncoder jwtEncoder,
+        AuthenticationManagerBuilder authenticationManagerBuilder,
+        TentativesConnexionService tentatives,
+        com.convention.service.JournalAuditService journal
+    ) {
+        this.tentatives = tentatives;
+        this.journal = journal;
         this.jwtEncoder = jwtEncoder;
         this.authenticationManagerBuilder = authenticationManagerBuilder;
     }
@@ -58,7 +69,31 @@ public class AuthenticateController {
             loginVM.getPassword()
         );
 
-        Authentication authentication = authenticationManagerBuilder.getObject().authenticate(authenticationToken);
+        long reste = tentatives.minutesVerrouillage(loginVM.getUsername());
+        if (reste > 0) {
+            throw new com.convention.web.rest.errors.BadRequestAlertException(
+                "Compte verrouillé après plusieurs échecs ; réessayez dans " + reste + " min",
+                "authentification",
+                "auth.verrouille",
+                java.util.Map.of("minutes", String.valueOf(reste))
+            );
+        }
+        Authentication authentication;
+        try {
+            authentication = authenticationManagerBuilder.getObject().authenticate(authenticationToken);
+        } catch (org.springframework.security.core.AuthenticationException ex) {
+            if (tentatives.echec(loginVM.getUsername())) {
+                journal.tracer(
+                    "CONNEXION",
+                    null,
+                    loginVM.getUsername(),
+                    "VERROUILLAGE",
+                    TentativesConnexionService.MAX_ECHECS + " échecs consécutifs"
+                );
+            }
+            throw ex;
+        }
+        tentatives.succes(loginVM.getUsername());
         SecurityContextHolder.getContext().setAuthentication(authentication);
         String jwt = this.createToken(authentication, loginVM.isRememberMe());
         HttpHeaders httpHeaders = new HttpHeaders();

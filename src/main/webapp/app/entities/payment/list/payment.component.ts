@@ -1,4 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { AccountService } from 'app/core/auth/account.service';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -7,10 +9,13 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 @Component({
   selector: 'jhi-payment',
   templateUrl: './payment.component.html',
-  imports: [CommonModule, FontAwesomeModule],
+  imports: [CommonModule, FontAwesomeModule, TranslateModule],
 })
 export class PaymentComponent implements OnInit {
+  protected readonly compte = inject(AccountService);
   payments: any[] = [];
+
+  private readonly translateSvc = inject(TranslateService);
 
   constructor(
     private http: HttpClient,
@@ -40,7 +45,7 @@ export class PaymentComponent implements OnInit {
   }
 
   deletePayment(id: number): void {
-    if (confirm('Êtes-vous sûr de vouloir supprimer ce paiement ?')) {
+    if (confirm(this.translateSvc.instant('messages.confirmSupprPaiement') as string)) {
       this.http.delete(`/api/payments/${id}`).subscribe(() => {
         this.loadPayments();
       });

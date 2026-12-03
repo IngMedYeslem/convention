@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Historique des suspensions : cause (CLIENT = mois facturés, AGENCE = mois non facturés), dates, auteurs. -->
+    <changeSet id="20261124000001-1" author="convention">
+        <createTable tableName="suspension_convention">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="cause" type="varchar(20)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="motif" type="varchar(500)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_debut" type="date">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_fin" type="date"/>
+            <column name="suspendu_par" type="varchar(50)"/>
+            <column name="reactive_par" type="varchar(50)"/>
+            <column name="date_creation" type="${datetimeType}"/>
+            <column name="convention_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="20261124000001-2" author="convention">
+        <addForeignKeyConstraint
+            baseColumnNames="convention_id"
+            baseTableName="suspension_convention"
+            constraintName="fk_suspension_convention_id"
+            referencedColumnNames="id"
+            referencedTableName="convention"/>
+    </changeSet>
+
+</databaseChangeLog>

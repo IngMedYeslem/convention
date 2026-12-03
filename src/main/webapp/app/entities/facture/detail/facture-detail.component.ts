@@ -5,6 +5,7 @@ import SharedModule from 'app/shared/shared.module';
 import { FormatMediumDatePipe, FormatMediumDatetimePipe } from 'app/shared/date';
 import { DataUtils } from 'app/core/util/data-util.service';
 import { IFacture } from '../facture.model';
+import { AccountService } from 'app/core/auth/account.service';
 
 @Component({
   selector: 'jhi-facture-detail',
@@ -15,6 +16,7 @@ export class FactureDetailComponent {
   facture = input<IFacture | null>(null);
 
   protected dataUtils = inject(DataUtils);
+  protected readonly accountService = inject(AccountService);
 
   byteSize(base64String: string): string {
     return this.dataUtils.byteSize(base64String);

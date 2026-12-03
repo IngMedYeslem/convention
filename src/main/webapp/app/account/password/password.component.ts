@@ -16,17 +16,18 @@ import PasswordStrengthBarComponent from './password-strength-bar/password-stren
 export default class PasswordComponent implements OnInit {
   doNotMatch = signal(false);
   error = signal(false);
+  erreurServeur = signal<string | null>(null);
   success = signal(false);
   account?: Signal<Account | undefined | null>;
   passwordForm = new FormGroup({
     currentPassword: new FormControl('', { nonNullable: true, validators: Validators.required }),
     newPassword: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.minLength(4), Validators.maxLength(50)],
+      validators: [Validators.required, Validators.minLength(10), Validators.maxLength(100)],
     }),
     confirmPassword: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.minLength(4), Validators.maxLength(50)],
+      validators: [Validators.required, Validators.minLength(10), Validators.maxLength(100)],
     }),
   });
 
@@ -41,6 +42,7 @@ export default class PasswordComponent implements OnInit {
 
   changePassword(): void {
     this.error.set(false);
+    this.erreurServeur.set(null);
     this.success.set(false);
     this.doNotMatch.set(false);
 
@@ -49,8 +51,16 @@ export default class PasswordComponent implements OnInit {
       this.doNotMatch.set(true);
     } else {
       this.passwordService.save(newPassword, currentPassword).subscribe({
-        next: () => this.success.set(true),
-        error: () => this.error.set(true),
+        next: () => {
+          this.success.set(true);
+          // recharge le compte : le mot de passe n'est plus provisoire
+          this.accountService.identity(true).subscribe();
+        },
+        error: err => {
+          this.error.set(true);
+          const cle = err?.error?.message as string | undefined;
+          this.erreurServeur.set(cle?.startsWith('error.') ? cle : null);
+        },
       });
     }
   }

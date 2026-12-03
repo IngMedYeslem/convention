@@ -30,10 +30,6 @@ public class AdminUserDTO implements Serializable {
     @Size(max = 50)
     private String lastName;
 
-    @Email
-    @Size(min = 5, max = 254)
-    private String email;
-
     @Size(max = 256)
     private String imageUrl;
 
@@ -58,6 +54,16 @@ public class AdminUserDTO implements Serializable {
 
     private NiveauHierarchique niveauHierarchique;
 
+    private boolean doitChangerMotDePasse;
+
+    public boolean isDoitChangerMotDePasse() {
+        return doitChangerMotDePasse;
+    }
+
+    public void setDoitChangerMotDePasse(boolean doitChangerMotDePasse) {
+        this.doitChangerMotDePasse = doitChangerMotDePasse;
+    }
+
     public AdminUserDTO() {
         // Empty constructor needed for Jackson.
     }
@@ -67,7 +73,6 @@ public class AdminUserDTO implements Serializable {
         this.login = user.getLogin();
         this.firstName = user.getFirstName();
         this.lastName = user.getLastName();
-        this.email = user.getEmail();
         this.activated = user.isActivated();
         this.imageUrl = user.getImageUrl();
         this.langKey = user.getLangKey();
@@ -76,6 +81,7 @@ public class AdminUserDTO implements Serializable {
         this.lastModifiedBy = user.getLastModifiedBy();
         this.lastModifiedDate = user.getLastModifiedDate();
         this.authorities = user.getAuthorities().stream().map(Authority::getName).collect(Collectors.toSet());
+        this.doitChangerMotDePasse = user.isDoitChangerMotDePasse();
         if (user.getUniteOrg() != null) {
             this.uniteOrgId = user.getUniteOrg().getId();
             this.uniteOrgNom = user.getUniteOrg().getNom();
@@ -113,14 +119,6 @@ public class AdminUserDTO implements Serializable {
 
     public void setLastName(String lastName) {
         this.lastName = lastName;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
     }
 
     public String getImageUrl() {
@@ -218,7 +216,6 @@ public class AdminUserDTO implements Serializable {
             "login='" + login + '\'' +
             ", firstName='" + firstName + '\'' +
             ", lastName='" + lastName + '\'' +
-            ", email='" + email + '\'' +
             ", imageUrl='" + imageUrl + '\'' +
             ", activated=" + activated +
             ", langKey='" + langKey + '\'' +

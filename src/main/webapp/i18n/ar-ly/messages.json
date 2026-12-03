@@ -1,0 +1,14 @@
+{
+  "messages": {
+    "motifRejet": "سبب الرفض (اختياري):",
+    "erreurPdf": "حدث خطأ أثناء تحميل ملف PDF.",
+    "confirmReset": "إعادة تعيين كلمة مرور «{{ login }}» إلى «1234»؟",
+    "resetFait": "كلمة المرور المؤقتة لـ«{{ login }}»: {{ pwd }}\nسلّموها للمعني شخصيًا؛ وسيُطلب منه تغييرها عند أول دخول.",
+    "confirmSupprDocument": "حذف هذه الوثيقة؟",
+    "confirmSupprPaiement": "هل أنت متأكد من حذف هذه الدفعة؟",
+    "confirmSupprAvenant": "حذف هذا الملحق؟",
+    "confirmSupprUnite": "حذف الوحدة «{{ nom }}»؟",
+    "erreurSuppression": "حدث خطأ أثناء الحذف.",
+    "erreurSauvegarde": "حدث خطأ أثناء الحفظ."
+  }
+}

@@ -4,12 +4,17 @@ import { Pipe, PipeTransform } from '@angular/core';
   name: 'findLanguageFromKey',
 })
 export default class FindLanguageFromKeyPipe implements PipeTransform {
-  private readonly languages: Record<string, { name: string; rtl?: boolean }> = {
+  private readonly languages: Partial<Record<string, { name: string; rtl?: boolean }>> = {
     fr: { name: 'Français' },
+    'ar-ly': { name: 'العربية', rtl: true },
     // jhipster-needle-i18n-language-key-pipe - JHipster will add/remove languages in this object
   };
 
   transform(lang: string): string {
-    return this.languages[lang].name;
+    return this.languages[lang]?.name ?? lang;
+  }
+
+  isRTL(lang: string): boolean {
+    return Boolean(this.languages[lang]?.rtl);
   }
 }

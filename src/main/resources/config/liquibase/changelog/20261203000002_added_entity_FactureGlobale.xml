@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!--
+        Facture globale (récapitulative) : regroupe plusieurs factures d'une même convention en un seul document
+        envoyé au client. Les factures d'origine restent inchangées (le contrôle de facturation ne change pas).
+    -->
+    <changeSet id="20261203000002-1" author="convention">
+        <createTable tableName="facture_globale">
+            <column name="id" type="bigint" autoIncrement="true"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="reference" type="varchar(30)"><constraints nullable="false" unique="true" uniqueConstraintName="ux_facture_globale_reference"/></column>
+            <column name="date_facture" type="date"><constraints nullable="false"/></column>
+            <column name="statut" type="varchar(20)"><constraints nullable="false"/></column>
+            <column name="montant_ht" type="decimal(21,2)"/>
+            <column name="montant_tva" type="decimal(21,2)"/>
+            <column name="montant_ttc" type="decimal(21,2)"/>
+            <column name="observations" type="varchar(1000)"/>
+            <column name="motif_annulation" type="varchar(500)"/>
+            <column name="date_creation" type="${datetimeType}"/>
+            <column name="client_id" type="bigint"><constraints nullable="false"/></column>
+            <column name="convention_id" type="bigint"><constraints nullable="false"/></column>
+        </createTable>
+        <createTable tableName="facture_globale_facture">
+            <column name="facture_globale_id" type="bigint"><constraints nullable="false"/></column>
+            <column name="facture_id" type="bigint"><constraints nullable="false"/></column>
+        </createTable>
+        <addPrimaryKey tableName="facture_globale_facture" columnNames="facture_globale_id, facture_id"/>
+        <addForeignKeyConstraint baseTableName="facture_globale" baseColumnNames="client_id" constraintName="fk_facture_globale__client_id"
+                                 referencedTableName="client" referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="facture_globale" baseColumnNames="convention_id" constraintName="fk_facture_globale__convention_id"
+                                 referencedTableName="convention" referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="facture_globale_facture" baseColumnNames="facture_globale_id" constraintName="fk_fgf__facture_globale_id"
+                                 referencedTableName="facture_globale" referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="facture_globale_facture" baseColumnNames="facture_id" constraintName="fk_fgf__facture_id"
+                                 referencedTableName="facture" referencedColumnNames="id"/>
+    </changeSet>
+</databaseChangeLog>

@@ -13,6 +13,10 @@ import { IDetailConvention, NewDetailConvention } from 'app/entities/detail-conv
 import { DetailConventionService } from 'app/entities/detail-convention/service/detail-convention.service';
 import { StatutConvention } from 'app/entities/enumerations/statut-convention.model';
 import { PeriodeEcheance } from 'app/entities/enumerations/periode-echeance.model';
+import { CategorieConvention } from 'app/entities/enumerations/categorie-convention.model';
+import { SousTypeMinistere } from 'app/entities/enumerations/sous-type-ministere.model';
+import { BaseAnnuelle } from 'app/entities/enumerations/base-annuelle.model';
+import { TypeConvention } from 'app/entities/enumerations/type-convention.model';
 import { ConventionService } from '../service/convention.service';
 import { IConvention } from '../convention.model';
 import { ConventionFormGroup, ConventionFormService } from './convention-form.service';
@@ -38,6 +42,10 @@ export class ConventionUpdateComponent implements OnInit {
   convention: IConvention | null = null;
   statutConventionValues = Object.keys(StatutConvention);
   periodeEcheanceValues = Object.keys(PeriodeEcheance);
+  categorieConventionValues = Object.keys(CategorieConvention);
+  sousTypeMinistereValues = Object.keys(SousTypeMinistere);
+  baseAnnuelleValues = Object.keys(BaseAnnuelle);
+  typeConventionValues = Object.keys(TypeConvention);
 
   clientsSharedCollection: IClient[] = [];
   lignes: LigneConvention[] = [];
@@ -57,6 +65,56 @@ export class ConventionUpdateComponent implements OnInit {
 
   compareClient = (o1: IClient | null, o2: IClient | null): boolean => this.clientService.compareClient(o1, o2);
 
+  get categorieSelectionnee(): string | null {
+    return this.editForm.get('categorieConvention')?.value ?? null;
+  }
+
+  get estTelecom(): boolean {
+    return this.categorieSelectionnee === 'MENSUEL_CONSOMMATION';
+  }
+
+  get estBanque(): boolean {
+    return this.categorieSelectionnee === 'MONTANT_FIXE_MENSUEL';
+  }
+
+  get estMinistere(): boolean {
+    return this.categorieSelectionnee === 'ANNUEL';
+  }
+
+  /** Total facturé à la signature : moitié du montant partagé + supplément payable à la signature. */
+  get totalSignature(): number {
+    return this.nombre('montantASignature') + this.nombre('montantSupplementSignature');
+  }
+
+  /** Total facturé à la livraison du service : moitié du montant partagé + supplément payable à la livraison. */
+  get totalLivraison(): number {
+    return this.nombre('montantALivraison') + this.nombre('montantSupplementLivraison');
+  }
+
+  private nombre(champ: string): number {
+    const v = Number(this.editForm.get(champ)?.value ?? 0);
+    return Number.isFinite(v) ? v : 0;
+  }
+
+  get sousTypeMinistereSelectionne(): string | null {
+    return this.editForm.get('sousTypeMinistere')?.value ?? null;
+  }
+
+  /** Tranches = moitiés du montant partagé ; tout montant payable en entier va dans les suppléments. */
+  onMontantInitialChange(): void {
+    const montant = Number(this.editForm.get('montantInitial')?.value ?? 0);
+    const moitie = Math.round((montant / 2) * 100) / 100;
+    // la seconde moitié complète l'arrondi (même règle que le serveur)
+    this.editForm.patchValue({
+      montantASignature: moitie,
+      montantALivraison: Math.round((montant - moitie) * 100) / 100,
+    });
+  }
+
+  get categorieClientSelectionne(): string | null {
+    return (this.editForm.get('client')?.value as IClient | null)?.categorieClient ?? null;
+  }
+
   ngOnInit(): void {
     this.activatedRoute.data.subscribe(({ convention }) => {
       this.convention = convention;
@@ -75,7 +133,6 @@ export class ConventionUpdateComponent implements OnInit {
           });
         }
       } else {
-        // Nouvelle convention : SERVICE → forcer BROUILLON
         const niveau = (this.account() as any)?.niveauHierarchique;
         if (niveau === 'SERVICE' || niveau) {
           this.editForm.patchValue({ statut: StatutConvention.BROUILLON });
@@ -84,10 +141,28 @@ export class ConventionUpdateComponent implements OnInit {
 
       this.loadRelationshipsOptions();
 
-      // Pré-remplir depuis les données scannées (router state)
       const scanned = this.router.getCurrentNavigation()?.extras?.state?.['scannedData'] ?? history.state?.scannedData;
       if (scanned && !convention) {
         setTimeout(() => this.prefillFromScanned(scanned), 300);
+      }
+    });
+
+    this.editForm.get('client')?.valueChanges.subscribe(value => {
+      const cat = (value as IClient | null | undefined)?.categorieClient;
+      if (cat === 'ANNUEL') {
+        this.editForm.patchValue({ categorieConvention: CategorieConvention.ANNUEL, periodeEcheance: PeriodeEcheance.ANNUEL });
+      } else if (cat === 'MENSUEL_CONSOMMATION') {
+        this.editForm.patchValue({
+          categorieConvention: CategorieConvention.MENSUEL_CONSOMMATION,
+          periodeEcheance: PeriodeEcheance.MENSUEL,
+        });
+      } else if (cat === 'MONTANT_FIXE_MENSUEL') {
+        this.editForm.patchValue({
+          categorieConvention: CategorieConvention.MONTANT_FIXE_MENSUEL,
+          periodeEcheance: PeriodeEcheance.MENSUEL,
+        });
+      } else {
+        this.editForm.patchValue({ categorieConvention: null, periodeEcheance: null });
       }
     });
   }
@@ -198,6 +273,11 @@ export class ConventionUpdateComponent implements OnInit {
   protected updateForm(convention: IConvention): void {
     this.convention = convention;
     this.conventionFormService.resetForm(this.editForm, convention);
+    // Conventions enregistrées sans les deux moitiés : les afficher calculées (même règle que le serveur).
+    // Les deux tranches sont toujours les moitiés du montant partagé.
+    if (convention.montantInitial != null) {
+      this.onMontantInitialChange();
+    }
 
     this.clientsSharedCollection = this.clientService.addClientToCollectionIfMissing<IClient>(
       this.clientsSharedCollection,

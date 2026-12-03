@@ -7,9 +7,6 @@
         <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined"></fa-icon>
         <span jhiTranslate="userManagement.home.refreshListLabel">Actualiser la liste</span>
       </button>
-      <button class="btn btn-primary jh-create-entity" [routerLink]="['./new']">
-        <fa-icon icon="plus"></fa-icon> <span jhiTranslate="userManagement.home.createLabel">Créer un nouvel utilisateur</span>
-      </button>
     </div>
   </h2>
 
@@ -24,13 +21,12 @@
           <tr jhiSort [(sortState)]="sortState" (sortChange)="transition($event)">
             <th scope="col" jhiSortBy="id"><span jhiTranslate="global.field.id">ID</span> <fa-icon icon="sort"></fa-icon></th>
             <th scope="col" jhiSortBy="login"><span jhiTranslate="userManagement.login">Login</span> <fa-icon icon="sort"></fa-icon></th>
-            <th scope="col" jhiSortBy="email"><span jhiTranslate="userManagement.email">Email</span> <fa-icon icon="sort"></fa-icon></th>
             <th scope="col"></th>
             <th scope="col" jhiSortBy="langKey">
               <span jhiTranslate="userManagement.langKey">Langue</span> <fa-icon icon="sort"></fa-icon>
             </th>
             <th scope="col"><span jhiTranslate="userManagement.profiles">Droits</span></th>
-            <th scope="col">Unité organisationnelle</th>
+            <th scope="col">{{ 'ui.uniteOrganisationnelle' | translate }}</th>
             <th scope="col" jhiSortBy="createdDate">
               <span jhiTranslate="userManagement.createdDate">Créé le</span> <fa-icon icon="sort"></fa-icon>
             </th>
@@ -50,7 +46,6 @@
                 <a [routerLink]="['./', user.login, 'view']">{{ user.id }}</a>
               </td>
               <td>{{ user.login }}</td>
-              <td>{{ user.email }}</td>
               <td>
                 @if (!user.activated) {
                   <button class="btn btn-danger btn-sm" (click)="setActive(user, true)" jhiTranslate="userManagement.deactivated">
@@ -108,6 +103,16 @@
                   >
                     <fa-icon icon="pencil-alt"></fa-icon>
                     <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editer</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    (click)="resetPassword(user)"
+                    class="btn btn-warning btn-sm"
+                    [title]="'ui.reinitialiserLeMotDePasse' | translate"
+                  >
+                    <fa-icon icon="key"></fa-icon>
+                    <span class="d-none d-md-inline">{{ 'ui.motDePasse' | translate }}</span>
                   </button>
 
                   <button

@@ -11,11 +11,11 @@
             <h5 class="mb-0 fw-bold">
               {{ editForm.controls.id.value !== null ? 'Éditer le partenaire' : 'Nouveau partenaire' }}
             </h5>
-            <small class="opacity-75">Renseigner les informations de l'institution partenaire</small>
+            <small class="opacity-75">{{ 'ui.renseignerLesInformationsDeLInstitutionPartenaire' | translate }}</small>
           </div>
         </div>
         <button type="button" class="btn btn-outline-light btn-sm" (click)="previousState()">
-          <fa-icon icon="arrow-left" class="me-1"></fa-icon> Retour
+          <fa-icon icon="arrow-left" class="me-1"></fa-icon> {{ 'ui.retour' | translate }}
         </button>
       </div>
 
@@ -27,51 +27,71 @@
         <div class="form-section">
           <div class="form-section-title">
             <fa-icon icon="id-card" class="me-2 text-primary"></fa-icon>
-            Identification
+            {{ 'ui.identification' | translate }}
           </div>
           <div class="row g-3">
             <div class="col-md-3">
-              <label class="form-label" for="field_numClient">N° Client <span class="text-danger">*</span></label>
+              <label class="form-label" for="field_numClient">{{ 'ui.nClient' | translate }} <span class="text-danger">*</span></label>
               <input type="number" class="form-control" id="field_numClient" formControlName="numClient" placeholder="001" />
               @if (editForm.get('numClient')?.invalid && editForm.get('numClient')?.touched) {
-                <div class="invalid-feedback d-block">Champ obligatoire.</div>
+                <div class="invalid-feedback d-block">{{ 'ui.champObligatoire' | translate }}</div>
               }
             </div>
             <div class="col-md-9">
-              <label class="form-label" for="field_nomClient">Nom de l'institution <span class="text-danger">*</span></label>
+              <label class="form-label" for="field_nomClient"
+                >{{ 'ui.nomDeLInstitution' | translate }} <span class="text-danger">*</span></label
+              >
               <input
                 type="text"
                 class="form-control"
                 id="field_nomClient"
                 formControlName="nomClient"
-                placeholder="Ex: Ministère des Finances"
+                [placeholder]="'ui.exMinistereDesFinances' | translate"
               />
               @if (editForm.get('nomClient')?.invalid && editForm.get('nomClient')?.touched) {
-                <div class="invalid-feedback d-block">Obligatoire, max 100 caractères.</div>
+                <div class="invalid-feedback d-block">{{ 'ui.obligatoireMax100Caracteres' | translate }}</div>
               }
             </div>
             <div class="col-md-6">
-              <label class="form-label" for="field_typeInstitution">Type d'institution</label>
-              <select class="form-select" id="field_typeInstitution" formControlName="typeInstitution">
-                <option value="">— Sélectionner —</option>
-                <option value="MINISTERE">Ministère</option>
-                <option value="ETABLISSEMENT_PUBLIC_ADMINISTRATIF">Établissement Public Administratif (EPA)</option>
-                <option value="ETABLISSEMENT_PUBLIC_COMMERCIAL">Établissement Public Commercial (EPC)</option>
-                <option value="COLLECTIVITE_LOCALE">Collectivité Locale</option>
-                <option value="SECTEUR_PRIVE">Secteur Privé</option>
-                <option value="ORGANISATION_INTERNATIONALE">Organisation Internationale</option>
-                <option value="ONG">ONG</option>
-                <option value="UNIVERSITE">Université</option>
-                <option value="AUTRE">Autre</option>
+              <label class="form-label" for="field_categorieClient">
+                {{ 'ui.modeDeFacturation' | translate }} <span class="text-danger">*</span>
+              </label>
+              <select class="form-select" id="field_categorieClient" formControlName="categorieClient">
+                <option value="">{{ 'ui.selectionner' | translate }}</option>
+                <option value="MENSUEL_CONSOMMATION">{{ 'enums.CategorieConvention.MENSUEL_CONSOMMATION' | translate }}</option>
+                <option value="MONTANT_FIXE_MENSUEL">{{ 'enums.CategorieConvention.MONTANT_FIXE_MENSUEL' | translate }}</option>
+                <option value="ANNUEL">{{ 'enums.CategorieConvention.ANNUEL' | translate }}</option>
               </select>
+              @if (editForm.get('categorieClient')?.invalid && editForm.get('categorieClient')?.touched) {
+                <div class="invalid-feedback d-block">{{ 'ui.veuillezSelectionnerLeTypeDePartenaire' | translate }}</div>
+              }
+              @if (editForm.get('categorieClient')?.value === 'MENSUEL_CONSOMMATION') {
+                <span class="badge rounded-pill text-bg-warning fw-semibold px-3 py-2 mt-2 d-inline-flex align-items-center">
+                  <fa-icon icon="signal" class="me-1"></fa-icon>{{ 'enums.CategorieConvention.MENSUEL_CONSOMMATION' | translate }}
+                </span>
+              } @else if (editForm.get('categorieClient')?.value === 'MONTANT_FIXE_MENSUEL') {
+                <span class="badge rounded-pill text-bg-primary fw-semibold px-3 py-2 mt-2 d-inline-flex align-items-center">
+                  <fa-icon icon="landmark" class="me-1"></fa-icon>{{ 'enums.CategorieConvention.MONTANT_FIXE_MENSUEL' | translate }}
+                </span>
+              } @else if (editForm.get('categorieClient')?.value === 'ANNUEL') {
+                <span class="badge rounded-pill text-bg-success fw-semibold px-3 py-2 mt-2 d-inline-flex align-items-center">
+                  <fa-icon icon="university" class="me-1"></fa-icon>{{ 'enums.CategorieConvention.ANNUEL' | translate }}
+                </span>
+              }
             </div>
             <div class="col-md-3">
               <label class="form-label" for="field_nif">NIF</label>
-              <input type="text" class="form-control" id="field_nif" formControlName="nif" placeholder="Numéro d'identification fiscale" />
+              <input
+                type="text"
+                class="form-control"
+                id="field_nif"
+                formControlName="nif"
+                [placeholder]="'ui.numeroDIdentificationFiscale' | translate"
+              />
             </div>
             <div class="col-md-3">
-              <label class="form-label" for="field_rc">Registre commercial (RC)</label>
-              <input type="text" class="form-control" id="field_rc" formControlName="rc" placeholder="N° RC" />
+              <label class="form-label" for="field_rc">{{ 'ui.registreCommercialRc' | translate }}</label>
+              <input type="text" class="form-control" id="field_rc" formControlName="rc" [placeholder]="'ui.nRc' | translate" />
             </div>
           </div>
         </div>
@@ -80,11 +100,11 @@
         <div class="form-section">
           <div class="form-section-title">
             <fa-icon icon="user-tie" class="me-2 text-primary"></fa-icon>
-            Représentant légal
+            {{ 'ui.representantLegal' | translate }}
           </div>
           <div class="row g-3">
             <div class="col-md-5">
-              <label class="form-label" for="field_nomRepresentant">Nom complet</label>
+              <label class="form-label" for="field_nomRepresentant">{{ 'ui.nomComplet' | translate }}</label>
               <input
                 type="text"
                 class="form-control"
@@ -94,22 +114,22 @@
               />
             </div>
             <div class="col-md-4">
-              <label class="form-label" for="field_fonctionRepresentant">Fonction / Titre</label>
+              <label class="form-label" for="field_fonctionRepresentant">{{ 'ui.fonctionTitre' | translate }}</label>
               <input
                 type="text"
                 class="form-control"
                 id="field_fonctionRepresentant"
                 formControlName="fonctionRepresentant"
-                placeholder="Ex: Directeur Général"
+                [placeholder]="'ui.exDirecteurGeneral' | translate"
               />
             </div>
             <div class="col-md-3">
-              <label class="form-label" for="field_qualiteSignature">Qualité de signature</label>
+              <label class="form-label" for="field_qualiteSignature">{{ 'ui.qualiteDeSignature' | translate }}</label>
               <select class="form-select" id="field_qualiteSignature" formControlName="qualiteSignature">
-                <option value="">— Sélectionner —</option>
-                <option value="TITULAIRE">Titulaire</option>
-                <option value="MANDATAIRE">Mandataire</option>
-                <option value="DELEGATAIRE">Délégataire</option>
+                <option value="">{{ 'ui.selectionner' | translate }}</option>
+                <option value="TITULAIRE">{{ 'ui.titulaire' | translate }}</option>
+                <option value="MANDATAIRE">{{ 'ui.mandataire' | translate }}</option>
+                <option value="DELEGATAIRE">{{ 'ui.delegataire' | translate }}</option>
               </select>
             </div>
           </div>
@@ -119,29 +139,41 @@
         <div class="form-section">
           <div class="form-section-title">
             <fa-icon icon="map-marker-alt" class="me-2 text-primary"></fa-icon>
-            Coordonnées
+            {{ 'ui.coordonnees' | translate }}
           </div>
           <div class="row g-3">
             <div class="col-md-6">
-              <label class="form-label" for="field_adresseClient">Adresse</label>
+              <label class="form-label" for="field_adresseClient">{{ 'ui.adresse' | translate }}</label>
               <input
                 type="text"
                 class="form-control"
                 id="field_adresseClient"
                 formControlName="adresseClient"
-                placeholder="Adresse complète"
+                [placeholder]="'ui.adresseComplete' | translate"
               />
             </div>
             <div class="col-md-3">
-              <label class="form-label" for="field_wilaya">Wilaya</label>
-              <input type="text" class="form-control" id="field_wilaya" formControlName="wilaya" placeholder="Ex: Nouakchott" />
+              <label class="form-label" for="field_wilaya">{{ 'ui.wilaya' | translate }}</label>
+              <input
+                type="text"
+                class="form-control"
+                id="field_wilaya"
+                formControlName="wilaya"
+                [placeholder]="'ui.exNouakchott' | translate"
+              />
             </div>
             <div class="col-md-3">
-              <label class="form-label" for="field_commune">Commune</label>
-              <input type="text" class="form-control" id="field_commune" formControlName="commune" placeholder="Commune" />
+              <label class="form-label" for="field_commune">{{ 'ui.commune' | translate }}</label>
+              <input
+                type="text"
+                class="form-control"
+                id="field_commune"
+                formControlName="commune"
+                [placeholder]="'ui.commune' | translate"
+              />
             </div>
             <div class="col-md-5">
-              <label class="form-label" for="field_emailClient">Adresse e-mail</label>
+              <label class="form-label" for="field_emailClient">{{ 'ui.adresseEMail' | translate }}</label>
               <div class="input-group">
                 <span class="input-group-text"><fa-icon icon="envelope"></fa-icon></span>
                 <input
@@ -153,11 +185,11 @@
                 />
               </div>
               @if (editForm.get('emailClient')?.invalid && editForm.get('emailClient')?.touched) {
-                <div class="invalid-feedback d-block">Format e-mail invalide.</div>
+                <div class="invalid-feedback d-block">{{ 'ui.formatEMailInvalide' | translate }}</div>
               }
             </div>
             <div class="col-md-4">
-              <label class="form-label" for="field_whatsClient">WhatsApp / Téléphone</label>
+              <label class="form-label" for="field_whatsClient">{{ 'ui.whatsappTelephone' | translate }}</label>
               <div class="input-group">
                 <span class="input-group-text"><fa-icon icon="phone"></fa-icon></span>
                 <input
@@ -172,19 +204,19 @@
             <div class="col-md-3 d-flex align-items-end pb-1">
               <div class="form-check form-switch ms-2">
                 <input type="checkbox" class="form-check-input" id="field_actif" formControlName="actif" role="switch" />
-                <label class="form-check-label fw-semibold" for="field_actif">Partenaire actif</label>
+                <label class="form-check-label fw-semibold" for="field_actif">{{ 'ui.partenaireActif' | translate }}</label>
               </div>
             </div>
           </div>
           <div class="row g-3 mt-0">
             <div class="col-12">
-              <label class="form-label" for="field_obsClient">Observations</label>
+              <label class="form-label" for="field_obsClient">{{ 'ui.observations' | translate }}</label>
               <textarea
                 class="form-control"
                 id="field_obsClient"
                 formControlName="obsClient"
                 rows="3"
-                placeholder="Informations complémentaires sur le partenaire..."
+                [placeholder]="'ui.informationsComplementairesSurLePartenaire' | translate"
               ></textarea>
             </div>
           </div>
@@ -194,7 +226,7 @@
       <!-- Pied de carte -->
       <div class="form-card-footer">
         <button type="button" class="btn btn-outline-secondary" (click)="previousState()">
-          <fa-icon icon="ban"></fa-icon>&nbsp;<span>Annuler</span>
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span>{{ 'ui.annuler' | translate }}</span>
         </button>
         <button
           type="submit"
@@ -203,7 +235,7 @@
           [disabled]="editForm.invalid || isSaving"
           class="btn btn-primary px-4"
         >
-          <fa-icon icon="save"></fa-icon>&nbsp;<span>Sauvegarder</span>
+          <fa-icon icon="save"></fa-icon>&nbsp;<span>{{ 'ui.sauvegarder' | translate }}</span>
         </button>
       </div>
     </form>

@@ -1,8 +1,11 @@
 package com.convention.domain;
 
 import com.convention.domain.UniteOrganisationnelleEntity;
+import com.convention.domain.enumeration.BaseAnnuelle;
+import com.convention.domain.enumeration.CategorieConvention;
 import com.convention.domain.enumeration.EtapeApprobation;
 import com.convention.domain.enumeration.PeriodeEcheance;
+import com.convention.domain.enumeration.SousTypeMinistere;
 import com.convention.domain.enumeration.StatutConvention;
 import com.convention.domain.enumeration.TypeConvention;
 import jakarta.persistence.*;
@@ -116,6 +119,78 @@ public class ConventionEntity implements Serializable {
     @Size(max = 500)
     @Column(name = "commentaire_rejet", length = 500)
     private String commentaireRejet;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "categorie_convention")
+    private CategorieConvention categorieConvention;
+
+    @DecimalMin(value = "0")
+    @Column(name = "montant_initial", precision = 21, scale = 2)
+    private BigDecimal montantInitial;
+
+    @DecimalMin(value = "0")
+    @Column(name = "montant_a_signature", precision = 21, scale = 2)
+    private BigDecimal montantASignature;
+
+    @DecimalMin(value = "0")
+    @Column(name = "montant_a_livraison", precision = 21, scale = 2)
+    private BigDecimal montantALivraison;
+
+    /** Montant hors partage 50/50, exigible en entier à la signature (ex. équipements payés 100 % à la signature). */
+    @DecimalMin(value = "0")
+    @Column(name = "montant_supplement_signature", precision = 21, scale = 2)
+    private BigDecimal montantSupplementSignature;
+
+    @Column(name = "libelle_supplement_signature", length = 200)
+    private String libelleSupplementSignature;
+
+    /** Montant hors partage 50/50, exigible en entier à la livraison du service. */
+    @DecimalMin(value = "0")
+    @Column(name = "montant_supplement_livraison", precision = 21, scale = 2)
+    private BigDecimal montantSupplementLivraison;
+
+    @Column(name = "libelle_supplement_livraison", length = 200)
+    private String libelleSupplementLivraison;
+
+    @Column(name = "date_livraison_service")
+    private LocalDate dateLivraisonService;
+
+    // Champs Opérateur Télécom
+    @DecimalMin(value = "0")
+    @Column(name = "prix_unitaire_base", precision = 21, scale = 2)
+    private BigDecimal prixUnitaireBase;
+
+    @Column(name = "seuil_unites")
+    private Integer seuilUnites;
+
+    @DecimalMin(value = "0")
+    @Column(name = "prix_unitaire_reduit", precision = 21, scale = 2)
+    private BigDecimal prixUnitaireReduit;
+
+    // Champ Banque
+    @DecimalMin(value = "0")
+    @Column(name = "montant_mensuel_banque", precision = 21, scale = 2)
+    private BigDecimal montantMensuelBanque;
+
+    // Champs Ministère
+    @Enumerated(EnumType.STRING)
+    @Column(name = "sous_type_ministere")
+    private SousTypeMinistere sousTypeMinistere;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "base_annuelle", length = 30)
+    private BaseAnnuelle baseAnnuelle;
+
+    @DecimalMin(value = "0")
+    @Column(name = "montant_annuel_fixe", precision = 21, scale = 2)
+    private BigDecimal montantAnnuelFixe;
+
+    @Column(name = "nombre_unites_annuel")
+    private Integer nombreUnitesAnnuel;
+
+    @DecimalMin(value = "0")
+    @Column(name = "prix_unitaire_ministere", precision = 21, scale = 2)
+    private BigDecimal prixUnitaireMinistere;
 
     @ManyToOne(optional = false)
     @NotNull
@@ -380,6 +455,150 @@ public class ConventionEntity implements Serializable {
 
     public void setCreatedByUnite(UniteOrganisationnelleEntity createdByUnite) {
         this.createdByUnite = createdByUnite;
+    }
+
+    public CategorieConvention getCategorieConvention() {
+        return categorieConvention;
+    }
+
+    public void setCategorieConvention(CategorieConvention categorieConvention) {
+        this.categorieConvention = categorieConvention;
+    }
+
+    public BigDecimal getMontantInitial() {
+        return montantInitial;
+    }
+
+    public void setMontantInitial(BigDecimal montantInitial) {
+        this.montantInitial = montantInitial;
+    }
+
+    public BigDecimal getMontantASignature() {
+        return montantASignature;
+    }
+
+    public void setMontantASignature(BigDecimal montantASignature) {
+        this.montantASignature = montantASignature;
+    }
+
+    public BigDecimal getMontantSupplementSignature() {
+        return montantSupplementSignature;
+    }
+
+    public void setMontantSupplementSignature(BigDecimal montantSupplementSignature) {
+        this.montantSupplementSignature = montantSupplementSignature;
+    }
+
+    public String getLibelleSupplementSignature() {
+        return libelleSupplementSignature;
+    }
+
+    public void setLibelleSupplementSignature(String libelleSupplementSignature) {
+        this.libelleSupplementSignature = libelleSupplementSignature;
+    }
+
+    public BigDecimal getMontantSupplementLivraison() {
+        return montantSupplementLivraison;
+    }
+
+    public void setMontantSupplementLivraison(BigDecimal montantSupplementLivraison) {
+        this.montantSupplementLivraison = montantSupplementLivraison;
+    }
+
+    public String getLibelleSupplementLivraison() {
+        return libelleSupplementLivraison;
+    }
+
+    public void setLibelleSupplementLivraison(String libelleSupplementLivraison) {
+        this.libelleSupplementLivraison = libelleSupplementLivraison;
+    }
+
+    public BigDecimal getMontantALivraison() {
+        return montantALivraison;
+    }
+
+    public void setMontantALivraison(BigDecimal montantALivraison) {
+        this.montantALivraison = montantALivraison;
+    }
+
+    public LocalDate getDateLivraisonService() {
+        return dateLivraisonService;
+    }
+
+    public void setDateLivraisonService(LocalDate dateLivraisonService) {
+        this.dateLivraisonService = dateLivraisonService;
+    }
+
+    public BigDecimal getPrixUnitaireBase() {
+        return prixUnitaireBase;
+    }
+
+    public void setPrixUnitaireBase(BigDecimal prixUnitaireBase) {
+        this.prixUnitaireBase = prixUnitaireBase;
+    }
+
+    public Integer getSeuilUnites() {
+        return seuilUnites;
+    }
+
+    public void setSeuilUnites(Integer seuilUnites) {
+        this.seuilUnites = seuilUnites;
+    }
+
+    public BigDecimal getPrixUnitaireReduit() {
+        return prixUnitaireReduit;
+    }
+
+    public void setPrixUnitaireReduit(BigDecimal prixUnitaireReduit) {
+        this.prixUnitaireReduit = prixUnitaireReduit;
+    }
+
+    public BigDecimal getMontantMensuelBanque() {
+        return montantMensuelBanque;
+    }
+
+    public void setMontantMensuelBanque(BigDecimal montantMensuelBanque) {
+        this.montantMensuelBanque = montantMensuelBanque;
+    }
+
+    public BaseAnnuelle getBaseAnnuelle() {
+        return baseAnnuelle;
+    }
+
+    public void setBaseAnnuelle(BaseAnnuelle baseAnnuelle) {
+        this.baseAnnuelle = baseAnnuelle;
+    }
+
+    public SousTypeMinistere getSousTypeMinistere() {
+        return sousTypeMinistere;
+    }
+
+    public void setSousTypeMinistere(SousTypeMinistere sousTypeMinistere) {
+        this.sousTypeMinistere = sousTypeMinistere;
+    }
+
+    public BigDecimal getMontantAnnuelFixe() {
+        return montantAnnuelFixe;
+    }
+
+    public void setMontantAnnuelFixe(BigDecimal montantAnnuelFixe) {
+        this.montantAnnuelFixe = montantAnnuelFixe;
+    }
+
+    public Integer getNombreUnitesAnnuel() {
+        return nombreUnitesAnnuel;
+    }
+
+    public void setNombreUnitesAnnuel(Integer nombreUnitesAnnuel) {
+        this.nombreUnitesAnnuel = nombreUnitesAnnuel;
+    }
+
+    public BigDecimal getPrixUnitaireMinistere() {
+        return prixUnitaireMinistere;
+    }
+
+    public void setPrixUnitaireMinistere(BigDecimal prixUnitaireMinistere) {
+        this.prixUnitaireMinistere = prixUnitaireMinistere;
     }
 
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here

@@ -1,4 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { translateServerError } from 'app/core/util/server-error';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -8,12 +10,14 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 @Component({
   selector: 'jhi-payment-update',
   templateUrl: './payment-update.component.html',
-  imports: [CommonModule, ReactiveFormsModule, FontAwesomeModule],
+  imports: [CommonModule, ReactiveFormsModule, FontAwesomeModule, TranslateModule],
 })
 export class PaymentUpdateComponent implements OnInit {
   editForm: FormGroup;
   factures: any[] = [];
   isSaving = false;
+
+  private readonly translateSvc = inject(TranslateService);
 
   constructor(
     private fb: FormBuilder,
@@ -79,7 +83,7 @@ export class PaymentUpdateComponent implements OnInit {
         },
         error: error => {
           console.error('Erreur sauvegarde paiement:', error);
-          alert('Erreur lors de la sauvegarde du paiement');
+          alert(translateServerError(this.translateSvc, error, 'messages.erreurSauvegarde'));
           this.isSaving = false;
         },
       });

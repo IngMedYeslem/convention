@@ -8,17 +8,17 @@
             <fa-icon icon="file-contract" class="fa-lg"></fa-icon>
           </div>
           <div>
-            <h5 class="mb-0 fw-bold">Convention N° {{ conv.numConvention }}</h5>
+            <h5 class="mb-0 fw-bold">{{ 'ui.conventionN' | translate }} {{ conv.numConvention }}</h5>
             <small class="opacity-75">{{ conv.client?.nomClient ?? conv.client?.id }}</small>
           </div>
         </div>
         <div class="d-flex gap-2">
           <button type="button" (click)="previousState()" class="btn btn-outline-light btn-sm">
-            <fa-icon icon="arrow-left"></fa-icon> Retour
+            <fa-icon icon="arrow-left"></fa-icon> {{ 'ui.retour' | translate }}
           </button>
           @if (canEdit) {
             <button type="button" [routerLink]="['/convention', conv.id, 'edit']" class="btn btn-warning btn-sm">
-              <fa-icon icon="pencil-alt"></fa-icon> Éditer
+              <fa-icon icon="pencil-alt"></fa-icon> {{ 'ui.editer' | translate }}
             </button>
           }
         </div>
@@ -33,7 +33,7 @@
           <div class="alert alert-danger d-flex align-items-start gap-2 mb-3">
             <fa-icon icon="exclamation-triangle" class="mt-1 flex-shrink-0"></fa-icon>
             <div>
-              <strong>Convention rejetée — Motif :</strong>
+              <strong>{{ 'ui.conventionRejeteeMotif' | translate }} :</strong>
               <div class="mt-1">{{ conv.commentaireRejet }}</div>
             </div>
           </div>
@@ -41,11 +41,13 @@
 
         <!-- Section : Identification -->
         <div class="form-section">
-          <div class="form-section-title"><fa-icon icon="hashtag" class="me-2 text-primary"></fa-icon>Identification</div>
+          <div class="form-section-title">
+            <fa-icon icon="hashtag" class="me-2 text-primary"></fa-icon>{{ 'ui.identification' | translate }}
+          </div>
           <dl class="row">
-            <dt class="col-sm-4">N° Convention</dt>
+            <dt class="col-sm-4">{{ 'ui.nConvention' | translate }}</dt>
             <dd class="col-sm-8 fw-semibold">{{ conv.numConvention }}</dd>
-            <dt class="col-sm-4">Unité créatrice</dt>
+            <dt class="col-sm-4">{{ 'ui.uniteCreatrice' | translate }}</dt>
             <dd class="col-sm-8">
               @if (conv.createdByUniteNom) {
                 <span class="badge bg-secondary">{{ conv.createdByUniteNom }}</span>
@@ -53,13 +55,13 @@
                 <span class="text-muted">—</span>
               }
             </dd>
-            <dt class="col-sm-4">Partenaire</dt>
+            <dt class="col-sm-4">{{ 'ui.partenaire' | translate }}</dt>
             <dd class="col-sm-8">
               @if (conv.client) {
                 <a [routerLink]="['/client', conv.client.id, 'view']">{{ conv.client.nomClient ?? conv.client.id }}</a>
               }
             </dd>
-            <dt class="col-sm-4">Statut</dt>
+            <dt class="col-sm-4">{{ 'ui.statut' | translate }}</dt>
             <dd class="col-sm-8">
               <span
                 class="badge"
@@ -72,55 +74,57 @@
                 {{ conv.statut }}
               </span>
             </dd>
-            <dt class="col-sm-4">Période d'échéance</dt>
+            <dt class="col-sm-4">{{ 'ui.periodeDEcheance' | translate }}</dt>
             <dd class="col-sm-8">
               @if (conv.periodeEcheance === 'MENSUEL') {
-                <span class="badge bg-info text-dark">Mensuel</span>
+                <span class="badge bg-info text-dark">{{ 'ui.mensuel' | translate }}</span>
               } @else if (conv.periodeEcheance === 'ANNUEL') {
-                <span class="badge bg-primary">Annuel</span>
+                <span class="badge bg-primary">{{ 'ui.annuel' | translate }}</span>
               } @else {
                 <span class="text-muted">—</span>
               }
             </dd>
-            <dt class="col-sm-4">Date de signature</dt>
+            <dt class="col-sm-4">{{ 'ui.dateDeSignature' | translate }}</dt>
             <dd class="col-sm-8">{{ conv.dateSignConv | formatMediumDate }}</dd>
-            <dt class="col-sm-4">Date de début</dt>
+            <dt class="col-sm-4">{{ 'ui.dateDeDebut' | translate }}</dt>
             <dd class="col-sm-8">{{ conv.dateDebutConv | formatMediumDate }}</dd>
-            <dt class="col-sm-4">Responsable</dt>
+            <dt class="col-sm-4">{{ 'ui.responsable' | translate }}</dt>
             <dd class="col-sm-8">{{ conv.nomResponsable }}</dd>
-            <dt class="col-sm-4">Type</dt>
-            <dd class="col-sm-8">{{ conv.typeConvention ?? '—' }}</dd>
-            <dt class="col-sm-4">Objet</dt>
+            <dt class="col-sm-4">{{ 'ui.type' | translate }}</dt>
+            <dd class="col-sm-8">{{ conv.typeConvention ? ('enums.TypeConvention.' + conv.typeConvention | translate) : '—' }}</dd>
+            <dt class="col-sm-4">{{ 'ui.objet' | translate }}</dt>
             <dd class="col-sm-8">{{ conv.objet ?? '—' }}</dd>
           </dl>
         </div>
 
         <!-- Section : Synthèse financière -->
         <div class="form-section">
-          <div class="form-section-title"><fa-icon icon="chart-bar" class="me-2 text-primary"></fa-icon>Synthèse financière</div>
+          <div class="form-section-title">
+            <fa-icon icon="chart-bar" class="me-2 text-primary"></fa-icon>{{ 'ui.syntheseFinanciere' | translate }}
+          </div>
           <div class="row g-3">
             <div class="col-sm-6 col-md-3">
               <div class="card border-0 bg-light text-center py-3">
                 <div class="fs-4 fw-bold text-primary">{{ conv.redevance | number: '1.2-2' }}</div>
-                <small class="text-muted">Redevance / période (MRU)</small>
+                <small class="text-muted">{{ 'ui.redevancePeriodeMru' | translate }}</small>
               </div>
             </div>
             <div class="col-sm-6 col-md-3">
               <div class="card border-0 bg-light text-center py-3">
                 <div class="fs-4 fw-bold text-info">{{ totalDetailConvention | number: '1.2-2' }}</div>
-                <small class="text-muted">Autres montants (MRU)</small>
+                <small class="text-muted">{{ 'ui.autresMontantsMru' | translate }}</small>
               </div>
             </div>
             <div class="col-sm-6 col-md-3">
               <div class="card border-0 bg-light text-center py-3">
                 <div class="fs-4 fw-bold text-danger">{{ totalImpaye | number: '1.2-2' }}</div>
-                <small class="text-muted">Impayé (MRU)</small>
+                <small class="text-muted">{{ 'ui.impayeMru' | translate }}</small>
               </div>
             </div>
             <div class="col-sm-6 col-md-3">
               <div class="card border-0 bg-light text-center py-3">
                 <div class="fs-4 fw-bold text-success">{{ totalPaye | number: '1.2-2' }}</div>
-                <small class="text-muted">Payé (MRU)</small>
+                <small class="text-muted">{{ 'ui.payeMru' | translate }}</small>
               </div>
             </div>
           </div>
@@ -129,16 +133,18 @@
         <!-- Section : Lignes de la convention -->
         @if (detailConventions.length > 0) {
           <div class="form-section">
-            <div class="form-section-title"><fa-icon icon="list" class="me-2 text-primary"></fa-icon>Lignes de la convention</div>
+            <div class="form-section-title">
+              <fa-icon icon="list" class="me-2 text-primary"></fa-icon>{{ 'ui.lignesDeLaConvention' | translate }}
+            </div>
             <div class="table-responsive">
               <table class="table table-sm table-bordered align-middle">
                 <thead class="table-light">
                   <tr>
-                    <th>Désignation</th>
-                    <th class="text-end">P.U. (MRU)</th>
-                    <th class="text-end">Qté</th>
-                    <th class="text-end">Montant (MRU)</th>
-                    <th>Observations</th>
+                    <th>{{ 'ui.designation' | translate }}</th>
+                    <th class="text-end">{{ 'ui.pUMru' | translate }}</th>
+                    <th class="text-end">{{ 'ui.qte' | translate }}</th>
+                    <th class="text-end">{{ 'ui.montantMru' | translate }}</th>
+                    <th>{{ 'ui.observations' | translate }}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -154,7 +160,7 @@
                 </tbody>
                 <tfoot class="table-light fw-semibold">
                   <tr>
-                    <td colspan="3" class="text-end">Total :</td>
+                    <td colspan="3" class="text-end">{{ 'ui.total' | translate }} :</td>
                     <td class="text-end">{{ totalDetailConvention | number: '1.2-2' }} MRU</td>
                     <td></td>
                   </tr>
@@ -164,45 +170,169 @@
           </div>
         }
 
+        <!-- Section : Historique des suspensions -->
+        @if (suspensions.length > 0) {
+          <div class="form-section">
+            <div class="form-section-title">
+              <fa-icon icon="pause" class="me-2 text-warning"></fa-icon>{{ 'suspension.historique' | translate }}
+            </div>
+            <div class="table-responsive">
+              <table class="table table-sm table-bordered align-middle small mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>{{ 'suspension.du' | translate }}</th>
+                    <th>{{ 'suspension.au' | translate }}</th>
+                    <th>{{ 'suspension.causeCol' | translate }}</th>
+                    <th>{{ 'suspension.facturation' | translate }}</th>
+                    <th>{{ 'suspension.motif' | translate }}</th>
+                    <th>{{ 'suspension.par' | translate }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (s of suspensions; track s.id) {
+                    <tr>
+                      <td dir="ltr" class="text-nowrap">{{ s.dateDebut | date: 'dd/MM/yyyy' }}</td>
+                      <td dir="ltr" class="text-nowrap">
+                        @if (s.dateFin) {
+                          {{ s.dateFin | date: 'dd/MM/yyyy' }}
+                        } @else {
+                          <span class="badge bg-warning text-dark">{{ 'suspension.enCours' | translate }}</span>
+                        }
+                      </td>
+                      <td>{{ 'suspension.cause.' + s.cause | translate }}</td>
+                      <td>
+                        <span class="badge" [class.bg-danger]="s.cause === 'CLIENT'" [class.bg-secondary]="s.cause === 'AGENCE'">
+                          {{ 'suspension.factureCourt.' + s.cause | translate }}
+                        </span>
+                      </td>
+                      <td>{{ s.motif }}</td>
+                      <td class="text-nowrap">
+                        {{ s.suspenduPar ?? '—' }}
+                        @if (s.reactivePar) {
+                          / {{ s.reactivePar }}
+                        }
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        }
+
+        <!-- Section : Historique des statuts (qui, quand, de quoi vers quoi) -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <fa-icon icon="list" class="me-2 text-primary"></fa-icon>{{ 'historiqueStatut.titre' | translate }}
+          </div>
+          @if (historique.length === 0) {
+            <p class="text-muted small mb-0">{{ 'historiqueStatut.vide' | translate }}</p>
+          } @else {
+            <div class="table-responsive">
+              <table class="table table-sm table-bordered align-middle small mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>{{ 'historiqueStatut.date' | translate }}</th>
+                    <th>{{ 'historiqueStatut.action' | translate }}</th>
+                    <th>{{ 'historiqueStatut.statut' | translate }}</th>
+                    <th>{{ 'historiqueStatut.par' | translate }}</th>
+                    <th>{{ 'historiqueStatut.commentaire' | translate }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (h of historique; track h.id) {
+                    <tr>
+                      <td dir="ltr" class="text-nowrap">{{ h.dateAction | date: 'dd/MM/yyyy HH:mm' }}</td>
+                      <td>{{ 'historiqueStatut.actions.' + h.action | translate }}</td>
+                      <td class="text-nowrap">
+                        @if (h.ancienStatut) {
+                          {{ 'conventionApp.StatutConvention.' + h.ancienStatut | translate }} ←
+                        }
+                        <b>{{ 'conventionApp.StatutConvention.' + h.nouveauStatut | translate }}</b>
+                      </td>
+                      <td class="text-nowrap">
+                        <span dir="ltr">{{ h.utilisateur }}</span>
+                        @if (h.niveau) {
+                          <span class="text-muted">({{ 'historiqueStatut.niveaux.' + h.niveau | translate }})</span>
+                        }
+                      </td>
+                      <td>{{ h.commentaire }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </div>
+
+        <!-- Section : Avenants (dont révision des tarifs, applicable dès la signature) -->
+        @if (conv.statut === 'ACTIVE' || conv.statut === 'SUSPENDUE' || conv.statut === 'TERMINEE') {
+          <jhi-avenant-list
+            [conventionId]="conv.id"
+            [categorie]="conv.categorieConvention"
+            [sousType]="conv.sousTypeMinistere"
+          ></jhi-avenant-list>
+        }
+
+        <!-- Section : Contrôle de la facturation (attendu vs émis) -->
+        @if (conv.statut === 'ACTIVE' || conv.statut === 'SUSPENDUE') {
+          <div class="form-section">
+            <div class="form-section-title">
+              <fa-icon icon="chart-line" class="me-2 text-primary"></fa-icon>{{ 'monitoring.title' | translate }}
+            </div>
+            <jhi-facture-monitoring [conventionId]="conv.id" [embedded]="true"></jhi-facture-monitoring>
+          </div>
+        }
+
         <!-- Section : État des factures -->
         <div class="form-section">
           <div class="form-section-title d-flex justify-content-between align-items-center">
-            <span><fa-icon icon="file-invoice-dollar" class="me-2 text-primary"></fa-icon>État des factures</span>
-            <span class="badge bg-secondary">{{ factures.length }} facture(s)</span>
+            <span><fa-icon icon="file-invoice-dollar" class="me-2 text-primary"></fa-icon>{{ 'ui.etatDesFactures' | translate }}</span>
+            <span class="badge bg-secondary">{{ factures.length }} {{ 'ui.factureS' | translate }}</span>
           </div>
           @if (factures.length === 0) {
-            <p class="text-muted text-center py-3"><small>Aucune facture associée à cette convention.</small></p>
+            <p class="text-muted text-center py-3">
+              <small>{{ 'ui.aucuneFactureAssocieeACetteConvention' | translate }}</small>
+            </p>
           } @else {
             <div class="table-responsive">
               <table class="table table-sm table-bordered align-middle">
                 <thead class="table-dark">
                   <tr>
-                    <th>N° Facture</th>
-                    <th>Date</th>
-                    <th>Type</th>
-                    <th class="text-end">Montant HT (MRU)</th>
-                    <th class="text-end">Montant TTC (MRU)</th>
-                    <th>Échéance</th>
-                    <th>Statut</th>
-                    <th><span class="visually-hidden">Actions</span></th>
+                    <th>{{ 'ui.nFacture' | translate }}</th>
+                    <th>{{ 'ui.date' | translate }}</th>
+                    <th>{{ 'ui.type' | translate }}</th>
+                    <th class="text-end">{{ 'ui.montantHtMru' | translate }}</th>
+                    <th class="text-end">{{ 'ui.montantTtcMru' | translate }}</th>
+                    <th>{{ 'ui.echeance' | translate }}</th>
+                    <th>{{ 'ui.statut' | translate }}</th>
+                    <th>
+                      <span class="visually-hidden">{{ 'ui.actions' | translate }}</span>
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
                   @for (facture of factures; track facture.id) {
                     <tr>
-                      <td class="fw-semibold">{{ facture.numFacture }}</td>
+                      <td class="fw-semibold">
+                        <span dir="ltr">{{ facture.ancienneRef || facture.numFacture }}</span>
+                      </td>
                       <td>{{ facture.dateFacture | formatMediumDate }}</td>
-                      <td>{{ facture.typeFacture }}</td>
+                      <td>{{ facture.typeFacture ? ('conventionApp.TypeFacture.' + facture.typeFacture | translate) : '—' }}</td>
                       <td class="text-end">{{ facture.montantTotal | number: '1.2-2' }}</td>
                       <td class="text-end">{{ facture.montantTTC | number: '1.2-2' }}</td>
                       <td>{{ facture.dateEcheance | formatMediumDate }}</td>
                       <td>
                         <span class="badge {{ statutBadge(facture.statut) }}">
-                          {{ statutLabel(facture.statut) }}
+                          {{ 'conventionApp.StatutFacture.' + (facture.statut ?? 'null') | translate }}
                         </span>
                       </td>
                       <td class="text-center">
-                        <a [routerLink]="['/facture', facture.id, 'view']" class="btn btn-sm btn-outline-secondary py-0 px-1" title="Voir">
+                        <a
+                          [routerLink]="['/facture', facture.id, 'view']"
+                          class="btn btn-sm btn-outline-secondary py-0 px-1"
+                          [title]="'ui.voir' | translate"
+                        >
                           <fa-icon icon="eye"></fa-icon>
                         </a>
                       </td>
@@ -211,17 +341,28 @@
                 </tbody>
                 <tfoot class="table-light fw-semibold">
                   <tr>
-                    <td colspan="3" class="text-end">Total :</td>
+                    <td colspan="3" class="text-end">{{ 'ui.total' | translate }} :</td>
                     <td class="text-end">{{ totalFactures | number: '1.2-2' }} MRU</td>
                     <td class="text-end text-success">{{ totalPaye | number: '1.2-2' }} ✓</td>
                     <td></td>
-                    <td colspan="2" class="text-end text-danger">Impayé : {{ totalImpaye | number: '1.2-2' }} MRU</td>
+                    <td colspan="2" class="text-end text-danger">
+                      {{ 'ui.impaye' | translate }} : {{ totalImpaye | number: '1.2-2' }} MRU
+                    </td>
                   </tr>
                 </tfoot>
               </table>
             </div>
           }
         </div>
+
+        <!-- Section : Factures globales (regroupement de plusieurs factures en un seul document pour le client) -->
+        @if (conv.statut === 'ACTIVE' || conv.statut === 'SUSPENDUE' || conv.statut === 'TERMINEE') {
+          <jhi-factures-globales
+            [conventionId]="conv.id"
+            [factures]="factures"
+            (modifie)="rechargerFactures(conv.id)"
+          ></jhi-factures-globales>
+        }
       </div>
     }
   </div>

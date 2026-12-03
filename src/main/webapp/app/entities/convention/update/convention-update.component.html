@@ -9,13 +9,13 @@
           </div>
           <div>
             <h5 class="mb-0 fw-bold">
-              {{ editForm.controls.id.value !== null ? 'Éditer la convention' : 'Nouvelle convention' }}
+              {{ (editForm.controls.id.value !== null ? 'ui.editerLaConvention' : 'ui.nouvelleConvention2') | translate }}
             </h5>
-            <small class="opacity-75">Compléter toutes les sections pour finaliser la convention</small>
+            <small class="opacity-75">{{ 'ui.completerToutesLesSectionsPourFinaliserLa' | translate }}</small>
           </div>
         </div>
         <button type="button" class="btn btn-outline-light btn-sm" (click)="previousState()">
-          <fa-icon icon="arrow-left" class="me-1"></fa-icon> Retour
+          <fa-icon icon="arrow-left" class="me-1"></fa-icon> {{ 'ui.retour' | translate }}
         </button>
       </div>
 
@@ -27,69 +27,53 @@
         <div class="form-section">
           <div class="form-section-title">
             <fa-icon icon="hashtag" class="me-2 text-primary"></fa-icon>
-            Identification de la convention
+            {{ 'ui.identificationDeLaConvention' | translate }}
           </div>
           <div class="row g-3">
             <div class="col-md-3">
-              <label class="form-label" for="field_numConvention">N° Convention <span class="text-danger">*</span></label>
+              <label class="form-label" for="field_numConvention"
+                >{{ 'ui.nConvention' | translate }} <span class="text-danger">*</span></label
+              >
               <input type="number" class="form-control" id="field_numConvention" formControlName="numConvention" placeholder="2025001" />
               @if (editForm.get('numConvention')?.invalid && editForm.get('numConvention')?.touched) {
-                <div class="invalid-feedback d-block">Obligatoire.</div>
+                <div class="invalid-feedback d-block">{{ 'ui.obligatoire' | translate }}</div>
               }
             </div>
             <div class="col-md-5">
-              <label class="form-label" for="field_typeConvention">Type de convention</label>
+              <label class="form-label" for="field_typeConvention">{{ 'ui.typeDeConvention' | translate }}</label>
               <select class="form-select" id="field_typeConvention" formControlName="typeConvention">
-                <option value="">— Sélectionner —</option>
-                <option value="COOPERATION">Coopération</option>
-                <option value="PARTENARIAT">Partenariat</option>
-                <option value="PRESTATION_SERVICE">Prestation de service</option>
-                <option value="FINANCEMENT">Financement</option>
-                <option value="ECHANGE">Échange</option>
-                <option value="CADRE">Convention cadre</option>
-                <option value="AUTRE">Autre</option>
+                <option value="">{{ 'ui.selectionner' | translate }}</option>
+                @for (type of typeConventionValues; track type) {
+                  <option [value]="type">{{ 'enums.TypeConvention.' + type | translate }}</option>
+                }
               </select>
             </div>
             <div class="col-md-4">
-              <label class="form-label">Statut</label>
-              @if ($any(account())?.niveauHierarchique === 'SERVICE' || $any(account())?.niveauHierarchique) {
-                <!-- SERVICE et tous les niveaux hiérarchiques : statut en lecture seule -->
-                <div class="form-control-plaintext">
-                  <span
-                    class="badge fs-6"
-                    [class.bg-secondary]="editForm.get('statut')?.value === 'BROUILLON'"
-                    [class.bg-danger]="editForm.get('statut')?.value === 'REJETE'"
-                    [class.bg-primary]="editForm.get('statut')?.value === 'SOUMIS'"
-                    [class.bg-info]="editForm.get('statut')?.value === 'APPROUVE_DEPT'"
-                    [class.bg-success]="editForm.get('statut')?.value === 'ACTIVE'"
-                    [class.bg-warning]="editForm.get('statut')?.value === 'SUSPENDUE'"
-                    [class.text-dark]="editForm.get('statut')?.value === 'SUSPENDUE' || editForm.get('statut')?.value === 'APPROUVE_DEPT'"
-                  >
-                    {{ editForm.get('statut')?.value || 'BROUILLON' }}
-                  </span>
-                </div>
-              } @else {
-                <!-- ADMIN : toutes les options -->
-                <select class="form-select" id="field_statut" formControlName="statut">
-                  <option value="BROUILLON">Brouillon</option>
-                  <option value="SOUMIS">Soumis</option>
-                  <option value="APPROUVE_DEPT">Approuvé département</option>
-                  <option value="ACTIVE">Active</option>
-                  <option value="SUSPENDUE">Suspendue</option>
-                  <option value="TERMINEE">Terminée</option>
-                  <option value="ANNULEE">Annulée</option>
-                  <option value="REJETE">Rejeté</option>
-                </select>
-              }
+              <label class="form-label">{{ 'ui.statut' | translate }}</label>
+              <!-- Statut en lecture seule pour tous : il ne change que par le circuit d'approbation -->
+              <div class="form-control-plaintext">
+                <span
+                  class="badge fs-6"
+                  [class.bg-secondary]="editForm.get('statut')?.value === 'BROUILLON'"
+                  [class.bg-danger]="editForm.get('statut')?.value === 'REJETE'"
+                  [class.bg-primary]="editForm.get('statut')?.value === 'SOUMIS'"
+                  [class.bg-info]="editForm.get('statut')?.value === 'APPROUVE_DEPT'"
+                  [class.bg-success]="editForm.get('statut')?.value === 'ACTIVE'"
+                  [class.bg-warning]="editForm.get('statut')?.value === 'SUSPENDUE'"
+                  [class.text-dark]="editForm.get('statut')?.value === 'SUSPENDUE' || editForm.get('statut')?.value === 'APPROUVE_DEPT'"
+                >
+                  {{ 'conventionApp.StatutConvention.' + (editForm.get('statut')?.value || 'BROUILLON') | translate }}
+                </span>
+              </div>
             </div>
             <div class="col-12">
-              <label class="form-label" for="field_objet">Objet de la convention</label>
+              <label class="form-label" for="field_objet">{{ 'ui.objetDeLaConvention' | translate }}</label>
               <textarea
                 class="form-control"
                 id="field_objet"
                 formControlName="objet"
                 rows="3"
-                placeholder="Décrire précisément l'objet de la convention…"
+                [placeholder]="'ui.decrirePrecisementLObjetDeLaConvention' | translate"
               ></textarea>
             </div>
           </div>
@@ -99,30 +83,32 @@
         <div class="form-section">
           <div class="form-section-title">
             <fa-icon icon="handshake" class="me-2 text-primary"></fa-icon>
-            Parties et responsables
+            {{ 'ui.partiesEtResponsables' | translate }}
           </div>
           <div class="row g-3">
             <div class="col-md-6">
-              <label class="form-label" for="field_client">Partenaire <span class="text-danger">*</span></label>
+              <label class="form-label" for="field_client">{{ 'ui.partenaire' | translate }} <span class="text-danger">*</span></label>
               <select class="form-select" id="field_client" formControlName="client" [compareWith]="compareClient">
-                <option [ngValue]="null">— Sélectionner un partenaire —</option>
+                <option [ngValue]="null">{{ 'ui.selectionnerUnPartenaire' | translate }}</option>
                 @for (option of clientsSharedCollection; track option.id) {
                   <option [ngValue]="option">{{ option.nomClient }}</option>
                 }
               </select>
             </div>
             <div class="col-md-3">
-              <label class="form-label" for="field_nomResponsable">Responsable interne <span class="text-danger">*</span></label>
+              <label class="form-label" for="field_nomResponsable"
+                >{{ 'ui.responsableInterne' | translate }} <span class="text-danger">*</span></label
+              >
               <input type="text" class="form-control" id="field_nomResponsable" formControlName="nomResponsable" placeholder="Prénom Nom" />
             </div>
             <div class="col-md-3">
-              <label class="form-label" for="field_directionResponsable">Direction responsable</label>
+              <label class="form-label" for="field_directionResponsable">{{ 'ui.directionResponsable' | translate }}</label>
               <input
                 type="text"
                 class="form-control"
                 id="field_directionResponsable"
                 formControlName="directionResponsable"
-                placeholder="Ex: DSI"
+                [placeholder]="'ui.exDsi' | translate"
               />
             </div>
           </div>
@@ -132,58 +118,426 @@
         <div class="form-section">
           <div class="form-section-title">
             <fa-icon icon="calendar-alt" class="me-2 text-primary"></fa-icon>
-            Dates
+            {{ 'ui.dates' | translate }}
           </div>
           <div class="row g-3">
             <div class="col-md-3">
-              <label class="form-label" for="field_dateSignConv">Date de signature <span class="text-danger">*</span></label>
+              <label class="form-label" for="field_dateSignConv"
+                >{{ 'ui.dateDeSignature' | translate }} <span class="text-danger">*</span></label
+              >
               <input type="date" class="form-control" id="field_dateSignConv" formControlName="dateSignConv" />
             </div>
             <div class="col-md-3">
-              <label class="form-label" for="field_dateDebutConv">Date de début <span class="text-danger">*</span></label>
+              <label class="form-label" for="field_dateDebutConv"
+                >{{ 'ui.dateDeDebut' | translate }} <span class="text-danger">*</span></label
+              >
               <input type="date" class="form-control" id="field_dateDebutConv" formControlName="dateDebutConv" />
+              <div class="form-text">{{ 'ui.dateDeDebutAide' | translate }}</div>
             </div>
             <div class="col-md-3">
-              <label class="form-label" for="field_periodeEcheance">Période d'échéance <span class="text-danger">*</span></label>
-              <select class="form-select" id="field_periodeEcheance" formControlName="periodeEcheance">
-                <option value="">— Sélectionner —</option>
-                <option value="MENSUEL">Mensuel (m)</option>
-                <option value="ANNUEL">Annuel (yyyy)</option>
-              </select>
-              @if (editForm.get('periodeEcheance')?.invalid && editForm.get('periodeEcheance')?.touched) {
-                <div class="invalid-feedback d-block">Obligatoire.</div>
+              <label class="form-label" for="field_periodeEcheance"
+                >{{ 'ui.periodeDEcheance' | translate }} <span class="text-danger">*</span></label
+              >
+              @if (categorieClientSelectionne === 'MENSUEL_CONSOMMATION' || categorieClientSelectionne === 'MONTANT_FIXE_MENSUEL') {
+                <div class="form-control-plaintext d-flex align-items-center gap-2 ps-1">
+                  <span class="badge rounded-pill text-bg-warning fw-semibold px-3 py-2">
+                    <fa-icon icon="calendar-alt" class="me-1"></fa-icon>{{ 'ui.mensuel' | translate }}
+                  </span>
+                  <small class="text-muted">{{ 'ui.imposeParLeTypeDePartenaire' | translate }}</small>
+                </div>
+              } @else if (categorieClientSelectionne === 'ANNUEL') {
+                <div class="form-control-plaintext d-flex align-items-center gap-2 ps-1">
+                  <span class="badge rounded-pill text-bg-success fw-semibold px-3 py-2">
+                    <fa-icon icon="calendar-alt" class="me-1"></fa-icon>{{ 'ui.annuel' | translate }}
+                  </span>
+                  <small class="text-muted">{{ 'ui.imposeParLeTypeDePartenaire' | translate }}</small>
+                </div>
+              } @else {
+                <select class="form-select" id="field_periodeEcheance" formControlName="periodeEcheance">
+                  <option value="">{{ 'ui.selectionner' | translate }}</option>
+                  <option value="MENSUEL">{{ 'ui.mensuel' | translate }}</option>
+                  <option value="ANNUEL">{{ 'ui.annuel' | translate }}</option>
+                </select>
+                @if (editForm.get('periodeEcheance')?.invalid && editForm.get('periodeEcheance')?.touched) {
+                  <div class="invalid-feedback d-block">{{ 'ui.obligatoire' | translate }}</div>
+                }
               }
             </div>
             <div class="col-md-3">
-              <label class="form-label" for="field_dateVisaControleur">Visa contrôleur financier</label>
+              <label class="form-label" for="field_dateVisaControleur">{{ 'ui.visaControleurFinancier' | translate }}</label>
               <input type="date" class="form-control" id="field_dateVisaControleur" formControlName="dateVisaControleur" />
             </div>
           </div>
         </div>
 
+        <!-- Section : Catégorie de convention -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <fa-icon icon="building" class="me-2 text-primary"></fa-icon>
+            {{ 'ui.modeDeFacturation' | translate }}
+          </div>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label">{{ 'ui.typeDePartenaire' | translate }}</label>
+              @if (categorieClientSelectionne === 'MENSUEL_CONSOMMATION') {
+                <div class="d-flex align-items-center gap-2 mt-1">
+                  <span class="badge rounded-pill text-bg-warning fw-semibold px-3 py-2 d-inline-flex align-items-center">
+                    <fa-icon icon="signal" class="me-1"></fa-icon>{{ 'enums.CategorieConvention.MENSUEL_CONSOMMATION' | translate }}
+                  </span>
+                  <small class="text-muted">{{ 'ui.heriteDuPartenaire' | translate }}</small>
+                </div>
+              } @else if (categorieClientSelectionne === 'MONTANT_FIXE_MENSUEL') {
+                <div class="d-flex align-items-center gap-2 mt-1">
+                  <span class="badge rounded-pill text-bg-primary fw-semibold px-3 py-2 d-inline-flex align-items-center">
+                    <fa-icon icon="landmark" class="me-1"></fa-icon>{{ 'enums.CategorieConvention.MONTANT_FIXE_MENSUEL' | translate }}
+                  </span>
+                  <small class="text-muted">{{ 'ui.heriteDuPartenaire' | translate }}</small>
+                </div>
+              } @else if (categorieClientSelectionne === 'ANNUEL') {
+                <div class="d-flex align-items-center gap-2 mt-1">
+                  <span class="badge rounded-pill text-bg-success fw-semibold px-3 py-2 d-inline-flex align-items-center">
+                    <fa-icon icon="university" class="me-1"></fa-icon>{{ 'enums.CategorieConvention.ANNUEL' | translate }}
+                  </span>
+                  <small class="text-muted">{{ 'ui.heriteDuPartenaire' | translate }}</small>
+                </div>
+              } @else {
+                <select
+                  class="form-select"
+                  id="field_categorieConvention"
+                  formControlName="categorieConvention"
+                  [title]="'ui.typeDePartenaire' | translate"
+                >
+                  <option value="">{{ 'ui.selectionnerUnPartenaireDAbord' | translate }}</option>
+                  <option value="MENSUEL_CONSOMMATION">{{ 'enums.CategorieConvention.MENSUEL_CONSOMMATION' | translate }}</option>
+                  <option value="MONTANT_FIXE_MENSUEL">{{ 'enums.CategorieConvention.MONTANT_FIXE_MENSUEL' | translate }}</option>
+                  <option value="ANNUEL">{{ 'enums.CategorieConvention.ANNUEL' | translate }}</option>
+                </select>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Section : Montant initial (partagé 50/50) et suppléments payables en entier à une échéance -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <fa-icon icon="hand-holding-dollar" class="me-2 text-primary"></fa-icon>
+            {{ 'ui.montantInitial' | translate }}
+            <small class="ms-2 text-muted fw-normal">{{ 'ui.diviseEnDeuxTranchesEgales' | translate }}</small>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label" for="field_montantInitial">{{ 'ui.montantPartage' | translate }}</label>
+              <div class="input-group">
+                <input
+                  type="number"
+                  class="form-control"
+                  id="field_montantInitial"
+                  formControlName="montantInitial"
+                  placeholder="0"
+                  (input)="onMontantInitialChange()"
+                />
+                <span class="input-group-text fw-semibold">MRU</span>
+              </div>
+              <div class="form-text">{{ 'ui.montantPartageAide' | translate }}</div>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="field_montantASignature">
+                {{ 'ui.tranche1ALaSignature' | translate }}
+                <span class="badge bg-info ms-1" dir="ltr">50%</span>
+              </label>
+              <div class="input-group">
+                <input
+                  type="number"
+                  class="form-control bg-light"
+                  id="field_montantASignature"
+                  formControlName="montantASignature"
+                  placeholder="0"
+                  readonly
+                />
+                <span class="input-group-text fw-semibold">MRU</span>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="field_montantALivraison">
+                {{ 'ui.tranche2ALaLivraisonDuService' | translate }}
+                <span class="badge bg-success ms-1" dir="ltr">50%</span>
+              </label>
+              <div class="input-group">
+                <input
+                  type="number"
+                  class="form-control bg-light"
+                  id="field_montantALivraison"
+                  formControlName="montantALivraison"
+                  placeholder="0"
+                  readonly
+                />
+                <span class="input-group-text fw-semibold">MRU</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Suppléments : montants hors partage, payables en entier (100 %) à une échéance -->
+          <div class="mt-3 pt-3 border-top">
+            <div class="fw-semibold text-secondary mb-2">
+              <fa-icon icon="plus" class="me-1"></fa-icon>{{ 'ui.supplementsTitre' | translate }}
+              <small class="ms-2 text-muted fw-normal">{{ 'ui.supplementsAide' | translate }}</small>
+            </div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label" for="field_montantSupplementSignature">
+                  {{ 'ui.supplementSignature' | translate }}
+                  <span class="badge bg-info ms-1" dir="ltr">100%</span>
+                </label>
+                <div class="input-group mb-2">
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="field_montantSupplementSignature"
+                    formControlName="montantSupplementSignature"
+                    placeholder="0"
+                  />
+                  <span class="input-group-text fw-semibold">MRU</span>
+                </div>
+                <input
+                  type="text"
+                  class="form-control form-control-sm"
+                  id="field_libelleSupplementSignature"
+                  formControlName="libelleSupplementSignature"
+                  maxlength="200"
+                  [placeholder]="'ui.libelleSupplementPlaceholder' | translate"
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="field_montantSupplementLivraison">
+                  {{ 'ui.supplementLivraison' | translate }}
+                  <span class="badge bg-success ms-1" dir="ltr">100%</span>
+                </label>
+                <div class="input-group mb-2">
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="field_montantSupplementLivraison"
+                    formControlName="montantSupplementLivraison"
+                    placeholder="0"
+                  />
+                  <span class="input-group-text fw-semibold">MRU</span>
+                </div>
+                <input
+                  type="text"
+                  class="form-control form-control-sm"
+                  id="field_libelleSupplementLivraison"
+                  formControlName="libelleSupplementLivraison"
+                  maxlength="200"
+                  [placeholder]="'ui.libelleSupplementPlaceholder' | translate"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Récapitulatif : ce qui sera facturé à chaque échéance -->
+          <div class="row g-3 mt-1">
+            <div class="col-md-6">
+              <div class="alert alert-info py-2 mb-0 d-flex justify-content-between">
+                <span>{{ 'ui.totalDuSignature' | translate }}</span>
+                <strong dir="ltr">{{ totalSignature | number: '1.0-2' }} MRU</strong>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="alert alert-success py-2 mb-0 d-flex justify-content-between">
+                <span>{{ 'ui.totalDuLivraison' | translate }}</span>
+                <strong dir="ltr">{{ totalLivraison | number: '1.0-2' }} MRU</strong>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="field_dateLivraisonService">{{ 'ui.dateDeLivraisonDuService' | translate }}</label>
+              <input type="date" class="form-control" id="field_dateLivraisonService" formControlName="dateLivraisonService" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Section : Facturation Télécom -->
+        @if (estTelecom) {
+          <div class="form-section border-start border-4 border-warning">
+            <div class="form-section-title">
+              <fa-icon icon="signal" class="me-2 text-warning"></fa-icon>
+              {{ 'ui.facturationMensuelleOperateurTelecom' | translate }}
+              <small class="ms-2 text-muted fw-normal">{{ 'ui.tarificationParUnitesAvecPalier' | translate }}</small>
+            </div>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label class="form-label" for="field_prixUnitaireBase">{{ 'ui.prixUnitaireDeBase' | translate }}</label>
+                <div class="input-group">
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="field_prixUnitaireBase"
+                    formControlName="prixUnitaireBase"
+                    placeholder="0"
+                  />
+                  <span class="input-group-text">{{ 'ui.mruUnite' | translate }}</span>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="field_seuilUnites">{{ 'ui.seuilDUnitesPalier' | translate }}</label>
+                <div class="input-group">
+                  <input type="number" class="form-control" id="field_seuilUnites" formControlName="seuilUnites" placeholder="0" />
+                  <span class="input-group-text">{{ 'ui.unites' | translate }}</span>
+                </div>
+                <div class="form-text">{{ 'ui.auDelaDeCeSeuilLePrix' | translate }}</div>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="field_prixUnitaireReduit">{{ 'ui.prixUnitaireReduitApresPalier' | translate }}</label>
+                <div class="input-group">
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="field_prixUnitaireReduit"
+                    formControlName="prixUnitaireReduit"
+                    placeholder="0"
+                  />
+                  <span class="input-group-text">{{ 'ui.mruUnite' | translate }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- Section : Facturation Banque -->
+        @if (estBanque) {
+          <div class="form-section border-start border-4 border-primary">
+            <div class="form-section-title">
+              <fa-icon icon="landmark" class="me-2 text-primary"></fa-icon>
+              {{ 'ui.facturationMensuelleBanque' | translate }}
+              <small class="ms-2 text-muted fw-normal">{{ 'ui.forfaitMensuelFixe' | translate }}</small>
+            </div>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label class="form-label" for="field_montantMensuelBanque">{{ 'ui.montantMensuelFixe' | translate }}</label>
+                <div class="input-group">
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="field_montantMensuelBanque"
+                    formControlName="montantMensuelBanque"
+                    placeholder="0"
+                  />
+                  <span class="input-group-text fw-semibold">{{ 'ui.mruMois' | translate }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- Section : Facturation Ministère -->
+        @if (estMinistere) {
+          <div class="form-section border-start border-4 border-success">
+            <div class="form-section-title">
+              <fa-icon icon="university" class="me-2 text-success"></fa-icon>
+              {{ 'ui.facturationAnnuelleMinistere' | translate }}
+            </div>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label class="form-label" for="field_sousTypeMinistere">{{ 'ui.typeDeCalcul' | translate }}</label>
+                <select class="form-select" id="field_sousTypeMinistere" formControlName="sousTypeMinistere">
+                  <option value="">{{ 'ui.selectionner' | translate }}</option>
+                  <option value="MONTANT_FIXE_ANNUEL">{{ 'enums.SousTypeMinistere.MONTANT_FIXE_ANNUEL' | translate }}</option>
+                  <option value="BASE_UNITES_ANNUELLES">{{ 'enums.SousTypeMinistere.BASE_UNITES_ANNUELLES' | translate }}</option>
+                </select>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label" for="field_baseAnnuelle">{{ 'ui.baseAnnuelle' | translate }}</label>
+                <select class="form-select" id="field_baseAnnuelle" formControlName="baseAnnuelle">
+                  @for (b of baseAnnuelleValues; track b) {
+                    <option [value]="b">{{ 'enums.BaseAnnuelle.' + b | translate }}</option>
+                  }
+                </select>
+                <div class="form-text">
+                  {{ 'enums.BaseAnnuelleAide.' + (editForm.get('baseAnnuelle')?.value ?? 'ANNEE_CIVILE') | translate }}
+                </div>
+              </div>
+
+              @if (sousTypeMinistereSelectionne === 'MONTANT_FIXE_ANNUEL') {
+                <div class="col-md-4">
+                  <label class="form-label" for="field_montantAnnuelFixe">{{ 'ui.montantAnnuelFixe' | translate }}</label>
+                  <div class="input-group">
+                    <input
+                      type="number"
+                      class="form-control"
+                      id="field_montantAnnuelFixe"
+                      formControlName="montantAnnuelFixe"
+                      placeholder="0"
+                    />
+                    <span class="input-group-text fw-semibold">{{ 'ui.mruAn' | translate }}</span>
+                  </div>
+                </div>
+              }
+
+              @if (sousTypeMinistereSelectionne === 'BASE_UNITES_ANNUELLES') {
+                <div class="col-md-4">
+                  <label class="form-label" for="field_nombreUnitesAnnuel">{{ 'ui.nombreDUnitesAnnuelles' | translate }}</label>
+                  <div class="input-group">
+                    <input
+                      type="number"
+                      class="form-control"
+                      id="field_nombreUnitesAnnuel"
+                      formControlName="nombreUnitesAnnuel"
+                      placeholder="0"
+                    />
+                    <span class="input-group-text">{{ 'ui.unites' | translate }}</span>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="field_prixUnitaireMinistere">{{ 'ui.prixUnitaire' | translate }}</label>
+                  <div class="input-group">
+                    <input
+                      type="number"
+                      class="form-control"
+                      id="field_prixUnitaireMinistere"
+                      formControlName="prixUnitaireMinistere"
+                      placeholder="0"
+                    />
+                    <span class="input-group-text">{{ 'ui.mruUnite' | translate }}</span>
+                  </div>
+                </div>
+                @if (editForm.get('nombreUnitesAnnuel')?.value && editForm.get('prixUnitaireMinistere')?.value) {
+                  <div class="col-12">
+                    <div class="alert alert-success py-2 mb-0">
+                      <strong>{{ 'ui.totalAnnuelEstime' | translate }} :</strong>
+                      {{ editForm.get('nombreUnitesAnnuel')!.value! * editForm.get('prixUnitaireMinistere')!.value! | number: '1.2-2' }} MRU
+                    </div>
+                  </div>
+                }
+              }
+            </div>
+          </div>
+        }
+
         <!-- Section : Financier -->
         <div class="form-section">
           <div class="form-section-title">
             <fa-icon icon="money-bill-wave" class="me-2 text-primary"></fa-icon>
-            Aspects financiers
+            {{ 'ui.aspectsFinanciers' | translate }}
           </div>
           <div class="row g-3">
             <div class="col-md-4">
-              <label class="form-label" for="field_valeurTotale">Valeur totale</label>
+              <label class="form-label" for="field_valeurTotale">{{ 'ui.valeurTotale' | translate }}</label>
               <div class="input-group">
                 <input type="number" class="form-control" id="field_valeurTotale" formControlName="valeurTotale" placeholder="0" />
                 <span class="input-group-text fw-semibold">MRU</span>
               </div>
             </div>
             <div class="col-md-4">
-              <label class="form-label" for="field_redevance">Redevance périodique <span class="text-danger">*</span></label>
+              <label class="form-label" for="field_redevance"
+                >{{ 'ui.redevancePeriodique' | translate }} <span class="text-danger">*</span></label
+              >
               <div class="input-group">
                 <input type="number" class="form-control" id="field_redevance" formControlName="redevance" placeholder="0" />
                 <span class="input-group-text fw-semibold">MRU</span>
               </div>
             </div>
             <div class="col-md-4">
-              <label class="form-label" for="field_numeroEngagement">N° Engagement budgétaire</label>
+              <label class="form-label" for="field_numeroEngagement">{{ 'ui.nEngagementBudgetaire' | translate }}</label>
               <input
                 type="text"
                 class="form-control"
@@ -199,27 +553,27 @@
         <div class="form-section">
           <div class="form-section-title">
             <fa-icon icon="gavel" class="me-2 text-primary"></fa-icon>
-            Aspects juridiques
+            {{ 'ui.aspectsJuridiques' | translate }}
           </div>
           <div class="row g-3">
             <div class="col-md-8">
-              <label class="form-label" for="field_referenceJuridique">Référence juridique</label>
+              <label class="form-label" for="field_referenceJuridique">{{ 'ui.referenceJuridique' | translate }}</label>
               <input
                 type="text"
                 class="form-control"
                 id="field_referenceJuridique"
                 formControlName="referenceJuridique"
-                placeholder="Ex: Décret n°XX-XX du JJ/MM/AAAA"
+                [placeholder]="'ui.exDecretNxxXxDuJjMm' | translate"
               />
             </div>
             <div class="col-md-2 d-flex align-items-end pb-1">
               <div class="form-check form-switch">
                 <input type="checkbox" class="form-check-input" id="field_renouvelable" formControlName="renouvelable" role="switch" />
-                <label class="form-check-label fw-semibold" for="field_renouvelable">Renouvelable</label>
+                <label class="form-check-label fw-semibold" for="field_renouvelable">{{ 'ui.renouvelable' | translate }}</label>
               </div>
             </div>
             <div class="col-md-2">
-              <label class="form-label" for="field_nombreRenouvellements">Renouvellements max</label>
+              <label class="form-label" for="field_nombreRenouvellements">{{ 'ui.renouvellementsMax' | translate }}</label>
               <input
                 type="number"
                 class="form-control"
@@ -229,23 +583,23 @@
               />
             </div>
             <div class="col-md-6">
-              <label class="form-label" for="field_conditionsResiliation">Conditions de résiliation</label>
+              <label class="form-label" for="field_conditionsResiliation">{{ 'ui.conditionsDeResiliation' | translate }}</label>
               <textarea
                 class="form-control"
                 id="field_conditionsResiliation"
                 formControlName="conditionsResiliation"
                 rows="3"
-                placeholder="Décrire les conditions de résiliation…"
+                [placeholder]="'ui.decrireLesConditionsDeResiliation' | translate"
               ></textarea>
             </div>
             <div class="col-md-6">
-              <label class="form-label" for="field_penalites">Pénalités / Garanties</label>
+              <label class="form-label" for="field_penalites">{{ 'ui.penalitesGaranties' | translate }}</label>
               <textarea
                 class="form-control"
                 id="field_penalites"
                 formControlName="penalites"
                 rows="3"
-                placeholder="Décrire les pénalités applicables…"
+                [placeholder]="'ui.decrireLesPenalitesApplicables' | translate"
               ></textarea>
             </div>
           </div>
@@ -254,21 +608,23 @@
         <!-- Section : Lignes de la convention -->
         <div class="form-section">
           <div class="form-section-title d-flex justify-content-between align-items-center">
-            <span><fa-icon icon="list" class="me-2 text-primary"></fa-icon>Lignes de la convention (prestations)</span>
+            <span><fa-icon icon="list" class="me-2 text-primary"></fa-icon>{{ 'ui.lignesDeLaConventionPrestations' | translate }}</span>
             <button type="button" class="btn btn-success btn-sm" (click)="addLigne()">
-              <fa-icon icon="plus"></fa-icon> Ajouter une ligne
+              <fa-icon icon="plus"></fa-icon> {{ 'ui.ajouterUneLigne' | translate }}
             </button>
           </div>
           <div class="table-responsive">
             <table class="table table-sm table-bordered align-middle mb-1">
               <thead class="table-dark">
                 <tr>
-                  <th>Désignation <span class="text-danger">*</span></th>
-                  <th class="text-end">P.U. (MRU)</th>
-                  <th class="text-end">Qté</th>
-                  <th class="text-end">Montant (MRU)</th>
-                  <th>Observations</th>
-                  <th scope="col"><span class="visually-hidden">Actions</span></th>
+                  <th>{{ 'ui.designation' | translate }} <span class="text-danger">*</span></th>
+                  <th class="text-end">{{ 'ui.pUMru' | translate }}</th>
+                  <th class="text-end">{{ 'ui.qte' | translate }}</th>
+                  <th class="text-end">{{ 'ui.montantMru' | translate }}</th>
+                  <th>{{ 'ui.observations' | translate }}</th>
+                  <th scope="col">
+                    <span class="visually-hidden">{{ 'ui.actions' | translate }}</span>
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -281,7 +637,7 @@
                           class="form-control form-control-sm"
                           [(ngModel)]="ligne.designation"
                           [ngModelOptions]="{ standalone: true }"
-                          placeholder="Désignation"
+                          [placeholder]="'ui.designation' | translate"
                           required
                         />
                       </td>
@@ -292,7 +648,7 @@
                           [(ngModel)]="ligne.prixUnitaire"
                           [ngModelOptions]="{ standalone: true }"
                           min="0"
-                          title="Prix unitaire"
+                          [title]="'ui.prixUnitaire' | translate"
                           placeholder="0"
                           (input)="calcLigne(ligne)"
                         />
@@ -304,7 +660,7 @@
                           [(ngModel)]="ligne.quantite"
                           [ngModelOptions]="{ standalone: true }"
                           min="1"
-                          title="Quantité"
+                          [title]="'ui.quantite' | translate"
                           placeholder="1"
                           (input)="calcLigne(ligne)"
                         />
@@ -316,8 +672,8 @@
                           class="form-control form-control-sm"
                           [(ngModel)]="ligne.observations"
                           [ngModelOptions]="{ standalone: true }"
-                          placeholder="Note…"
-                          title="Observations"
+                          [placeholder]="'ui.note' | translate"
+                          [title]="'ui.observations' | translate"
                         />
                       </td>
                       <td class="text-center">
@@ -325,7 +681,7 @@
                           type="button"
                           class="btn btn-outline-danger btn-sm py-0 px-1"
                           (click)="removeLigne($index)"
-                          title="Supprimer"
+                          [title]="'ui.supprimer' | translate"
                         >
                           <fa-icon icon="times"></fa-icon>
                         </button>
@@ -335,13 +691,15 @@
                 }
                 @if (lignesActives.length === 0) {
                   <tr>
-                    <td colspan="6" class="text-center text-muted py-2"><small>Aucune ligne. Cliquez sur "Ajouter une ligne".</small></td>
+                    <td colspan="6" class="text-center text-muted py-2">
+                      <small>{{ 'ui.aucuneLigneCliquezSurAjouterUneLigne' | translate }}</small>
+                    </td>
                   </tr>
                 }
               </tbody>
               <tfoot class="table-light fw-semibold">
                 <tr>
-                  <td colspan="3" class="text-end">Total convention :</td>
+                  <td colspan="3" class="text-end">{{ 'ui.totalConvention' | translate }} :</td>
                   <td class="text-end">{{ totalConvention | number: '1.2-2' }} MRU</td>
                   <td colspan="2"></td>
                 </tr>
@@ -355,7 +713,7 @@
           <div class="form-section border-danger">
             <div class="form-section-title text-danger">
               <fa-icon icon="times" class="me-2"></fa-icon>
-              Motif du rejet
+              {{ 'ui.motifDuRejet' | translate }}
             </div>
             <div class="alert alert-danger mb-0">
               {{ editForm.get('commentaireRejet')?.value }}
@@ -367,7 +725,7 @@
       <!-- Pied de carte -->
       <div class="form-card-footer">
         <button type="button" class="btn btn-outline-secondary" (click)="previousState()">
-          <fa-icon icon="ban"></fa-icon>&nbsp;<span>Annuler</span>
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span>{{ 'ui.annuler' | translate }}</span>
         </button>
         <button
           type="submit"
@@ -376,7 +734,7 @@
           [disabled]="editForm.invalid || isSaving"
           class="btn btn-primary px-4"
         >
-          <fa-icon icon="save"></fa-icon>&nbsp;<span>Sauvegarder</span>
+          <fa-icon icon="save"></fa-icon>&nbsp;<span>{{ 'ui.sauvegarder' | translate }}</span>
         </button>
       </div>
     </form>

@@ -5,7 +5,8 @@
     @if (garbageCollectorMetrics(); as garbageCollectorMetricsRef) {
       <div>
         <span>
-          GC Live Data Size/GC Max Data Size ({{ garbageCollectorMetricsRef['jvm.gc.live.data.size'] / 1048576 | number: '1.0-0' }}M /
+          {{ 'ui.gcLiveDataSizeGcMaxData' | translate
+          }}{{ garbageCollectorMetricsRef['jvm.gc.live.data.size'] / 1048576 | number: '1.0-0' }}M /
           {{ garbageCollectorMetricsRef['jvm.gc.max.data.size'] / 1048576 | number: '1.0-0' }}M)
         </span>
 
@@ -31,7 +32,8 @@
     @if (garbageCollectorMetrics(); as garbageCollectorMetricsRef) {
       <div>
         <span>
-          GC Memory Promoted/GC Memory Allocated ({{ garbageCollectorMetricsRef['jvm.gc.memory.promoted'] / 1048576 | number: '1.0-0' }}M /
+          {{ 'ui.gcMemoryPromotedGcMemoryAllocated' | translate
+          }}{{ garbageCollectorMetricsRef['jvm.gc.memory.promoted'] / 1048576 | number: '1.0-0' }}M /
           {{ garbageCollectorMetricsRef['jvm.gc.memory.allocated'] / 1048576 | number: '1.0-0' }}M)
         </span>
 
@@ -56,11 +58,11 @@
   <div class="col-md-4">
     @if (garbageCollectorMetrics(); as garbageCollectorMetricsRef) {
       <div class="row">
-        <div class="col-md-9">Classes loaded</div>
+        <div class="col-md-9">{{ 'ui.classesLoaded' | translate }}</div>
         <div class="col-md-3 text-end">{{ garbageCollectorMetricsRef.classesLoaded }}</div>
       </div>
       <div class="row">
-        <div class="col-md-9">Classes unloaded</div>
+        <div class="col-md-9">{{ 'ui.classesUnloaded' | translate }}</div>
         <div class="col-md-3 text-end">{{ garbageCollectorMetricsRef.classesUnloaded }}</div>
       </div>
     }

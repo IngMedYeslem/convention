@@ -3,35 +3,35 @@
     <div class="form-card-header">
       <div class="form-card-icon"><fa-icon icon="sitemap" class="text-white fs-5"></fa-icon></div>
       <div class="ms-3">
-        <h5 class="mb-0">{{ unite.id ? 'Modifier' : 'Créer' }} une unité organisationnelle</h5>
+        <h5 class="mb-0">{{ unite.id ? 'Modifier' : 'Créer' }} {{ 'ui.uneUniteOrganisationnelle' | translate }}</h5>
       </div>
     </div>
 
     <div class="form-card-body pt-3">
       <div class="mb-3">
-        <label class="form-label fw-semibold">Nom <span class="text-danger">*</span></label>
+        <label class="form-label fw-semibold">{{ 'ui.nom' | translate }} <span class="text-danger">*</span></label>
         <input type="text" class="form-control" [(ngModel)]="unite.nom" required maxlength="150" />
       </div>
 
       <div class="mb-3">
-        <label class="form-label fw-semibold">Code</label>
+        <label class="form-label fw-semibold">{{ 'ui.code' | translate }}</label>
         <input type="text" class="form-control" [(ngModel)]="unite.code" maxlength="30" placeholder="ex: DIR-01" />
       </div>
 
       <div class="mb-3">
-        <label class="form-label fw-semibold">Niveau hiérarchique <span class="text-danger">*</span></label>
-        <select class="form-select" [(ngModel)]="unite.niveau" title="Niveau hiérarchique">
+        <label class="form-label fw-semibold">{{ 'ui.niveauHierarchique' | translate }} <span class="text-danger">*</span></label>
+        <select class="form-select" [(ngModel)]="unite.niveau" [title]="'ui.niveauHierarchique' | translate">
           @for (n of niveaux; track n) {
-            <option [value]="n">{{ niveauLabel(n) }}</option>
+            <option [value]="n">{{ 'enums.NiveauHierarchique.' + n | translate }}</option>
           }
         </select>
       </div>
 
       @if (parentUnites().length > 0) {
         <div class="mb-3">
-          <label class="form-label fw-semibold">Unité parente</label>
-          <select class="form-select" [(ngModel)]="unite.parentId" title="Unité parente">
-            <option [ngValue]="null">— Aucune —</option>
+          <label class="form-label fw-semibold">{{ 'ui.uniteParente' | translate }}</label>
+          <select class="form-select" [(ngModel)]="unite.parentId" [title]="'ui.uniteParente' | translate">
+            <option [ngValue]="null">{{ 'ui.aucune' | translate }}</option>
             @for (p of parentUnites(); track p.id) {
               <option [ngValue]="p.id">{{ p.nom }}</option>
             }
@@ -41,12 +41,12 @@
     </div>
 
     <div class="form-card-footer">
-      <a routerLink="/unite-organisationnelle" class="btn btn-secondary btn-sm">Annuler</a>
+      <a routerLink="/unite-organisationnelle" class="btn btn-secondary btn-sm">{{ 'ui.annuler' | translate }}</a>
       <button type="button" class="btn btn-primary btn-sm" (click)="save()" [disabled]="isSaving || !unite.nom">
         @if (isSaving) {
           <span class="spinner-border spinner-border-sm me-1"></span>
         }
-        Enregistrer
+        {{ 'ui.enregistrer' | translate }}
       </button>
     </div>
   </div>

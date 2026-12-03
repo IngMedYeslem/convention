@@ -1,4 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { AccountService } from 'app/core/auth/account.service';
+import { translateServerError } from 'app/core/util/server-error';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
@@ -7,11 +10,14 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 @Component({
   selector: 'jhi-payment-detail',
   templateUrl: './payment-detail.component.html',
-  imports: [CommonModule, FontAwesomeModule],
+  imports: [CommonModule, FontAwesomeModule, TranslateModule],
 })
 export class PaymentDetailComponent implements OnInit {
+  protected readonly compte = inject(AccountService);
   payment: any = null;
   paymentId: number;
+
+  private readonly translateSvc = inject(TranslateService);
 
   constructor(
     private route: ActivatedRoute,
@@ -42,7 +48,7 @@ export class PaymentDetailComponent implements OnInit {
   }
 
   delete(): void {
-    if (confirm('Êtes-vous sûr de vouloir supprimer ce paiement ?')) {
+    if (confirm(this.translateSvc.instant('messages.confirmSupprPaiement') as string)) {
       this.http.delete(`/api/payments/${this.paymentId}`).subscribe({
         next: () => {
           this.showSuccessNotification('Paiement supprimé avec succès');
@@ -50,7 +56,7 @@ export class PaymentDetailComponent implements OnInit {
         },
         error: error => {
           console.error('Erreur suppression:', error);
-          alert('Erreur lors de la suppression');
+          alert(translateServerError(this.translateSvc, error, 'messages.erreurSuppression'));
         },
       });
     }

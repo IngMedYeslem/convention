@@ -14,6 +14,13 @@ export interface IAvenant {
   modificationsClauses?: string | null;
   statut?: keyof typeof StatutAvenant | null;
   dateCreation?: dayjs.Dayjs | null;
+  /** Révision des tarifs (null = inchangé), applicable dès la date de signature. */
+  nouveauPrixUnitaireBase?: number | null;
+  nouveauSeuilUnites?: number | null;
+  nouveauPrixUnitaireReduit?: number | null;
+  nouveauMontantMensuelBanque?: number | null;
+  nouveauMontantAnnuelFixe?: number | null;
+  nouveauPrixUnitaireMinistere?: number | null;
   convention?: Pick<IConvention, 'id' | 'numConvention'> | null;
 }
 

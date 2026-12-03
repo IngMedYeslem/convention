@@ -11,11 +11,11 @@
             <h5 class="mb-0 fw-bold">
               {{ editForm.controls.id.value !== null ? 'Éditer la ligne' : 'Nouvelle ligne de facture' }}
             </h5>
-            <small class="opacity-75">Détail d'une prestation rattachée à une facture</small>
+            <small class="opacity-75">{{ 'ui.detailDUnePrestationRattacheeAUne' | translate }}</small>
           </div>
         </div>
         <button type="button" class="btn btn-outline-light btn-sm" (click)="previousState()">
-          <fa-icon icon="arrow-left" class="me-1"></fa-icon> Retour
+          <fa-icon icon="arrow-left" class="me-1"></fa-icon> {{ 'ui.retour' | translate }}
         </button>
       </div>
 
@@ -27,7 +27,7 @@
         <div class="form-section">
           <div class="form-section-title">
             <fa-icon icon="link" class="me-2 text-primary"></fa-icon>
-            Facture liée <span class="text-danger">*</span>
+            {{ 'ui.factureLiee' | translate }} <span class="text-danger">*</span>
           </div>
           <select
             class="form-select"
@@ -35,15 +35,15 @@
             data-cy="facture"
             formControlName="facture"
             [compareWith]="compareFacture"
-            aria-label="Facture liée"
+            [attr.aria-label]="'ui.factureLiee' | translate"
           >
-            <option [ngValue]="null">— Sélectionner une facture —</option>
+            <option [ngValue]="null">{{ 'ui.selectionnerUneFacture' | translate }}</option>
             @for (factureOption of facturesSharedCollection; track $index) {
               <option [ngValue]="factureOption">{{ factureOption.id }}</option>
             }
           </select>
           @if (editForm.get('facture')?.invalid && editForm.get('facture')?.touched) {
-            <div class="invalid-feedback d-block mt-1">Champ obligatoire.</div>
+            <div class="invalid-feedback d-block mt-1">{{ 'ui.champObligatoire' | translate }}</div>
           }
         </div>
 
@@ -51,25 +51,29 @@
         <div class="form-section">
           <div class="form-section-title">
             <fa-icon icon="box" class="me-2 text-primary"></fa-icon>
-            Détail de la prestation
+            {{ 'ui.detailDeLaPrestation' | translate }}
           </div>
           <div class="row g-3">
             <div class="col-12">
-              <label class="form-label" for="field_designation">Désignation <span class="text-danger">*</span></label>
+              <label class="form-label" for="field_designation"
+                >{{ 'ui.designation' | translate }} <span class="text-danger">*</span></label
+              >
               <input
                 type="text"
                 class="form-control"
                 id="field_designation"
                 data-cy="designation"
                 formControlName="designation"
-                placeholder="Décrire la prestation ou le service…"
+                [placeholder]="'ui.decrireLaPrestationOuLeService' | translate"
               />
               @if (editForm.get('designation')?.invalid && editForm.get('designation')?.touched) {
-                <div class="invalid-feedback d-block">Obligatoire, max 200 caractères.</div>
+                <div class="invalid-feedback d-block">{{ 'ui.obligatoireMax200Caracteres' | translate }}</div>
               }
             </div>
             <div class="col-md-4">
-              <label class="form-label" for="field_prixUnitaire">Prix unitaire HT <span class="text-danger">*</span></label>
+              <label class="form-label" for="field_prixUnitaire"
+                >{{ 'ui.prixUnitaireHt' | translate }} <span class="text-danger">*</span></label
+              >
               <div class="input-group">
                 <input
                   type="number"
@@ -82,18 +86,18 @@
                 <span class="input-group-text fw-semibold">MRU</span>
               </div>
               @if (editForm.get('prixUnitaire')?.invalid && editForm.get('prixUnitaire')?.touched) {
-                <div class="invalid-feedback d-block">Obligatoire, valeur positive.</div>
+                <div class="invalid-feedback d-block">{{ 'ui.obligatoireValeurPositive' | translate }}</div>
               }
             </div>
             <div class="col-md-2">
-              <label class="form-label" for="field_quantite">Quantité <span class="text-danger">*</span></label>
+              <label class="form-label" for="field_quantite">{{ 'ui.quantite' | translate }} <span class="text-danger">*</span></label>
               <input type="number" class="form-control" id="field_quantite" data-cy="quantite" formControlName="quantite" placeholder="1" />
               @if (editForm.get('quantite')?.invalid && editForm.get('quantite')?.touched) {
-                <div class="invalid-feedback d-block">Min. 1.</div>
+                <div class="invalid-feedback d-block">{{ 'ui.min1' | translate }}</div>
               }
             </div>
             <div class="col-md-3">
-              <label class="form-label" for="field_montantHT">Montant HT</label>
+              <label class="form-label" for="field_montantHT">{{ 'ui.montantHt' | translate }}</label>
               <div class="input-group">
                 <input
                   type="number"
@@ -101,7 +105,7 @@
                   id="field_montantHT"
                   data-cy="montantHT"
                   formControlName="montantHT"
-                  placeholder="Calculé"
+                  [placeholder]="'ui.calcule' | translate"
                 />
                 <span class="input-group-text fw-semibold">MRU</span>
               </div>
@@ -113,21 +117,21 @@
         <div class="form-section">
           <div class="form-section-title">
             <fa-icon icon="percent" class="me-2 text-primary"></fa-icon>
-            Calcul de la TVA
+            {{ 'ui.calculDeLaTva' | translate }}
           </div>
           <div class="row g-3">
             <div class="col-md-3">
-              <label class="form-label" for="field_tauxTVA">Taux TVA</label>
+              <label class="form-label" for="field_tauxTVA">{{ 'ui.tauxTva' | translate }}</label>
               <div class="input-group">
                 <input type="number" class="form-control" id="field_tauxTVA" data-cy="tauxTVA" formControlName="tauxTVA" placeholder="0" />
                 <span class="input-group-text">%</span>
               </div>
               @if (editForm.get('tauxTVA')?.errors?.min || editForm.get('tauxTVA')?.errors?.max) {
-                <div class="invalid-feedback d-block">Entre 0 et 100.</div>
+                <div class="invalid-feedback d-block">{{ 'ui.entre0Et100' | translate }}</div>
               }
             </div>
             <div class="col-md-4">
-              <label class="form-label" for="field_montantTVA">Montant TVA</label>
+              <label class="form-label" for="field_montantTVA">{{ 'ui.montantTva' | translate }}</label>
               <div class="input-group">
                 <input
                   type="number"
@@ -135,13 +139,13 @@
                   id="field_montantTVA"
                   data-cy="montantTVA"
                   formControlName="montantTVA"
-                  placeholder="Calculé"
+                  [placeholder]="'ui.calcule' | translate"
                 />
                 <span class="input-group-text fw-semibold">MRU</span>
               </div>
             </div>
             <div class="col-md-5">
-              <label class="form-label" for="field_montantTTC">Montant TTC</label>
+              <label class="form-label" for="field_montantTTC">{{ 'ui.montantTtc' | translate }}</label>
               <div class="input-group">
                 <input
                   type="number"
@@ -149,7 +153,7 @@
                   id="field_montantTTC"
                   data-cy="montantTTC"
                   formControlName="montantTTC"
-                  placeholder="Calculé"
+                  [placeholder]="'ui.calcule' | translate"
                 />
                 <span class="input-group-text fw-semibold">MRU</span>
               </div>
@@ -161,7 +165,7 @@
         <div class="form-section">
           <div class="form-section-title">
             <fa-icon icon="comment-alt" class="me-2 text-primary"></fa-icon>
-            Observations
+            {{ 'ui.observations' | translate }}
           </div>
           <input
             type="text"
@@ -169,10 +173,10 @@
             id="field_observations"
             data-cy="observations"
             formControlName="observations"
-            placeholder="Notes complémentaires (max 500 caractères)…"
+            [placeholder]="'ui.notesComplementairesMax500Caracteres' | translate"
           />
           @if (editForm.get('observations')?.errors?.maxlength) {
-            <div class="invalid-feedback d-block mt-1">Max 500 caractères.</div>
+            <div class="invalid-feedback d-block mt-1">{{ 'ui.max500Caracteres' | translate }}</div>
           }
         </div>
       </div>
@@ -180,7 +184,7 @@
       <!-- Pied de carte -->
       <div class="form-card-footer">
         <button type="button" class="btn btn-outline-secondary" (click)="previousState()">
-          <fa-icon icon="ban"></fa-icon>&nbsp;<span>Annuler</span>
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span>{{ 'ui.annuler' | translate }}</span>
         </button>
         <button
           type="submit"
@@ -189,7 +193,7 @@
           [disabled]="editForm.invalid || isSaving"
           class="btn btn-primary px-4"
         >
-          <fa-icon icon="save"></fa-icon>&nbsp;<span>Sauvegarder</span>
+          <fa-icon icon="save"></fa-icon>&nbsp;<span>{{ 'ui.sauvegarder' | translate }}</span>
         </button>
       </div>
     </form>

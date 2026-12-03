@@ -1,0 +1,63 @@
+{
+  "monitoring": {
+    "title": "Contrôle de la facturation",
+    "subtitle": "Pour chaque client : les factures qui devraient exister selon sa convention, face aux factures réellement émises.",
+    "genererConnues": "Générer les factures manquantes",
+    "parClient": "Par client",
+    "aucunClient": "Aucune convention active.",
+    "conventions": "convention(s)",
+    "emises": "émises",
+    "attendues": "Attendues",
+    "montantAttendu": "Montant attendu (HT)",
+    "montantFacture": "Montant facturé (HT)",
+    "rienATraiter": "Aucune ligne pour ce filtre.",
+    "unites": "unités",
+    "selonUnites": "Selon unités consommées",
+    "generer": "Générer",
+    "unitesObligatoires": "Saisissez le nombre d'unités consommées du mois avant de générer la facture.",
+    "factureGeneree": "Facture N° {{ num }} générée.",
+    "generees": "{{ count }} facture(s) générée(s).",
+    "erreurGeneration": "Erreur lors de la génération de la facture.",
+    "regles": "Règle du 15, à partir de la date d'effet de la convention : avant le 15, ce mois est facturé ; le 15 ou après, la facturation commence le mois suivant. Annuel : soit par année civile (facture en janvier, au prorata des mois la première année), soit par année de convention (montant complet au début ou à la fin de chaque année comptée depuis la date d'effet). Le montant facturé doit être exactement égal au montant attendu (HT, TVA 16 %).",
+    "filtre": {
+      "A_TRAITER": "À traiter",
+      "MANQUANTE": "Manquantes",
+      "ECART": "Écarts",
+      "OK": "Conformes",
+      "TOUT": "Tout"
+    },
+    "statut": {
+      "OK": "Conforme",
+      "MANQUANTE": "Manquante",
+      "ECART": "Écart",
+      "A_VENIR": "À venir",
+      "NON_PREVUE": "Non prévue",
+      "EXCLUE": "Exclue (suspension)"
+    },
+    "type": {
+      "ACOMPTE_SIGNATURE": "Tranche 1 — signature",
+      "SOLDE_LIVRAISON": "Tranche 2 — livraison",
+      "MENSUEL_TELECOM": "Mensuel à la consommation",
+      "MENSUEL_BANQUE": "Forfait mensuel",
+      "ANNUEL_MINISTERE_FIXE": "Forfait annuel",
+      "ANNUEL_MINISTERE_UNITES": "Annuel par unités",
+      "NON_PREVUE": "Hors échéancier",
+      "ANNEE_CONTRAT_FIXE": "Forfait annuel (année de convention)",
+      "ANNEE_CONTRAT_UNITES": "Annuel par unités (année de convention)"
+    },
+    "categorie": {
+      "MENSUEL_CONSOMMATION": "Mensuel à la consommation (unités × prix dégressif)",
+      "MONTANT_FIXE_MENSUEL": "Forfait mensuel fixe",
+      "ANNUEL": "Annuel (forfait fixe ou au nombre d'unités)"
+    },
+    "col": {
+      "convention": "Convention",
+      "echeance": "Échéance",
+      "periode": "Période",
+      "attendu": "Attendu (HT)",
+      "facture": "Facturé (HT)",
+      "ecart": "Écart",
+      "statut": "Statut"
+    }
+  }
+}

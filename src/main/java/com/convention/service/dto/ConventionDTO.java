@@ -1,7 +1,10 @@
 package com.convention.service.dto;
 
+import com.convention.domain.enumeration.BaseAnnuelle;
+import com.convention.domain.enumeration.CategorieConvention;
 import com.convention.domain.enumeration.EtapeApprobation;
 import com.convention.domain.enumeration.PeriodeEcheance;
+import com.convention.domain.enumeration.SousTypeMinistere;
 import com.convention.domain.enumeration.StatutConvention;
 import com.convention.domain.enumeration.TypeConvention;
 import jakarta.validation.constraints.*;
@@ -84,6 +87,57 @@ public class ConventionDTO implements Serializable {
     private Long createdByUniteId;
 
     private String createdByUniteNom;
+
+    private CategorieConvention categorieConvention;
+
+    @DecimalMin(value = "0")
+    private BigDecimal montantInitial;
+
+    @DecimalMin(value = "0")
+    private BigDecimal montantASignature;
+
+    @DecimalMin(value = "0")
+    private BigDecimal montantALivraison;
+
+    @DecimalMin(value = "0")
+    private BigDecimal montantSupplementSignature;
+
+    @jakarta.validation.constraints.Size(max = 200)
+    private String libelleSupplementSignature;
+
+    @DecimalMin(value = "0")
+    private BigDecimal montantSupplementLivraison;
+
+    @jakarta.validation.constraints.Size(max = 200)
+    private String libelleSupplementLivraison;
+
+    private java.time.LocalDate dateLivraisonService;
+
+    // Télécom
+    @DecimalMin(value = "0")
+    private BigDecimal prixUnitaireBase;
+
+    private Integer seuilUnites;
+
+    @DecimalMin(value = "0")
+    private BigDecimal prixUnitaireReduit;
+
+    // Banque
+    @DecimalMin(value = "0")
+    private BigDecimal montantMensuelBanque;
+
+    // Ministère
+    private SousTypeMinistere sousTypeMinistere;
+
+    private BaseAnnuelle baseAnnuelle;
+
+    @DecimalMin(value = "0")
+    private BigDecimal montantAnnuelFixe;
+
+    private Integer nombreUnitesAnnuel;
+
+    @DecimalMin(value = "0")
+    private BigDecimal prixUnitaireMinistere;
 
     public Long getId() {
         return id;
@@ -291,6 +345,150 @@ public class ConventionDTO implements Serializable {
 
     public void setCreatedByUniteNom(String createdByUniteNom) {
         this.createdByUniteNom = createdByUniteNom;
+    }
+
+    public CategorieConvention getCategorieConvention() {
+        return categorieConvention;
+    }
+
+    public void setCategorieConvention(CategorieConvention categorieConvention) {
+        this.categorieConvention = categorieConvention;
+    }
+
+    public BigDecimal getMontantInitial() {
+        return montantInitial;
+    }
+
+    public void setMontantInitial(BigDecimal montantInitial) {
+        this.montantInitial = montantInitial;
+    }
+
+    public BigDecimal getMontantASignature() {
+        return montantASignature;
+    }
+
+    public void setMontantASignature(BigDecimal montantASignature) {
+        this.montantASignature = montantASignature;
+    }
+
+    public BigDecimal getMontantSupplementSignature() {
+        return montantSupplementSignature;
+    }
+
+    public void setMontantSupplementSignature(BigDecimal montantSupplementSignature) {
+        this.montantSupplementSignature = montantSupplementSignature;
+    }
+
+    public String getLibelleSupplementSignature() {
+        return libelleSupplementSignature;
+    }
+
+    public void setLibelleSupplementSignature(String libelleSupplementSignature) {
+        this.libelleSupplementSignature = libelleSupplementSignature;
+    }
+
+    public BigDecimal getMontantSupplementLivraison() {
+        return montantSupplementLivraison;
+    }
+
+    public void setMontantSupplementLivraison(BigDecimal montantSupplementLivraison) {
+        this.montantSupplementLivraison = montantSupplementLivraison;
+    }
+
+    public String getLibelleSupplementLivraison() {
+        return libelleSupplementLivraison;
+    }
+
+    public void setLibelleSupplementLivraison(String libelleSupplementLivraison) {
+        this.libelleSupplementLivraison = libelleSupplementLivraison;
+    }
+
+    public BigDecimal getMontantALivraison() {
+        return montantALivraison;
+    }
+
+    public void setMontantALivraison(BigDecimal montantALivraison) {
+        this.montantALivraison = montantALivraison;
+    }
+
+    public java.time.LocalDate getDateLivraisonService() {
+        return dateLivraisonService;
+    }
+
+    public void setDateLivraisonService(java.time.LocalDate dateLivraisonService) {
+        this.dateLivraisonService = dateLivraisonService;
+    }
+
+    public BigDecimal getPrixUnitaireBase() {
+        return prixUnitaireBase;
+    }
+
+    public void setPrixUnitaireBase(BigDecimal prixUnitaireBase) {
+        this.prixUnitaireBase = prixUnitaireBase;
+    }
+
+    public Integer getSeuilUnites() {
+        return seuilUnites;
+    }
+
+    public void setSeuilUnites(Integer seuilUnites) {
+        this.seuilUnites = seuilUnites;
+    }
+
+    public BigDecimal getPrixUnitaireReduit() {
+        return prixUnitaireReduit;
+    }
+
+    public void setPrixUnitaireReduit(BigDecimal prixUnitaireReduit) {
+        this.prixUnitaireReduit = prixUnitaireReduit;
+    }
+
+    public BigDecimal getMontantMensuelBanque() {
+        return montantMensuelBanque;
+    }
+
+    public void setMontantMensuelBanque(BigDecimal montantMensuelBanque) {
+        this.montantMensuelBanque = montantMensuelBanque;
+    }
+
+    public BaseAnnuelle getBaseAnnuelle() {
+        return baseAnnuelle;
+    }
+
+    public void setBaseAnnuelle(BaseAnnuelle baseAnnuelle) {
+        this.baseAnnuelle = baseAnnuelle;
+    }
+
+    public SousTypeMinistere getSousTypeMinistere() {
+        return sousTypeMinistere;
+    }
+
+    public void setSousTypeMinistere(SousTypeMinistere sousTypeMinistere) {
+        this.sousTypeMinistere = sousTypeMinistere;
+    }
+
+    public BigDecimal getMontantAnnuelFixe() {
+        return montantAnnuelFixe;
+    }
+
+    public void setMontantAnnuelFixe(BigDecimal montantAnnuelFixe) {
+        this.montantAnnuelFixe = montantAnnuelFixe;
+    }
+
+    public Integer getNombreUnitesAnnuel() {
+        return nombreUnitesAnnuel;
+    }
+
+    public void setNombreUnitesAnnuel(Integer nombreUnitesAnnuel) {
+        this.nombreUnitesAnnuel = nombreUnitesAnnuel;
+    }
+
+    public BigDecimal getPrixUnitaireMinistere() {
+        return prixUnitaireMinistere;
+    }
+
+    public void setPrixUnitaireMinistere(BigDecimal prixUnitaireMinistere) {
+        this.prixUnitaireMinistere = prixUnitaireMinistere;
     }
 
     @Override

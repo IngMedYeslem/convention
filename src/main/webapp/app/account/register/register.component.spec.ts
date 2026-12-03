@@ -4,7 +4,7 @@ import { FormBuilder } from '@angular/forms';
 import { of, throwError } from 'rxjs';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
-import { EMAIL_ALREADY_USED_TYPE, LOGIN_ALREADY_USED_TYPE } from 'app/config/error.constants';
+import { LOGIN_ALREADY_USED_TYPE } from 'app/config/error.constants';
 
 import { RegisterService } from './register.service';
 import RegisterComponent from './register.component';
@@ -52,14 +52,14 @@ describe('RegisterComponent', () => {
       tick();
 
       expect(service.save).toHaveBeenCalledWith({
-        email: '',
-        password: 'password',
         login: '',
+        firstName: '',
+        lastName: '',
+        password: 'password',
         langKey: 'fr',
       });
       expect(comp.success()).toBe(true);
       expect(comp.errorUserExists()).toBe(false);
-      expect(comp.errorEmailExists()).toBe(false);
       expect(comp.error()).toBe(false);
     }),
   ));
@@ -78,26 +78,6 @@ describe('RegisterComponent', () => {
       tick();
 
       expect(comp.errorUserExists()).toBe(true);
-      expect(comp.errorEmailExists()).toBe(false);
-      expect(comp.error()).toBe(false);
-    }),
-  ));
-
-  it('should notify of email existence upon 400/email address already in use', inject(
-    [RegisterService],
-    fakeAsync((service: RegisterService) => {
-      const err = { status: 400, error: { type: EMAIL_ALREADY_USED_TYPE } };
-      jest.spyOn(service, 'save').mockReturnValue(throwError(() => err));
-      comp.registerForm.patchValue({
-        password: 'password',
-        confirmPassword: 'password',
-      });
-
-      comp.register();
-      tick();
-
-      expect(comp.errorEmailExists()).toBe(true);
-      expect(comp.errorUserExists()).toBe(false);
       expect(comp.error()).toBe(false);
     }),
   ));
@@ -116,7 +96,6 @@ describe('RegisterComponent', () => {
       tick();
 
       expect(comp.errorUserExists()).toBe(false);
-      expect(comp.errorEmailExists()).toBe(false);
       expect(comp.error()).toBe(true);
     }),
   ));

@@ -1,0 +1,12 @@
+{
+  "conventionApp": {
+    "StatutFacture": {
+      "null": "",
+      "BROUILLON": "مسودة",
+      "EMISE": "صادرة",
+      "PAYEE": "مدفوعة",
+      "ANNULEE": "ملغاة",
+      "IMPAYEE": "غير مدفوعة"
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { AccountService } from 'app/core/auth/account.service';
 import { Component, inject, input } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
@@ -12,6 +13,7 @@ import { IClient } from '../client.model';
   imports: [SharedModule, RouterModule, FormatMediumDatetimePipe],
 })
 export class ClientDetailComponent {
+  protected readonly compte = inject(AccountService);
   client = input<IClient | null>(null);
 
   protected dataUtils = inject(DataUtils);

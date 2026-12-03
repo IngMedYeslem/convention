@@ -1,0 +1,29 @@
+{
+  "historiqueStatut": {
+    "titre": "Historique des statuts",
+    "vide": "Aucun changement de statut enregistré (l'historique commence avec cette version de l'application).",
+    "date": "Date",
+    "action": "Action",
+    "statut": "Statut",
+    "par": "Par",
+    "commentaire": "Commentaire",
+    "actions": {
+      "CREATION": "Création",
+      "SOUMISSION": "Soumission",
+      "RAPPEL": "Rappel par le service",
+      "APPROBATION_DEPARTEMENT": "Approbation du département",
+      "APPROBATION_DIRECTION": "Activation par la Direction",
+      "REJET": "Rejet",
+      "SUSPENSION": "Suspension",
+      "REACTIVATION": "Réactivation",
+      "CLOTURE": "Clôture",
+      "ANNULATION": "Annulation"
+    },
+    "niveaux": {
+      "SERVICE": "service",
+      "DEPARTEMENT": "département",
+      "DIRECTION": "direction",
+      "ADMIN": "administrateur"
+    }
+  }
+}

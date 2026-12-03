@@ -13,6 +13,8 @@ public interface AvenantRepository extends JpaRepository<AvenantEntity, Long> {
 
     List<AvenantEntity> findByStatut(StatutAvenant statut);
 
+    List<AvenantEntity> findByConventionIdAndStatutOrderByDateSignatureAsc(Long conventionId, StatutAvenant statut);
+
     Optional<Integer> findTopNumeroAvenantByConventionId(Long conventionId);
 
     @Query("SELECT MAX(a.numeroAvenant) FROM AvenantEntity a WHERE a.convention.id = :conventionId")

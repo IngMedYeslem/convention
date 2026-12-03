@@ -1,0 +1,33 @@
+{
+  "conventionApp": {
+    "convention": {
+      "home": {
+        "title": "الاتفاقيات",
+        "refreshListLabel": "تحديث القائمة",
+        "createLabel": "إنشاء اتفاقية جديد",
+        "createOrEditLabel": "إنشاء أو تعديل اتفاقية",
+        "notFound": "لا يوجد أي اتفاقية"
+      },
+      "created": "تم إنشاء اتفاقية جديد بالمعرف {{ param }}",
+      "updated": "تم تحديث اتفاقية ذي المعرف {{ param }}",
+      "deleted": "تم حذف اتفاقية ذي المعرف {{ param }}",
+      "delete": {
+        "question": "هل أنت متأكد من حذف اتفاقية {{ id }}؟"
+      },
+      "detail": {
+        "title": "اتفاقية"
+      },
+      "id": "المعرف",
+      "numConvention": "رقم الاتفاقية",
+      "dateSignConv": "تاريخ التوقيع",
+      "dateDebutConv": "تاريخ سريان الاتفاقية",
+      "echeanceConv": "الدورية",
+      "redevance": "الإتاوة",
+      "nomResponsable": "المسؤول",
+      "statut": "الحالة",
+      "dateCreation": "تاريخ الإنشاء",
+      "dateModification": "تاريخ التعديل",
+      "client": "الزبون"
+    }
+  }
+}

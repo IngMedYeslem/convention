@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Convention annuelle : année civile au prorata (null / ANNEE_CIVILE) ou année contractuelle de date à date. -->
+    <changeSet id="20261202000002-1" author="convention">
+        <addColumn tableName="convention">
+            <column name="base_annuelle" type="varchar(30)"/>
+        </addColumn>
+    </changeSet>
+</databaseChangeLog>

@@ -35,6 +35,10 @@ export class UserManagementService {
     return this.http.delete(`${this.resourceUrl}/${login}`);
   }
 
+  resetPassword(login: string): Observable<{ newPassword: string }> {
+    return this.http.post<{ newPassword: string }>(`${this.resourceUrl}/${login}/reset-password`, {});
+  }
+
   authorities(): Observable<string[]> {
     return this.http
       .get<{ name: string }[]>(this.applicationConfigService.getEndpointFor('api/authorities'))

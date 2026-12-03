@@ -24,9 +24,6 @@
           <dt><span jhiTranslate="userManagement.lastName">Nom</span></dt>
           <dd>{{ userRef.lastName }}</dd>
 
-          <dt><span jhiTranslate="userManagement.email">Email</span></dt>
-          <dd>{{ userRef.email }}</dd>
-
           <dt><span jhiTranslate="userManagement.langKey">Langue</span></dt>
           <dd>{{ userRef.langKey }}</dd>
 
@@ -53,7 +50,7 @@
             </ul>
           </dd>
 
-          <dt>Unité organisationnelle</dt>
+          <dt>{{ 'ui.uniteOrganisationnelle' | translate }}</dt>
           <dd>
             @if (userRef.uniteOrgNom) {
               <span
@@ -65,9 +62,11 @@
               >
                 {{ userRef.uniteOrgNom }}
               </span>
-              <small class="text-muted ms-2">{{ userRef.niveauHierarchique }}</small>
+              <small class="text-muted ms-2">{{
+                userRef.niveauHierarchique ? ('enums.NiveauHierarchique.' + userRef.niveauHierarchique | translate) : ''
+              }}</small>
             } @else {
-              <span class="text-muted">— Accès global</span>
+              <span class="text-muted">{{ 'ui.accesGlobal' | translate }}</span>
             }
           </dd>
         </dl>

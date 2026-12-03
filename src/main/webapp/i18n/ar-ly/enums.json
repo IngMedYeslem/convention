@@ -1,0 +1,59 @@
+{
+  "enums": {
+    "NiveauHierarchique": {
+      "SERVICE": "مصلحة",
+      "DEPARTEMENT": "قطاع",
+      "DIRECTION": "إدارة"
+    },
+    "TypeAvenant": {
+      "PROLONGATION": "تمديد",
+      "REVISION_MONTANT": "مراجعة المبلغ",
+      "MODIFICATION_CLAUSES": "تعديل البنود",
+      "RESILIATION_ANTICIPEE": "فسخ مسبق",
+      "SUSPENSION": "تعليق",
+      "AUTRE": "أخرى"
+    },
+    "StatutAvenant": {
+      "BROUILLON": "مسودة",
+      "EN_VALIDATION": "قيد المصادقة",
+      "SIGNE": "موقّع",
+      "ANNULE": "ملغى"
+    },
+    "TypeDocument": {
+      "CONVENTION_SIGNEE": "الاتفاقية الموقعة",
+      "AVENANT": "ملحق",
+      "DELEGATION": "تفويض التوقيع",
+      "ETUDE_JURIDIQUE": "دراسة قانونية",
+      "RAPPORT_SUIVI": "تقرير متابعة",
+      "AUTRE": "أخرى"
+    },
+    "TypeConvention": {
+      "COOPERATION": "اتفاقية تعاون",
+      "PARTENARIAT": "اتفاقية شراكة",
+      "PRESTATION_SERVICE": "اتفاقية تقديم خدمات",
+      "FINANCEMENT": "اتفاقية تمويل",
+      "ECHANGE": "اتفاقية تبادل البيانات",
+      "CADRE": "اتفاقية إطارية",
+      "AUTRE": "نوع آخر من الاتفاقيات"
+    },
+    "CategorieConvention": {
+      "MENSUEL_CONSOMMATION": "شهري حسب الاستهلاك (وحدات × سعر متناقص)",
+      "MONTANT_FIXE_MENSUEL": "مبلغ شهري ثابت",
+      "ANNUEL": "سنوي (مبلغ ثابت أو حسب عدد الوحدات)"
+    },
+    "SousTypeMinistere": {
+      "MONTANT_FIXE_ANNUEL": "مبلغ سنوي ثابت",
+      "BASE_UNITES_ANNUELLES": "سنوي حسب عدد الوحدات (وحدات × سعر الوحدة)"
+    },
+    "BaseAnnuelle": {
+      "ANNEE_CIVILE": "السنة الميلادية (يناير، بالتناسب في السنة الأولى)",
+      "ANNEE_CONTRACTUELLE_DEBUT": "سنة الاتفاقية، تُدفع في بداية كل سنة",
+      "ANNEE_CONTRACTUELLE_FIN": "سنة الاتفاقية، تُدفع عند نهاية كل سنة"
+    },
+    "BaseAnnuelleAide": {
+      "ANNEE_CIVILE": "فاتورة في يناير عن السنة الميلادية؛ السنة الأولى بالتناسب مع الأشهر المتبقية (قاعدة 15).",
+      "ANNEE_CONTRACTUELLE_DEBUT": "المبلغ السنوي كاملاً عن كل سنة تُحسب من تاريخ بداية الاتفاقية إلى نفس التاريخ من السنة الموالية، يُفوتر في أول يوم من السنة.",
+      "ANNEE_CONTRACTUELLE_FIN": "المبلغ السنوي كاملاً عن كل سنة تُحسب من تاريخ بداية الاتفاقية إلى نفس التاريخ من السنة الموالية، يُفوتر في آخر يوم من السنة («عند نهاية كل سنة من مدة الاتفاقية»)."
+    }
+  }
+}

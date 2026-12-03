@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Révision des tarifs par avenant : nouveaux prix applicables à partir de la date de signature (null = inchangé). -->
+    <changeSet id="20261126000001-1" author="convention">
+        <addColumn tableName="avenant">
+            <column name="nouveau_prix_unitaire_base" type="decimal(21,2)"/>
+            <column name="nouveau_seuil_unites" type="integer"/>
+            <column name="nouveau_prix_unitaire_reduit" type="decimal(21,2)"/>
+            <column name="nouveau_montant_mensuel_banque" type="decimal(21,2)"/>
+            <column name="nouveau_montant_annuel_fixe" type="decimal(21,2)"/>
+            <column name="nouveau_prix_unitaire_ministere" type="decimal(21,2)"/>
+        </addColumn>
+    </changeSet>
+</databaseChangeLog>

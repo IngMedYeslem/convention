@@ -1,0 +1,11 @@
+{
+  "conventionApp": {
+    "TypeFacture": {
+      "null": "",
+      "NORMALE": "عادية",
+      "AVOIR": "إشعار دائن",
+      "ACOMPTE": "دفعة التوقيع",
+      "SOLDE": "دفعة التسليم"
+    }
+  }
+}

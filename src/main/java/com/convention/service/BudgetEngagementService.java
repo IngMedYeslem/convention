@@ -3,6 +3,7 @@ package com.convention.service;
 import com.convention.repository.BudgetEngagementRepository;
 import com.convention.service.dto.BudgetEngagementDTO;
 import com.convention.service.mapper.BudgetEngagementMapper;
+import com.convention.web.rest.errors.BadRequestAlertException;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
@@ -46,10 +47,12 @@ public class BudgetEngagementService {
     }
 
     public BudgetEngagementDTO enregistrerConsommation(Long id, BigDecimal montant) {
-        var entity = budgetRepository.findById(id).orElseThrow(() -> new RuntimeException("Budget engagement introuvable: " + id));
+        var entity = budgetRepository
+            .findById(id)
+            .orElseThrow(() -> new BadRequestAlertException("Budget engagement introuvable: " + id, "budgetEngagement", "idnotfound"));
         BigDecimal total = entity.getMontantConsomme() != null ? entity.getMontantConsomme().add(montant) : montant;
         if (total.compareTo(entity.getMontantAutorise()) > 0) {
-            throw new RuntimeException("Montant consommé dépasse le montant autorisé");
+            throw new BadRequestAlertException("Montant consommé dépasse le montant autorisé", "budgetEngagement", "budgetdepasse");
         }
         entity.setMontantConsomme(total);
         return budgetMapper.toDto(budgetRepository.save(entity));

@@ -35,7 +35,6 @@ class UserMapperTest {
         user.setLogin(DEFAULT_LOGIN);
         user.setPassword(RandomStringUtils.insecure().nextAlphanumeric(60));
         user.setActivated(true);
-        user.setEmail("johndoe@localhost");
         user.setFirstName("john");
         user.setLastName("doe");
         user.setImageUrl("image_url");
@@ -62,7 +61,6 @@ class UserMapperTest {
         assertThat(convertedUserDto.getLogin()).isEqualTo(user.getLogin());
         assertThat(convertedUserDto.getFirstName()).isEqualTo(user.getFirstName());
         assertThat(convertedUserDto.getLastName()).isEqualTo(user.getLastName());
-        assertThat(convertedUserDto.getEmail()).isEqualTo(user.getEmail());
         assertThat(convertedUserDto.isActivated()).isEqualTo(user.isActivated());
         assertThat(convertedUserDto.getImageUrl()).isEqualTo(user.getImageUrl());
         assertThat(convertedUserDto.getCreatedBy()).isEqualTo(user.getCreatedBy());
@@ -81,7 +79,6 @@ class UserMapperTest {
         assertThat(convertedUser.getLogin()).isEqualTo(userDto.getLogin());
         assertThat(convertedUser.getFirstName()).isEqualTo(userDto.getFirstName());
         assertThat(convertedUser.getLastName()).isEqualTo(userDto.getLastName());
-        assertThat(convertedUser.getEmail()).isEqualTo(userDto.getEmail());
         assertThat(convertedUser.isActivated()).isEqualTo(userDto.isActivated());
         assertThat(convertedUser.getImageUrl()).isEqualTo(userDto.getImageUrl());
         assertThat(convertedUser.getLangKey()).isEqualTo(userDto.getLangKey());

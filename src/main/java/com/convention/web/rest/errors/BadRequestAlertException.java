@@ -1,6 +1,7 @@
 package com.convention.web.rest.errors;
 
 import java.net.URI;
+import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.ErrorResponseException;
 import tech.jhipster.web.rest.errors.ProblemDetailWithCause;
@@ -20,6 +21,18 @@ public class BadRequestAlertException extends ErrorResponseException {
     }
 
     public BadRequestAlertException(URI type, String defaultMessage, String entityName, String errorKey) {
+        this(type, defaultMessage, entityName, errorKey, entityName);
+    }
+
+    /**
+     * Erreur métier traduisible : le client affiche la traduction de {@code error.<errorKey>}
+     * dans la langue choisie, en y injectant {@code params} (ex. {"mois": "03/2026"}).
+     */
+    public BadRequestAlertException(String defaultMessage, String entityName, String errorKey, Map<String, ?> params) {
+        this(ErrorConstants.DEFAULT_TYPE, defaultMessage, entityName, errorKey, params);
+    }
+
+    private BadRequestAlertException(URI type, String defaultMessage, String entityName, String errorKey, Object params) {
         super(
             HttpStatus.BAD_REQUEST,
             ProblemDetailWithCauseBuilder.instance()
@@ -27,7 +40,7 @@ public class BadRequestAlertException extends ErrorResponseException {
                 .withType(type)
                 .withTitle(defaultMessage)
                 .withProperty("message", "error." + errorKey)
-                .withProperty("params", entityName)
+                .withProperty("params", params)
                 .build(),
             null
         );

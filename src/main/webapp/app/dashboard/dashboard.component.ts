@@ -1,3 +1,5 @@
+import { translateServerError } from 'app/core/util/server-error';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { AfterViewInit, Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { CommonModule, CurrencyPipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
@@ -10,10 +12,11 @@ import { AccountService } from 'app/core/auth/account.service';
   selector: 'jhi-dashboard',
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss'],
-  imports: [CommonModule, CurrencyPipe, RouterModule, FontAwesomeModule],
+  imports: [CommonModule, CurrencyPipe, RouterModule, FontAwesomeModule, TranslateModule],
 })
 export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly account = inject(AccountService).trackCurrentAccount();
+  private readonly translate = inject(TranslateService);
 
   statistics: any = {};
   conventionsAlerte: any[] = [];
@@ -92,7 +95,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   rejeter(id: number): void {
-    const commentaire = prompt('Motif du rejet (optionnel) :') ?? '';
+    const commentaire = prompt(this.translate.instant('messages.motifRejet') as string) ?? '';
     this.http.put(`/api/convention-workflow/${id}/rejeter?commentaire=${encodeURIComponent(commentaire)}`, {}).subscribe({
       next: () => {
         this.loadConventionsPendingApproval();
@@ -106,11 +109,11 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   generateAllInvoices(): void {
     this.http.post('/api/facture-generation/active-conventions', {}).subscribe({
       next: (response: any) => {
-        const count = Array.isArray(response) ? response.length : 'Toutes les';
-        this.showToast(`${count} facture(s) générée(s) avec succès !`, 'success');
+        const count = Array.isArray(response) ? response.length : 0;
+        this.showToast(this.translate.instant('monitoring.generees', { count }), 'success');
         this.loadStatistics();
       },
-      error: () => this.showToast('Erreur lors de la génération des factures', 'danger'),
+      error: err => this.showToast(translateServerError(this.translate, err, 'monitoring.erreurGeneration'), 'danger'),
     });
   }
 

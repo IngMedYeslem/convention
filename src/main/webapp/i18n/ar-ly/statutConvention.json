@@ -1,0 +1,15 @@
+{
+  "conventionApp": {
+    "StatutConvention": {
+      "null": "",
+      "BROUILLON": "مسودة",
+      "SOUMIS": "مُرسلة",
+      "APPROUVE_DEPT": "موافق عليها من القطاع",
+      "ACTIVE": "سارية",
+      "SUSPENDUE": "موقوفة",
+      "TERMINEE": "منتهية",
+      "ANNULEE": "ملغاة",
+      "REJETE": "مرفوضة"
+    }
+  }
+}

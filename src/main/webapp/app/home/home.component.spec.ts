@@ -17,7 +17,6 @@ describe('Home Component', () => {
   const account: Account = {
     activated: true,
     authorities: [],
-    email: '',
     firstName: null,
     langKey: '',
     lastName: null,

@@ -11,11 +11,6 @@ import { IUniteOrganisationnelle } from 'app/entities/unite-organisationnelle/un
 
 const userTemplate = {} as IUser;
 
-const newUser: IUser = {
-  langKey: 'fr',
-  activated: true,
-} as IUser;
-
 @Component({
   selector: 'jhi-user-mgmt-update',
   templateUrl: './user-management-update.component.html',
@@ -39,11 +34,6 @@ export default class UserManagementUpdateComponent implements OnInit {
       ],
     }),
     firstName: new FormControl(userTemplate.firstName, { validators: [Validators.maxLength(50)] }),
-    lastName: new FormControl(userTemplate.lastName, { validators: [Validators.maxLength(50)] }),
-    email: new FormControl(userTemplate.email, {
-      nonNullable: true,
-      validators: [Validators.minLength(5), Validators.maxLength(254), Validators.email],
-    }),
     activated: new FormControl(userTemplate.activated, { nonNullable: true }),
     langKey: new FormControl(userTemplate.langKey, { nonNullable: true }),
     authorities: new FormControl(userTemplate.authorities, { nonNullable: true }),
@@ -56,27 +46,10 @@ export default class UserManagementUpdateComponent implements OnInit {
 
   ngOnInit(): void {
     this.route.data.subscribe(({ user }) => {
-      if (user) {
-        this.editForm.reset({ ...user, uniteOrgId: user.uniteOrgId ?? null });
-      } else {
-        this.editForm.reset(newUser);
-      }
+      this.editForm.reset({ ...user, uniteOrgId: user.uniteOrgId ?? null });
     });
     this.userService.authorities().subscribe(authorities => this.authorities.set(authorities));
     this.http.get<IUniteOrganisationnelle[]>('/api/unite-organisationnelles').subscribe(u => (this.unites = u));
-  }
-
-  niveauLabel(niveau: string | null | undefined): string {
-    switch (niveau) {
-      case 'SERVICE':
-        return 'Service';
-      case 'DEPARTEMENT':
-        return 'Département';
-      case 'DIRECTION':
-        return 'Direction';
-      default:
-        return niveau ?? '';
-    }
   }
 
   previousState(): void {
@@ -86,17 +59,10 @@ export default class UserManagementUpdateComponent implements OnInit {
   save(): void {
     this.isSaving.set(true);
     const user = this.editForm.getRawValue();
-    if (user.id !== null) {
-      this.userService.update(user).subscribe({
-        next: () => this.onSaveSuccess(),
-        error: () => this.onSaveError(),
-      });
-    } else {
-      this.userService.create(user).subscribe({
-        next: () => this.onSaveSuccess(),
-        error: () => this.onSaveError(),
-      });
-    }
+    this.userService.update(user).subscribe({
+      next: () => this.onSaveSuccess(),
+      error: () => this.onSaveError(),
+    });
   }
 
   private onSaveSuccess(): void {

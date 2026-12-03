@@ -1,0 +1,59 @@
+{
+  "enums": {
+    "NiveauHierarchique": {
+      "SERVICE": "Service",
+      "DEPARTEMENT": "Département",
+      "DIRECTION": "Direction"
+    },
+    "TypeAvenant": {
+      "PROLONGATION": "Prolongation",
+      "REVISION_MONTANT": "Révision du montant",
+      "MODIFICATION_CLAUSES": "Modification des clauses",
+      "RESILIATION_ANTICIPEE": "Résiliation anticipée",
+      "SUSPENSION": "Suspension",
+      "AUTRE": "Autre"
+    },
+    "StatutAvenant": {
+      "BROUILLON": "Brouillon",
+      "EN_VALIDATION": "En validation",
+      "SIGNE": "Signé",
+      "ANNULE": "Annulé"
+    },
+    "TypeDocument": {
+      "CONVENTION_SIGNEE": "Convention signée",
+      "AVENANT": "Avenant",
+      "DELEGATION": "Délégation de signature",
+      "ETUDE_JURIDIQUE": "Étude juridique",
+      "RAPPORT_SUIVI": "Rapport de suivi",
+      "AUTRE": "Autre"
+    },
+    "TypeConvention": {
+      "COOPERATION": "Convention de coopération",
+      "PARTENARIAT": "Convention de partenariat",
+      "PRESTATION_SERVICE": "Convention de prestation de services",
+      "FINANCEMENT": "Convention de financement",
+      "ECHANGE": "Convention d'échange de données",
+      "CADRE": "Convention-cadre",
+      "AUTRE": "Autre type de convention"
+    },
+    "CategorieConvention": {
+      "MENSUEL_CONSOMMATION": "Mensuel à la consommation (unités × prix dégressif)",
+      "MONTANT_FIXE_MENSUEL": "Forfait mensuel fixe",
+      "ANNUEL": "Annuel (forfait fixe ou au nombre d'unités)"
+    },
+    "SousTypeMinistere": {
+      "MONTANT_FIXE_ANNUEL": "Forfait annuel fixe",
+      "BASE_UNITES_ANNUELLES": "Annuel au nombre d'unités (unités × prix unitaire)"
+    },
+    "BaseAnnuelle": {
+      "ANNEE_CIVILE": "Année civile (janvier, prorata la 1re année)",
+      "ANNEE_CONTRACTUELLE_DEBUT": "Année de convention, payable au début de chaque année",
+      "ANNEE_CONTRACTUELLE_FIN": "Année de convention, payable à la fin de chaque année"
+    },
+    "BaseAnnuelleAide": {
+      "ANNEE_CIVILE": "Facture en janvier pour l'année civile ; la première année au prorata des mois restants (règle du 15).",
+      "ANNEE_CONTRACTUELLE_DEBUT": "Montant annuel complet pour chaque année comptée de date à date depuis le début de la convention, facturé le premier jour de l'année.",
+      "ANNEE_CONTRACTUELLE_FIN": "Montant annuel complet pour chaque année comptée de date à date depuis le début de la convention, facturé le dernier jour de l'année (« à la fin de chaque année de la convention »)."
+    }
+  }
+}

@@ -19,7 +19,6 @@ describe('SettingsComponent', () => {
     firstName: 'John',
     lastName: 'Doe',
     activated: true,
-    email: 'john.doe@mail.com',
     langKey: 'fr',
     login: 'john',
     authorities: [],
@@ -49,7 +48,6 @@ describe('SettingsComponent', () => {
     const settingsFormValues = {
       firstName: 'John',
       lastName: 'Doe',
-      email: 'john.doe@mail.com',
       langKey: 'fr',
     };
 

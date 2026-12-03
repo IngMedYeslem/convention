@@ -1,0 +1,64 @@
+{
+  "print": {
+    "retour": "← Retour",
+    "imprimer": "Imprimer / Enregistrer PDF",
+    "orgName": "AGENCE NATIONALE DU REGISTRE DE LA POPULATION<br />ET DES TITRES SÉCURISÉS",
+    "orgAddress": "Nouakchott — République Islamique de Mauritanie",
+    "numero": "N°",
+    "date": "Date",
+    "convention": "Convention N°",
+    "objet": "Objet",
+    "footerOrg": "ANRPTS — Agence Nationale du Registre de la Population et des Titres Sécurisés",
+    "footerAddress": "Nouakchott, Mauritanie",
+    "facture": {
+      "title": "FACTURE",
+      "refPrec": "Réf. précédente",
+      "destinataire": "DESTINATAIRE",
+      "email": "Email",
+      "nif": "NIF",
+      "rc": "RC",
+      "attention": "À l'attention de",
+      "designation": "Désignation",
+      "prixUnitaire": "Prix unitaire",
+      "quantite": "Qté",
+      "montantHT": "Montant HT",
+      "tauxTva": "TVA %",
+      "tva": "TVA",
+      "montantTTC": "Montant TTC",
+      "aucuneLigne": "Aucune ligne de détail",
+      "totalHT": "Total Hors Taxes",
+      "totalTTC": "TOTAL TTC",
+      "arrete": "Arrêté la présente facture à la somme de",
+      "observations": "Observations",
+      "conditions1": "Conformément aux dispositions de la convention en vigueur, nous vous prions de bien vouloir régler le montant de la présente facture dans les délais impartis.",
+      "conditions2": "Le paiement peut être effectué par virement bancaire, chèque ou espèces auprès de nos services.",
+      "dg": "Le Directeur Général",
+      "signature": "Signature et cachet",
+      "paiementTitre": "Modalités de paiement",
+      "paiementTexte": "Paiement par virement au profit de l'ANRPTS au compte N° <strong>{{ compte }}</strong> ouvert dans les livres du Trésor public, à travers le compte d'opération N° <strong>{{ compteOperation }}</strong> du Trésor public à la Banque Centrale de Mauritanie. Prière de rappeler la référence de la facture.",
+      "footerCompte": "Compte Trésor public N°"
+    },
+    "lettre": {
+      "lieuDate": "Nouakchott, le {{ date }}",
+      "a": "A",
+      "dgDe": "Monsieur Le Directeur Général de",
+      "objet": "Lettre de payement",
+      "ref": "Réf",
+      "corps": "En application de la convention entre nos deux institutions signée le <strong>{{ dateSignature }}</strong>, notamment l'article 5 et 6. J'ai l'honneur de vous demander de bien vouloir instruire vos services compétents à l'effet de procéder au paiement du montant de <strong>{{ montant }} MRU ({{ lettres }})</strong> au profit de l'ANRPTS au compte N° <strong>{{ compte }}</strong> ouvert dans les livres du Trésor Public à travers le compte d'opération N° : <strong>{{ compteOperation }}</strong> au nom du trésor public dans les livres de la Banque Centrale de Mauritanie.",
+      "piecesJointes": "Pièces jointes",
+      "pjFacture": "Facture",
+      "pjArticles": "Copie de l'article (5 et 6)",
+      "signataire": "Mohamed Lemine Sid'Elmoustaphe"
+    },
+    "agence": {
+      "nif": "NIF",
+      "tel": "Tél.",
+      "email": "E-mail",
+      "provisoire": "Attention : les données de l'Agence (NIF, téléphone, e-mail) sont provisoires. Mettez-les à jour dans Administration → Données de l'Agence."
+    },
+    "factureGlobale": {
+      "title": "Facture globale",
+      "ligne": "Facture {{ ref }} du {{ date }} — {{ libelle }}"
+    }
+  }
+}

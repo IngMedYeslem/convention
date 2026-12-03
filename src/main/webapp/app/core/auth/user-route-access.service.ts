@@ -12,6 +12,11 @@ export const UserRouteAccessService: CanActivateFn = (next: ActivatedRouteSnapsh
   return accountService.identity().pipe(
     map(account => {
       if (account) {
+        // mot de passe provisoire : le changer avant tout autre écran
+        if ((account as any).doitChangerMotDePasse && !state.url.startsWith('/account/password')) {
+          router.navigate(['/account/password']);
+          return false;
+        }
         const { authorities } = next.data;
 
         if (!authorities || authorities.length === 0 || accountService.hasAnyAuthority(authorities)) {

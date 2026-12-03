@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Migrate existing type_institution values to categorie_client -->
+    <changeSet id="20260629000003-1" author="convention">
+        <update tableName="client">
+            <column name="categorie_client" value="MINISTERE"/>
+            <where>type_institution = 'MINISTERE' AND categorie_client IS NULL</where>
+        </update>
+    </changeSet>
+
+</databaseChangeLog>

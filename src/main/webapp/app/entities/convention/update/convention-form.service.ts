@@ -9,13 +9,14 @@ type PartialWithRequiredKeyOf<T extends { id: unknown }> = Partial<Omit<T, 'id'>
 type ConventionFormGroupInput = IConvention | PartialWithRequiredKeyOf<NewConvention>;
 type FormValueOf<T extends IConvention | NewConvention> = Omit<
   T,
-  'dateSignConv' | 'dateDebutConv' | 'dateVisaControleur' | 'dateCreation' | 'dateModification'
+  'dateSignConv' | 'dateDebutConv' | 'dateVisaControleur' | 'dateCreation' | 'dateModification' | 'dateLivraisonService'
 > & {
   dateSignConv?: string | null;
   dateDebutConv?: string | null;
   dateVisaControleur?: string | null;
   dateCreation?: string | null;
   dateModification?: string | null;
+  dateLivraisonService?: string | null;
 };
 type ConventionFormRawValue = FormValueOf<IConvention>;
 type NewConventionFormRawValue = FormValueOf<NewConvention>;
@@ -46,6 +47,28 @@ type ConventionFormGroupContent = {
   penalites: FormControl<ConventionFormRawValue['penalites']>;
   etapeApprobation: FormControl<ConventionFormRawValue['etapeApprobation']>;
   commentaireRejet: FormControl<ConventionFormRawValue['commentaireRejet']>;
+  // Champs catégorie
+  categorieConvention: FormControl<ConventionFormRawValue['categorieConvention']>;
+  montantInitial: FormControl<ConventionFormRawValue['montantInitial']>;
+  montantASignature: FormControl<ConventionFormRawValue['montantASignature']>;
+  montantALivraison: FormControl<ConventionFormRawValue['montantALivraison']>;
+  montantSupplementSignature: FormControl<ConventionFormRawValue['montantSupplementSignature']>;
+  libelleSupplementSignature: FormControl<ConventionFormRawValue['libelleSupplementSignature']>;
+  montantSupplementLivraison: FormControl<ConventionFormRawValue['montantSupplementLivraison']>;
+  libelleSupplementLivraison: FormControl<ConventionFormRawValue['libelleSupplementLivraison']>;
+  dateLivraisonService: FormControl<ConventionFormRawValue['dateLivraisonService']>;
+  // Télécom
+  prixUnitaireBase: FormControl<ConventionFormRawValue['prixUnitaireBase']>;
+  seuilUnites: FormControl<ConventionFormRawValue['seuilUnites']>;
+  prixUnitaireReduit: FormControl<ConventionFormRawValue['prixUnitaireReduit']>;
+  // Banque
+  montantMensuelBanque: FormControl<ConventionFormRawValue['montantMensuelBanque']>;
+  // Ministère
+  sousTypeMinistere: FormControl<ConventionFormRawValue['sousTypeMinistere']>;
+  baseAnnuelle: FormControl<ConventionFormRawValue['baseAnnuelle']>;
+  montantAnnuelFixe: FormControl<ConventionFormRawValue['montantAnnuelFixe']>;
+  nombreUnitesAnnuel: FormControl<ConventionFormRawValue['nombreUnitesAnnuel']>;
+  prixUnitaireMinistere: FormControl<ConventionFormRawValue['prixUnitaireMinistere']>;
 };
 
 export type ConventionFormGroup = FormGroup<ConventionFormGroupContent>;
@@ -79,6 +102,28 @@ export class ConventionFormService {
       penalites: new FormControl(raw.penalites),
       etapeApprobation: new FormControl(raw.etapeApprobation),
       commentaireRejet: new FormControl(raw.commentaireRejet, { validators: [Validators.maxLength(500)] }),
+      // Catégorie
+      categorieConvention: new FormControl(raw.categorieConvention),
+      montantInitial: new FormControl(raw.montantInitial, { validators: [Validators.min(0)] }),
+      montantASignature: new FormControl(raw.montantASignature, { validators: [Validators.min(0)] }),
+      montantALivraison: new FormControl(raw.montantALivraison, { validators: [Validators.min(0)] }),
+      montantSupplementSignature: new FormControl(raw.montantSupplementSignature, { validators: [Validators.min(0)] }),
+      libelleSupplementSignature: new FormControl(raw.libelleSupplementSignature, { validators: [Validators.maxLength(200)] }),
+      montantSupplementLivraison: new FormControl(raw.montantSupplementLivraison, { validators: [Validators.min(0)] }),
+      libelleSupplementLivraison: new FormControl(raw.libelleSupplementLivraison, { validators: [Validators.maxLength(200)] }),
+      dateLivraisonService: new FormControl(raw.dateLivraisonService),
+      // Télécom
+      prixUnitaireBase: new FormControl(raw.prixUnitaireBase, { validators: [Validators.min(0)] }),
+      seuilUnites: new FormControl(raw.seuilUnites, { validators: [Validators.min(0)] }),
+      prixUnitaireReduit: new FormControl(raw.prixUnitaireReduit, { validators: [Validators.min(0)] }),
+      // Banque
+      montantMensuelBanque: new FormControl(raw.montantMensuelBanque, { validators: [Validators.min(0)] }),
+      // Ministère
+      sousTypeMinistere: new FormControl(raw.sousTypeMinistere),
+      baseAnnuelle: new FormControl(raw.baseAnnuelle ?? 'ANNEE_CIVILE'),
+      montantAnnuelFixe: new FormControl(raw.montantAnnuelFixe, { validators: [Validators.min(0)] }),
+      nombreUnitesAnnuel: new FormControl(raw.nombreUnitesAnnuel, { validators: [Validators.min(0)] }),
+      prixUnitaireMinistere: new FormControl(raw.prixUnitaireMinistere, { validators: [Validators.min(0)] }),
     });
   }
 
@@ -102,6 +147,7 @@ export class ConventionFormService {
       dateSignConv: raw.dateSignConv ? dayjs(raw.dateSignConv) : null,
       dateDebutConv: raw.dateDebutConv ? dayjs(raw.dateDebutConv) : null,
       dateVisaControleur: raw.dateVisaControleur ? dayjs(raw.dateVisaControleur) : null,
+      dateLivraisonService: raw.dateLivraisonService ? dayjs(raw.dateLivraisonService) : null,
       dateCreation: dayjs(raw.dateCreation, DATE_TIME_FORMAT),
       dateModification: dayjs(raw.dateModification, DATE_TIME_FORMAT),
     };
@@ -115,6 +161,7 @@ export class ConventionFormService {
       dateSignConv: convention.dateSignConv ? convention.dateSignConv.format(DATE_FORMAT) : null,
       dateDebutConv: convention.dateDebutConv ? convention.dateDebutConv.format(DATE_FORMAT) : null,
       dateVisaControleur: convention.dateVisaControleur ? convention.dateVisaControleur.format(DATE_FORMAT) : null,
+      dateLivraisonService: convention.dateLivraisonService ? convention.dateLivraisonService.format(DATE_FORMAT) : null,
       dateCreation: convention.dateCreation ? convention.dateCreation.format(DATE_TIME_FORMAT) : undefined,
       dateModification: convention.dateModification ? convention.dateModification.format(DATE_TIME_FORMAT) : undefined,
     };

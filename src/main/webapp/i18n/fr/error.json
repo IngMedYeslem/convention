@@ -9,6 +9,130 @@
       "500": "Erreur interne du serveur."
     },
     "concurrencyFailure": "Un autre utilisateur a modifié ces données en même temps que vous. Vos changements n'ont pas été sauvegardés.",
-    "validation": "Erreur de validation côté serveur."
+    "validation": "Erreur de validation côté serveur.",
+    "montantinitialabsent": "La convention N° {{ num }} n'a pas de montant initial.",
+    "acomptedejafacture": "La première tranche (signature) de la convention N° {{ num }} est déjà facturée.",
+    "soldedejafacture": "La seconde tranche (livraison) de la convention N° {{ num }} est déjà facturée.",
+    "livraisonabsente": "Renseignez d'abord la date de livraison du service.",
+    "unitesinvalides": "Le nombre d'unités ne peut pas être négatif.",
+    "unitesabsentes": "Saisissez le nombre d'unités consommées du mois.",
+    "anneeinvalide": "L'année {{ annee }} est antérieure à la période facturable de la convention.",
+    "moisabsent": "Le mois à facturer est obligatoire.",
+    "moisinvalide": "Le mois {{ mois }} n'est pas facturable (règle du 15 : premier mois facturable = {{ premier }}).",
+    "periodedejafacturee": "Une facture existe déjà pour la période {{ periode }} (convention N° {{ num }}).",
+    "categorieabsente": "Définissez le mode de facturation de la convention (mensuel à la consommation, forfait mensuel fixe ou annuel).",
+    "categorieinvalide": "La convention N° {{ num }} n'est pas de cette catégorie.",
+    "budgetdepasse": "Le montant consommé dépasse le montant autorisé.",
+    "workflow": {
+      "soumettre": "La convention doit être en brouillon ou rejetée pour être soumise.",
+      "rappeler": "La convention doit être soumise pour être rappelée.",
+      "approuverdept": "La convention doit être soumise pour l'approbation du département.",
+      "approuverdir": "La convention doit être approuvée par le département pour l'approbation de la direction.",
+      "rejeter": "La convention doit être en attente d'approbation pour être rejetée.",
+      "suspendre": "La convention doit être active pour être suspendue.",
+      "reactiver": "La convention doit être suspendue pour être réactivée.",
+      "cloturee": "La convention est déjà clôturée ou annulée.",
+      "directionseule": "Seule la Direction peut clôturer ou annuler une convention.",
+      "niveau": "Cette action n'est pas de votre niveau hiérarchique.",
+      "horsperimetre": "La convention N° {{ num }} n'appartient pas à votre périmètre.",
+      "creationservice": "Seul un utilisateur de niveau Service crée les conventions (séparation des tâches).",
+      "modificationservice": "Seul le service qui a créé la convention peut la modifier ; son statut ne change que par le circuit d'approbation.",
+      "suppression": "Seule une convention en brouillon ou rejetée peut être supprimée."
+    },
+    "moisexclu": "Le mois {{ mois }} est exclu de la facturation (suspension imputable à l'Agence).",
+    "anneeexclue": "L'année {{ annee }} est exclue de la facturation (suspension imputable à l'Agence).",
+    "conventionnonfacturable": "La convention N° {{ num }} n'est pas facturable : elle doit être active ou suspendue.",
+    "suspension": {
+      "causeabsente": "Choisissez la cause de la suspension.",
+      "motifabsent": "Le motif de la suspension est obligatoire.",
+      "datefuture": "La date de suspension ne peut pas être dans le futur.",
+      "dateavantdebut": "La date de suspension est antérieure au début de la convention ({{ date }}).",
+      "chevauchement": "La date de suspension chevauche la suspension précédente (terminée le {{ date }}).",
+      "directionseule": "Seule la Direction peut suspendre ou réactiver une convention."
+    },
+    "unitesannuellesabsentes": "Saisissez le nombre d'unités consommées de l'année {{ annee }}.",
+    "referenceexistante": "La référence {{ ref }} est déjà attribuée à une autre facture.",
+    "avenantsigne": "Un avenant signé ne peut plus être modifié.",
+    "datesignatureabsente": "Renseignez la date de signature de l'avenant avant de le signer.",
+    "parametres": {
+      "directionseule": "Seule la Direction ou l'administrateur peut modifier les données de l'Agence."
+    },
+    "manuelle": {
+      "directionseule": "Seule la Direction peut saisir, modifier ou supprimer une facture à la main (l'administrateur technique n'a pas ce droit). Utilisez « Générer » depuis le contrôle de facturation.",
+      "motifabsent": "Choisissez le motif de la facture manuelle.",
+      "explicationabsente": "Expliquez pourquoi cette facture est saisie à la main.",
+      "avoirincoherent": "Le motif « avoir » va avec le type de facture « avoir ».",
+      "datefuture": "La date de la facture ne peut pas être dans le futur.",
+      "partenaireincoherent": "Le partenaire ne correspond pas à celui de la convention N° {{ num }}."
+    },
+    "moisfutur": "Le mois {{ mois }} n'est pas encore arrivé.",
+    "anneefuture": "L'année {{ annee }} n'est pas encore arrivée.",
+    "livraisonfuture": "Le service n'est pas encore livré (date de livraison future).",
+    "facture": {
+      "annulee": "Une facture annulée ne se modifie plus.",
+      "emisenonmodifiable": "Une facture émise ne se modifie pas ({{ champs }}) : annulez-la puis émettez-en une nouvelle.",
+      "paiementsexistants": "Cette facture a des paiements enregistrés : elle ne peut pas être annulée.",
+      "statutautomatique": "Le statut payé / émis suit les paiements ; seule l'annulation se fait à la main.",
+      "motifannulation": "Le motif d'annulation est obligatoire.",
+      "sanslignes": "Ajoutez au moins une ligne avant d'émettre la facture.",
+      "suppressioninterdite": "Seul un brouillon se supprime ; une facture émise s'annule avec un motif.",
+      "lignesverrouillees": "Les lignes d'une facture émise ne se modifient pas.",
+      "dansfactureglobale": "Cette facture fait partie de la facture globale {{ globale }} : annulez d'abord celle-ci."
+    },
+    "paiement": {
+      "agentseul": "Les paiements sont enregistrés par un agent rattaché à une unité.",
+      "directionseule": "Seule la Direction corrige ou supprime un paiement.",
+      "montantinvalide": "Le montant doit être positif.",
+      "datefuture": "La date de paiement ne peut pas être future.",
+      "numeroexistant": "Le numéro de paiement {{ num }} existe déjà.",
+      "facturenonemise": "On ne paie qu'une facture émise (statut actuel : {{ statut }}).",
+      "dateavantfacture": "La date de paiement est antérieure à la facture ({{ date }}).",
+      "depassement": "Le paiement dépasse le reste à payer ({{ reste }} MRU)."
+    },
+    "partenaire": {
+      "directionseule": "Seule la Direction supprime un partenaire.",
+      "utilise": "Ce partenaire a des conventions ou des factures : il ne peut pas être supprimé.",
+      "agentseul": "Les partenaires sont enregistrés par un agent rattaché à une unité."
+    },
+    "avenant": {
+      "serviceseul": "Seul le service qui gère la convention prépare les avenants.",
+      "signaturedirection": "Seule la Direction signe les avenants.",
+      "datefuture": "La date de signature ne peut pas être future."
+    },
+    "utilisateur": {
+      "adminsansunite": "Un compte administrateur ne peut pas être rattaché à une unité : créez un compte personnel distinct."
+    },
+    "motdepasse": {
+      "politique": "Mot de passe trop faible : au moins 10 caractères, une lettre et un chiffre, sans l'identifiant.",
+      "identique": "Le nouveau mot de passe doit être différent de l'actuel.",
+      "provisoire": "Mot de passe provisoire : changez-le avant de continuer."
+    },
+    "auth": {
+      "verrouille": "Compte verrouillé après plusieurs échecs ; réessayez dans {{ minutes }} min."
+    },
+    "journal": {
+      "acces": "Le journal d'audit est réservé à la Direction et à l'administrateur."
+    },
+    "anneecontractuellenonexigible": "Cette année de convention n'est exigible que le {{ date }}.",
+    "datedebutabsente": "Renseignez la date de signature ou de début de la convention.",
+    "globale": {
+      "conventionabsente": "La convention est obligatoire.",
+      "conventionintrouvable": "Convention introuvable.",
+      "introuvable": "Facture globale introuvable.",
+      "minimumdeux": "Sélectionnez au moins deux factures à regrouper.",
+      "datefuture": "La date de la facture globale ne peut pas être dans le futur.",
+      "factureintrouvable": "Une des factures est introuvable.",
+      "autreconvention": "La facture {{ ref }} n'appartient pas à cette convention.",
+      "nonemise": "La facture {{ ref }} n'est pas émise.",
+      "avoir": "Un avoir ({{ ref }}) ne se regroupe pas.",
+      "dejaregroupee": "La facture {{ ref }} est déjà dans la facture globale {{ globale }}.",
+      "dateavantfactures": "La facture globale ne peut pas être antérieure à la plus récente facture regroupée.",
+      "dejaannulee": "La facture globale est déjà annulée.",
+      "motifabsent": "Le motif d'annulation est obligatoire.",
+      "annulee": "Une facture globale annulée ne se règle pas.",
+      "reglementincomplet": "Numéro, date et mode de paiement sont obligatoires.",
+      "dateavantfacture": "La date de paiement est antérieure à la facture globale.",
+      "dejapayee": "Toutes les factures regroupées sont déjà payées."
+    }
   }
 }

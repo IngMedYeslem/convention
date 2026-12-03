@@ -45,8 +45,28 @@ public class ConventionQueryService extends QueryService<ConventionEntity> {
      */
     @Transactional(readOnly = true)
     public Page<ConventionDTO> findByCriteria(ConventionCriteria criteria, Pageable page) {
-        LOG.debug("find by criteria : {}, page: {}", criteria, page);
-        final Specification<ConventionEntity> specification = createSpecification(criteria);
+        return findByCriteria(criteria, null, page);
+    }
+
+    /**
+     * Return a {@link Page} of {@link ConventionDTO} which matches the criteria from the database,
+     * further restricted by an additional (e.g. organizational-unit) {@link Specification}.
+     * @param criteria The object which holds all the filters, which the entities should match.
+     * @param scopeSpecification an additional specification ANDed with the criteria-based one, or {@code null}.
+     * @param page The page, which should be returned.
+     * @return the matching entities.
+     */
+    @Transactional(readOnly = true)
+    public Page<ConventionDTO> findByCriteria(
+        ConventionCriteria criteria,
+        Specification<ConventionEntity> scopeSpecification,
+        Pageable page
+    ) {
+        LOG.debug("find by criteria : {}, scoped: {}, page: {}", criteria, scopeSpecification != null, page);
+        Specification<ConventionEntity> specification = createSpecification(criteria);
+        if (scopeSpecification != null) {
+            specification = specification.and(scopeSpecification);
+        }
         return conventionRepository.findAll(specification, page).map(conventionMapper::toDto);
     }
 
@@ -57,8 +77,23 @@ public class ConventionQueryService extends QueryService<ConventionEntity> {
      */
     @Transactional(readOnly = true)
     public long countByCriteria(ConventionCriteria criteria) {
-        LOG.debug("count by criteria : {}", criteria);
-        final Specification<ConventionEntity> specification = createSpecification(criteria);
+        return countByCriteria(criteria, null);
+    }
+
+    /**
+     * Return the number of matching entities in the database, further restricted by an additional
+     * (e.g. organizational-unit) {@link Specification}.
+     * @param criteria The object which holds all the filters, which the entities should match.
+     * @param scopeSpecification an additional specification ANDed with the criteria-based one, or {@code null}.
+     * @return the number of matching entities.
+     */
+    @Transactional(readOnly = true)
+    public long countByCriteria(ConventionCriteria criteria, Specification<ConventionEntity> scopeSpecification) {
+        LOG.debug("count by criteria : {}, scoped: {}", criteria, scopeSpecification != null);
+        Specification<ConventionEntity> specification = createSpecification(criteria);
+        if (scopeSpecification != null) {
+            specification = specification.and(scopeSpecification);
+        }
         return conventionRepository.count(specification);
     }
 

@@ -1,10 +1,14 @@
-<nav data-cy="navbar" class="navbar navbar-dark navbar-expand-md bg-dark">
+<nav data-cy="navbar" class="navbar navbar-dark navbar-expand-lg gov-navbar">
   <div class="container-fluid">
-    <a class="navbar-brand logo" routerLink="/" (click)="collapseNavbar()">
-      <span class="logo-img"></span>
-      <span class="navbar-title" jhiTranslate="global.title">Convention</span>
-      <span class="navbar-version">{{ version }}</span>
-      <span class="navbar-org d-none d-md-inline ms-2 text-white-50">ANRPTS</span>
+    <a class="navbar-brand gov-brand" routerLink="/" (click)="collapseNavbar()">
+      <img class="gov-emblem" src="content/images/embleme-rim.png" alt="" />
+      <span class="gov-brand-text">
+        <span class="gov-app"
+          >{{ 'brand.appName' | translate }} <span class="gov-version">{{ version }}</span></span
+        >
+        <span class="gov-line d-none d-sm-block">{{ 'brand.republique' | translate }}</span>
+        <span class="gov-line gov-line-agence d-none d-lg-block">{{ 'brand.agence' | translate }}</span>
+      </span>
     </a>
     <a
       class="navbar-toggler d-lg-none"
@@ -21,7 +25,7 @@
     <div class="navbar-collapse collapse" id="navbarResponsive" [ngbCollapse]="isNavbarCollapsed()">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-          <a class="nav-link" routerLink="/" (click)="collapseNavbar()">
+          <a [title]="'global.menu.home' | translate" class="nav-link" routerLink="/" (click)="collapseNavbar()">
             <span>
               <fa-icon icon="home"></fa-icon>
               <span jhiTranslate="global.menu.home">Accueil</span>
@@ -30,45 +34,51 @@
         </li>
         @if (account() !== null && (account()?.niveauHierarchique === 'DEPARTEMENT' || account()?.niveauHierarchique === 'DIRECTION')) {
           <li class="nav-item" routerLinkActive="active">
-            <a class="nav-link" routerLink="/dashboard" (click)="collapseNavbar()">
+            <a [title]="'ui.tableauDeBord' | translate" class="nav-link" routerLink="/dashboard" (click)="collapseNavbar()">
               <span>
                 <fa-icon icon="tachometer-alt"></fa-icon>
-                <span>Tableau de bord</span>
+                <span>{{ 'ui.tableauDeBord' | translate }}</span>
               </span>
             </a>
           </li>
           <li class="nav-item" routerLinkActive="active">
-            <a class="nav-link" routerLink="/statistiques" (click)="collapseNavbar()">
+            <a [title]="'ui.statistiques' | translate" class="nav-link" routerLink="/statistiques" (click)="collapseNavbar()">
               <span>
                 <fa-icon icon="chart-bar"></fa-icon>
-                <span>Statistiques</span>
+                <span>{{ 'ui.statistiques' | translate }}</span>
               </span>
             </a>
           </li>
           <li ngbDropdown class="nav-item dropdown pointer" display="dynamic" routerLinkActive="active">
-            <a class="nav-link dropdown-toggle" ngbDropdownToggle href="javascript:void(0);" id="rapport-menu">
+            <a
+              [title]="'ui.rapports' | translate"
+              class="nav-link dropdown-toggle"
+              ngbDropdownToggle
+              href="javascript:void(0);"
+              id="rapport-menu"
+            >
               <span>
                 <fa-icon icon="file-alt"></fa-icon>
-                <span>Rapports</span>
+                <span>{{ 'ui.rapports' | translate }}</span>
               </span>
             </a>
             <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="rapport-menu">
               <li>
                 <a class="dropdown-item" routerLink="/rapport/factures-par-client" routerLinkActive="active" (click)="collapseNavbar()">
                   <fa-icon icon="file-invoice-dollar" [fixedWidth]="true"></fa-icon>
-                  Factures par client
+                  {{ 'ui.facturesParClient' | translate }}
                 </a>
               </li>
               <li>
                 <a class="dropdown-item" routerLink="/rapport/conventions-par-client" routerLinkActive="active" (click)="collapseNavbar()">
                   <fa-icon icon="file-contract" [fixedWidth]="true"></fa-icon>
-                  Conventions par client
+                  {{ 'ui.conventionsParClient' | translate }}
                 </a>
               </li>
               <li>
                 <a class="dropdown-item" routerLink="/rapport/etat-facturation" routerLinkActive="active" (click)="collapseNavbar()">
                   <fa-icon icon="clipboard-list" [fixedWidth]="true"></fa-icon>
-                  État général facturation
+                  {{ 'ui.etatGeneralFacturation' | translate }}
                 </a>
               </li>
             </ul>
@@ -83,7 +93,14 @@
             routerLinkActive="active"
             [routerLinkActiveOptions]="{ exact: true }"
           >
-            <a class="nav-link dropdown-toggle" ngbDropdownToggle href="javascript:void(0);" id="entity-menu" data-cy="entity">
+            <a
+              [title]="'global.menu.entities.main' | translate"
+              class="nav-link dropdown-toggle"
+              ngbDropdownToggle
+              href="javascript:void(0);"
+              id="entity-menu"
+              data-cy="entity"
+            >
               <span>
                 <fa-icon icon="th-list"></fa-icon>
                 <span jhiTranslate="global.menu.entities.main">Entités</span>
@@ -139,6 +156,12 @@
                 </a>
               </li>
               <li>
+                <a class="dropdown-item" routerLink="/facture/monitoring" routerLinkActive="active" (click)="collapseNavbar()">
+                  <fa-icon icon="chart-line" [fixedWidth]="true"></fa-icon>
+                  <span>{{ 'ui.surveillanceDesFactures' | translate }}</span>
+                </a>
+              </li>
+              <li>
                 <a
                   class="dropdown-item"
                   routerLink="/detail-facture"
@@ -159,7 +182,7 @@
                   (click)="collapseNavbar()"
                 >
                   <fa-icon icon="credit-card" [fixedWidth]="true"></fa-icon>
-                  <span>Paiements</span>
+                  <span>{{ 'ui.paiements' | translate }}</span>
                 </a>
               </li>
               <!-- jhipster-needle-add-entity-to-menu - JHipster will add entities to the menu here -->
@@ -179,7 +202,14 @@
             routerLinkActive="active"
             [routerLinkActiveOptions]="{ exact: true }"
           >
-            <a class="nav-link dropdown-toggle" ngbDropdownToggle href="javascript:void(0);" id="admin-menu" data-cy="adminMenu">
+            <a
+              [title]="'global.menu.admin.main' | translate"
+              class="nav-link dropdown-toggle"
+              ngbDropdownToggle
+              href="javascript:void(0);"
+              id="admin-menu"
+              data-cy="adminMenu"
+            >
               <span>
                 <fa-icon icon="users-cog"></fa-icon>
                 <span jhiTranslate="global.menu.admin.main">Administration</span>
@@ -202,9 +232,23 @@
               <li>
                 <a class="dropdown-item" routerLink="/unite-organisationnelle" routerLinkActive="active" (click)="collapseNavbar()">
                   <fa-icon icon="sitemap" [fixedWidth]="true"></fa-icon>
-                  <span>Unités organisationnelles</span>
+                  <span>{{ 'ui.unitesOrganisationnelles' | translate }}</span>
                 </a>
               </li>
+              <li>
+                <a class="dropdown-item" routerLink="/admin/parametres-agence" routerLinkActive="active" (click)="collapseNavbar()">
+                  <fa-icon icon="cogs" [fixedWidth]="true"></fa-icon>
+                  <span>{{ 'parametresAgence.titre' | translate }}</span>
+                </a>
+              </li>
+              @if (account()?.niveauHierarchique === 'DIRECTION' || account()?.authorities?.includes('ROLE_ADMIN')) {
+                <li>
+                  <a class="dropdown-item" routerLink="/admin/journal-audit" routerLinkActive="active" (click)="collapseNavbar()">
+                    <fa-icon icon="list" [fixedWidth]="true"></fa-icon>
+                    <span>{{ 'journal.titre' | translate }}</span>
+                  </a>
+                </li>
+              }
               <li>
                 <a class="dropdown-item" routerLink="/admin/user-management" routerLinkActive="active" (click)="collapseNavbar()">
                   <fa-icon icon="users" [fixedWidth]="true"></fa-icon>
@@ -248,10 +292,16 @@
         }
         @if (languages && languages.length > 1) {
           <li ngbDropdown class="nav-item dropdown pointer" display="dynamic">
-            <a class="nav-link dropdown-toggle" ngbDropdownToggle href="javascript:void(0);" id="languagesnavBarDropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              ngbDropdownToggle
+              href="javascript:void(0);"
+              id="languagesnavBarDropdown"
+              [title]="'global.menu.language' | translate"
+            >
               <span>
                 <fa-icon icon="flag"></fa-icon>
-                <span jhiTranslate="global.menu.language">Langue</span>
+                <span class="gov-nav-label-xxl" jhiTranslate="global.menu.language">Langue</span>
               </span>
             </a>
             <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="languagesnavBarDropdown">
@@ -277,11 +327,18 @@
           [routerLinkActiveOptions]="{ exact: true }"
         >
           @let accountRef = account();
-          <a class="nav-link dropdown-toggle" ngbDropdownToggle href="javascript:void(0);" id="account-menu" data-cy="accountMenu">
+          <a
+            class="nav-link dropdown-toggle"
+            ngbDropdownToggle
+            href="javascript:void(0);"
+            id="account-menu"
+            data-cy="accountMenu"
+            [title]="'global.menu.account.main' | translate"
+          >
             @if (!accountRef?.imageUrl) {
               <span>
                 <fa-icon icon="user"></fa-icon>
-                <span jhiTranslate="global.menu.account.main">Compte</span>
+                <span class="gov-nav-label-xxl" jhiTranslate="global.menu.account.main">Compte</span>
               </span>
             } @else {
               <span>
@@ -325,7 +382,7 @@
               <li>
                 <a class="dropdown-item" (click)="login()" id="login" data-cy="login">
                   <fa-icon icon="sign-in-alt" [fixedWidth]="true"></fa-icon>
-                  <span jhiTranslate="global.menu.account.login">S&apos;authentifier</span>
+                  <span jhiTranslate="global.menu.account.login">S'authentifier</span>
                 </a>
               </li>
               <li>

@@ -2,11 +2,15 @@
   <!-- En-tête rapport (visible à l'écran) -->
   <div class="d-flex justify-content-between align-items-center mb-4 no-print">
     <div>
-      <h4 class="mb-0 fw-bold"><fa-icon icon="file-invoice-dollar" class="me-2 text-primary"></fa-icon>Détails des factures par client</h4>
-      <small class="text-muted">Sélectionnez un partenaire pour afficher ses factures et lignes de détail</small>
+      <h4 class="mb-0 fw-bold">
+        <fa-icon icon="file-invoice-dollar" class="me-2 text-primary"></fa-icon>{{ 'ui.detailsDesFacturesParClient' | translate }}
+      </h4>
+      <small class="text-muted">{{ 'ui.selectionnezUnPartenairePourAfficherSesFactures' | translate }}</small>
     </div>
     @if (items.length > 0) {
-      <button type="button" class="btn btn-outline-secondary btn-sm" (click)="print()"><fa-icon icon="print"></fa-icon> Imprimer</button>
+      <button type="button" class="btn btn-outline-secondary btn-sm" (click)="print()">
+        <fa-icon icon="print"></fa-icon> {{ 'ui.imprimer' | translate }}
+      </button>
     }
   </div>
 
@@ -15,9 +19,9 @@
     <div class="card-body">
       <div class="row g-3 align-items-end">
         <div class="col-md-6">
-          <label class="form-label fw-semibold">Partenaire</label>
-          <select class="form-select" [(ngModel)]="selectedClientId" title="Sélectionner un partenaire">
-            <option [ngValue]="null">— Sélectionner un partenaire —</option>
+          <label class="form-label fw-semibold">{{ 'ui.partenaire' | translate }}</label>
+          <select class="form-select" [(ngModel)]="selectedClientId" [title]="'ui.selectionnerUnPartenaire2' | translate">
+            <option [ngValue]="null">{{ 'ui.selectionnerUnPartenaire' | translate }}</option>
             @for (client of clients; track client.id) {
               <option [ngValue]="client.id">{{ client.nomClient }}</option>
             }
@@ -25,7 +29,7 @@
         </div>
         <div class="col-md-3">
           <button type="button" class="btn btn-primary w-100" (click)="load()" [disabled]="!selectedClientId || loading">
-            <fa-icon icon="search"></fa-icon> Afficher
+            <fa-icon icon="search"></fa-icon> {{ 'ui.afficher' | translate }}
           </button>
         </div>
       </div>
@@ -39,12 +43,12 @@
   @if (!loading && items.length > 0) {
     <!-- En-tête d'impression -->
     <div class="d-none d-print-block mb-4">
-      <h5 class="fw-bold">AGENCE NATIONALE DU REGISTRE DE LA POPULATION ET DES TITRES SÉCURISÉS</h5>
-      <h6>Rapport — Détails des factures par client</h6>
+      <h5 class="fw-bold">{{ 'ui.agenceNationaleDuRegistreDeLaPopulation2' | translate }}</h5>
+      <h6>{{ 'ui.rapportDetailsDesFacturesParClient' | translate }}</h6>
       <p class="mb-0">
-        Partenaire : <strong>{{ selectedClient?.nomClient }}</strong>
+        {{ 'ui.partenaire' | translate }} : <strong>{{ selectedClient?.nomClient }}</strong>
       </p>
-      <p class="mb-0">Date d'impression : {{ today }}</p>
+      <p class="mb-0">{{ 'ui.dateDImpression' | translate }} : {{ today }}</p>
       <hr />
     </div>
 
@@ -53,25 +57,25 @@
       <div class="col-sm-6 col-md-3">
         <div class="card border-0 bg-light text-center py-3">
           <div class="fs-5 fw-bold">{{ items.length }}</div>
-          <small class="text-muted">Factures</small>
+          <small class="text-muted">{{ 'ui.factures' | translate }}</small>
         </div>
       </div>
       <div class="col-sm-6 col-md-3">
         <div class="card border-0 bg-light text-center py-3">
           <div class="fs-5 fw-bold text-dark">{{ totalFacture | number: '1.2-2' }} MRU</div>
-          <small class="text-muted">Total facturé HT</small>
+          <small class="text-muted">{{ 'ui.totalFactureHt' | translate }}</small>
         </div>
       </div>
       <div class="col-sm-6 col-md-3">
         <div class="card border-0 bg-light text-center py-3">
           <div class="fs-5 fw-bold text-success">{{ totalPaye | number: '1.2-2' }} MRU</div>
-          <small class="text-muted">Total payé</small>
+          <small class="text-muted">{{ 'ui.totalPaye' | translate }}</small>
         </div>
       </div>
       <div class="col-sm-6 col-md-3">
         <div class="card border-0 bg-light text-center py-3">
           <div class="fs-5 fw-bold text-danger">{{ totalImpaye | number: '1.2-2' }} MRU</div>
-          <small class="text-muted">Total impayé</small>
+          <small class="text-muted">{{ 'ui.totalImpaye' | translate }}</small>
         </div>
       </div>
     </div>
@@ -95,15 +99,14 @@
           "
         >
           <div>
-            <span class="fw-bold me-2">Facture N° {{ item.facture.numFacture }}</span>
+            <span class="fw-bold me-2"
+              >{{ 'ui.factureN' | translate }} <span dir="ltr">{{ item.facture.ancienneRef || item.facture.numFacture }}</span></span
+            >
             <span class="me-2">{{ item.facture.dateFacture | formatMediumDate }}</span>
-            @if (item.facture.ancienneRef) {
-              <small class="opacity-75">Réf. préc. : {{ item.facture.ancienneRef }}</small>
-            }
           </div>
           <div class="text-end">
-            <span class="me-3 fw-semibold">{{ item.facture.montantTotal | number: '1.2-2' }} MRU HT</span>
-            <span class="badge bg-light text-dark">{{ item.facture.statut }}</span>
+            <span class="me-3 fw-semibold">{{ item.facture.montantTotal | number: '1.2-2' }} {{ 'ui.mruHt' | translate }}</span>
+            <span class="badge bg-light text-dark">{{ 'conventionApp.StatutFacture.' + item.facture.statut | translate }}</span>
           </div>
         </div>
 
@@ -115,12 +118,12 @@
                 <thead class="table-light">
                   <tr>
                     <th class="text-muted fw-normal col-num">#</th>
-                    <th>Désignation</th>
-                    <th class="text-end col-pu">P.U. (MRU)</th>
-                    <th class="text-center col-qte">Qté</th>
-                    <th class="text-end col-montant">Montant HT</th>
-                    <th class="text-center col-taux">TVA %</th>
-                    <th class="text-end col-montant">Montant TTC</th>
+                    <th>{{ 'ui.designation' | translate }}</th>
+                    <th class="text-end col-pu">{{ 'ui.pUMru' | translate }}</th>
+                    <th class="text-center col-qte">{{ 'ui.qte' | translate }}</th>
+                    <th class="text-end col-montant">{{ 'ui.montantHt' | translate }}</th>
+                    <th class="text-center col-taux">{{ 'ui.tva' | translate }}</th>
+                    <th class="text-end col-montant">{{ 'ui.montantTtc' | translate }}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -139,27 +142,27 @@
               </table>
             </div>
           } @else {
-            <p class="text-muted text-center py-2 mb-0 small">Aucune ligne de détail</p>
+            <p class="text-muted text-center py-2 mb-0 small">{{ 'ui.aucuneLigneDeDetail' | translate }}</p>
           }
 
           <!-- Récapitulatif paiements -->
           <div class="d-flex justify-content-between align-items-center px-3 py-2 border-top bg-light">
             <div class="small text-muted">
               @if (item.paiements.length > 0) {
-                {{ item.paiements.length }} paiement(s) enregistré(s)
+                {{ item.paiements.length }} {{ 'ui.paiementSEnregistreS' | translate }}
               } @else {
-                Aucun paiement enregistré
+                {{ 'ui.aucunPaiementEnregistre' | translate }}
               }
             </div>
             <div class="d-flex gap-3 text-end small">
               <span
-                >Facturé : <strong>{{ item.facture.montantTotal | number: '1.2-2' }} MRU</strong></span
+                >{{ 'ui.facture2' | translate }} : <strong>{{ item.facture.montantTotal | number: '1.2-2' }} MRU</strong></span
               >
               <span class="text-success"
-                >Payé : <strong>{{ montantPaye(item) | number: '1.2-2' }} MRU</strong></span
+                >{{ 'ui.paye' | translate }} : <strong>{{ montantPaye(item) | number: '1.2-2' }} MRU</strong></span
               >
               <span [class.text-danger]="montantAPayer(item) > 0" [class.text-success]="montantAPayer(item) <= 0">
-                À payer : <strong>{{ montantAPayer(item) | number: '1.2-2' }} MRU</strong>
+                {{ 'ui.aPayer' | translate }} : <strong>{{ montantAPayer(item) | number: '1.2-2' }} MRU</strong>
               </span>
             </div>
           </div>
@@ -169,20 +172,20 @@
 
     <!-- Total général -->
     <div class="card border-dark mb-4">
-      <div class="card-header bg-dark text-white fw-bold">Total général — {{ selectedClient?.nomClient }}</div>
+      <div class="card-header bg-dark text-white fw-bold">{{ 'ui.totalGeneral2' | translate }} {{ selectedClient?.nomClient }}</div>
       <div class="card-body">
         <div class="row text-center">
           <div class="col-4">
             <div class="fs-5 fw-bold">{{ totalFacture | number: '1.2-2' }} MRU</div>
-            <small class="text-muted">Total facturé HT</small>
+            <small class="text-muted">{{ 'ui.totalFactureHt' | translate }}</small>
           </div>
           <div class="col-4">
             <div class="fs-5 fw-bold text-success">{{ totalPaye | number: '1.2-2' }} MRU</div>
-            <small class="text-muted">Total payé</small>
+            <small class="text-muted">{{ 'ui.totalPaye' | translate }}</small>
           </div>
           <div class="col-4">
             <div class="fs-5 fw-bold text-danger">{{ totalImpaye | number: '1.2-2' }} MRU</div>
-            <small class="text-muted">Total impayé</small>
+            <small class="text-muted">{{ 'ui.totalImpaye' | translate }}</small>
           </div>
         </div>
       </div>
@@ -190,6 +193,6 @@
   }
 
   @if (!loading && selectedClientId && items.length === 0) {
-    <div class="alert alert-info text-center">Aucune facture trouvée pour ce partenaire.</div>
+    <div class="alert alert-info text-center">{{ 'ui.aucuneFactureTrouveePourCePartenaire' | translate }}</div>
   }
 </div>

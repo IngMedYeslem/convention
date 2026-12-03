@@ -1,0 +1,15 @@
+{
+  "sessions": {
+    "title": "الجلسات النشطة لـ [<strong>{{username}}</strong>]",
+    "table": {
+      "ipaddress": "عنوان IP",
+      "useragent": "المتصفح",
+      "date": "التاريخ",
+      "button": "إنهاء"
+    },
+    "messages": {
+      "success": "<strong>تم إنهاء الجلسة!</strong>",
+      "error": "<strong>حدث خطأ!</strong> تعذر إنهاء الجلسة."
+    }
+  }
+}

@@ -1,5 +1,6 @@
 package com.convention.domain;
 
+import com.convention.domain.enumeration.MotifFactureManuelle;
 import com.convention.domain.enumeration.StatutFacture;
 import com.convention.domain.enumeration.TypeFacture;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -69,6 +70,29 @@ public class FactureEntity implements Serializable {
 
     @Column(name = "date_echeance")
     private LocalDate dateEcheance;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "motif_manuel", length = 30)
+    private MotifFactureManuelle motifManuel;
+
+    @Column(name = "motif_annulation", length = 500)
+    private String motifAnnulation;
+
+    public String getMotifAnnulation() {
+        return this.motifAnnulation;
+    }
+
+    public void setMotifAnnulation(String motifAnnulation) {
+        this.motifAnnulation = motifAnnulation;
+    }
+
+    public MotifFactureManuelle getMotifManuel() {
+        return this.motifManuel;
+    }
+
+    public void setMotifManuel(MotifFactureManuelle motifManuel) {
+        this.motifManuel = motifManuel;
+    }
 
     @Column(name = "date_creation")
     private Instant dateCreation;

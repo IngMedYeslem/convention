@@ -1,5 +1,6 @@
 package com.convention.domain;
 
+import com.convention.domain.enumeration.CategorieConvention;
 import com.convention.domain.enumeration.QualiteSignature;
 import com.convention.domain.enumeration.TypeInstitution;
 import jakarta.persistence.*;
@@ -88,6 +89,10 @@ public class ClientEntity implements Serializable {
     @Size(max = 100)
     @Column(name = "commune", length = 100)
     private String commune;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "categorie_client")
+    private CategorieConvention categorieClient;
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
@@ -270,6 +275,14 @@ public class ClientEntity implements Serializable {
 
     public void setCommune(String commune) {
         this.commune = commune;
+    }
+
+    public CategorieConvention getCategorieClient() {
+        return categorieClient;
+    }
+
+    public void setCategorieClient(CategorieConvention categorieClient) {
+        this.categorieClient = categorieClient;
     }
 
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here

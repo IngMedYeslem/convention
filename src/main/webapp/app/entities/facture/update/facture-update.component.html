@@ -9,29 +9,86 @@
           </div>
           <div>
             <h5 class="mb-0 fw-bold">
-              {{ editForm.controls.id.value !== null ? 'Éditer la facture' : 'Nouvelle facture' }}
+              {{ (editForm.controls.id.value !== null ? 'conventionApp.factureManuelle.editer' : 'ui.nouvelleFacture') | translate }}
             </h5>
-            <small class="opacity-75">Renseigner les informations de facturation</small>
+            <small class="opacity-75">{{ 'ui.renseignerLesInformationsDeFacturation' | translate }}</small>
           </div>
         </div>
         <button type="button" class="btn btn-outline-light btn-sm" (click)="previousState()">
-          <fa-icon icon="arrow-left" class="me-1"></fa-icon> Retour
+          <fa-icon icon="arrow-left" class="me-1"></fa-icon> {{ 'ui.retour' | translate }}
         </button>
       </div>
 
       <!-- Corps -->
       <div class="form-card-body">
         <jhi-alert-error />
+        @if (estEmise) {
+          <div class="alert alert-secondary small">
+            <fa-icon icon="info-circle" class="me-1"></fa-icon>{{ 'conventionApp.factureManuelle.emiseFigee' | translate }}
+          </div>
+        }
+
+        <!-- Section : Motif de la saisie manuelle -->
+        @if (estGeneree) {
+          <div class="alert alert-info small">
+            <fa-icon icon="info-circle" class="me-1"></fa-icon>{{ 'conventionApp.factureManuelle.generee' | translate }}
+          </div>
+        } @else {
+          <div class="alert alert-warning small">
+            <fa-icon icon="exclamation-triangle" class="me-1"></fa-icon>{{ 'conventionApp.factureManuelle.avertissement' | translate }}
+          </div>
+          <div class="form-section">
+            <div class="form-section-title">
+              <fa-icon icon="comment-alt" class="me-2 text-primary"></fa-icon>
+              {{ 'conventionApp.factureManuelle.titre' | translate }}
+            </div>
+            <div class="row g-3">
+              <div class="col-md-5">
+                <label class="form-label" for="field_motifManuel"
+                  >{{ 'conventionApp.factureManuelle.motif' | translate }} <span class="text-danger">*</span></label
+                >
+                <select
+                  class="form-select"
+                  id="field_motifManuel"
+                  data-cy="motifManuel"
+                  formControlName="motifManuel"
+                  (change)="onMotifChange()"
+                >
+                  <option [ngValue]="null">{{ 'ui.selectionner' | translate }}</option>
+                  @for (motif of motifValues; track motif) {
+                    <option [value]="motif">{{ 'conventionApp.MotifFactureManuelle.' + motif | translate }}</option>
+                  }
+                </select>
+                @if (motifSelectionne) {
+                  <div class="form-text">{{ 'conventionApp.factureManuelle.aide.' + motifSelectionne | translate }}</div>
+                }
+              </div>
+              <div class="col-md-7">
+                <label class="form-label" for="field_observations"
+                  >{{ 'conventionApp.factureManuelle.explication' | translate }} <span class="text-danger">*</span></label
+                >
+                <textarea
+                  class="form-control"
+                  id="field_observations"
+                  data-cy="observations"
+                  formControlName="observations"
+                  rows="3"
+                  [placeholder]="'conventionApp.factureManuelle.explicationAide' | translate"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        }
 
         <!-- Section : Identification -->
         <div class="form-section">
           <div class="form-section-title">
             <fa-icon icon="hashtag" class="me-2 text-primary"></fa-icon>
-            Identification
+            {{ 'ui.identification' | translate }}
           </div>
           <div class="row g-3">
             <div class="col-md-3">
-              <label class="form-label" for="field_numFacture">N° Facture <span class="text-danger">*</span></label>
+              <label class="form-label" for="field_numFacture">{{ 'ui.nFacture' | translate }} <span class="text-danger">*</span></label>
               <input
                 type="number"
                 class="form-control"
@@ -41,35 +98,58 @@
                 placeholder="001"
               />
               @if (editForm.get('numFacture')?.invalid && editForm.get('numFacture')?.touched) {
-                <div class="invalid-feedback d-block">Champ obligatoire.</div>
+                <div class="invalid-feedback d-block">{{ 'ui.champObligatoire' | translate }}</div>
               }
             </div>
             <div class="col-md-4">
-              <label class="form-label" for="field_typeFacture">Type de facture <span class="text-danger">*</span></label>
+              <label class="form-label" for="field_typeFacture"
+                >{{ 'ui.typeDeFacture' | translate }} <span class="text-danger">*</span></label
+              >
               <select class="form-select" id="field_typeFacture" data-cy="typeFacture" formControlName="typeFacture">
-                <option [ngValue]="null">— Sélectionner —</option>
+                <option [ngValue]="null">{{ 'ui.selectionner' | translate }}</option>
                 @for (typeFacture of typeFactureValues; track $index) {
-                  <option [value]="typeFacture">{{ typeFacture }}</option>
+                  <option [value]="typeFacture">{{ 'conventionApp.TypeFacture.' + typeFacture | translate }}</option>
                 }
               </select>
               @if (editForm.get('typeFacture')?.invalid && editForm.get('typeFacture')?.touched) {
-                <div class="invalid-feedback d-block">Champ obligatoire.</div>
+                <div class="invalid-feedback d-block">{{ 'ui.champObligatoire' | translate }}</div>
               }
             </div>
             <div class="col-md-3">
-              <label class="form-label" for="field_statut">Statut <span class="text-danger">*</span></label>
+              <label class="form-label" for="field_statut">{{ 'ui.statut' | translate }} <span class="text-danger">*</span></label>
               <select class="form-select" id="field_statut" data-cy="statut" formControlName="statut">
-                <option [ngValue]="null">— Sélectionner —</option>
-                @for (statutFacture of statutFactureValues; track $index) {
-                  <option [value]="statutFacture">{{ statutFacture }}</option>
+                @for (statutFacture of statutOptions; track statutFacture) {
+                  <option [value]="statutFacture">
+                    {{
+                      (statutFacture === 'EMISE' && !estEmise
+                        ? 'conventionApp.factureManuelle.emettre'
+                        : 'conventionApp.StatutFacture.' + statutFacture
+                      ) | translate
+                    }}
+                  </option>
                 }
               </select>
+              @if (annulationDemandee) {
+                <label class="form-label mt-2" for="field_motifAnnulation"
+                  >{{ 'conventionApp.factureManuelle.motifAnnulation' | translate }} <span class="text-danger">*</span></label
+                >
+                <textarea
+                  class="form-control"
+                  id="field_motifAnnulation"
+                  formControlName="motifAnnulation"
+                  rows="2"
+                  [placeholder]="'conventionApp.factureManuelle.motifAnnulationAide' | translate"
+                ></textarea>
+                @if (editForm.get('motifAnnulation')?.touched && !editForm.get('motifAnnulation')?.value) {
+                  <div class="invalid-feedback d-block">{{ 'ui.champObligatoire' | translate }}</div>
+                }
+              }
               @if (editForm.get('statut')?.invalid && editForm.get('statut')?.touched) {
-                <div class="invalid-feedback d-block">Champ obligatoire.</div>
+                <div class="invalid-feedback d-block">{{ 'ui.champObligatoire' | translate }}</div>
               }
             </div>
             <div class="col-md-2">
-              <label class="form-label" for="field_ancienneRef">Ancienne référence</label>
+              <label class="form-label" for="field_ancienneRef">{{ 'ui.ancienneReference' | translate }}</label>
               <input
                 type="text"
                 class="form-control"
@@ -78,12 +158,12 @@
                 formControlName="ancienneRef"
                 placeholder="AAAA/CV/NNN"
               />
-              <div class="form-text text-muted">Format : AAAA/CV/NNN (ex: 2025/CV/001)</div>
+              <div class="form-text text-muted">{{ 'ui.formatAaaaCvNnnEx2025Cv' | translate }}</div>
               @if (editForm.get('ancienneRef')?.errors?.['pattern'] && editForm.get('ancienneRef')?.touched) {
-                <div class="invalid-feedback d-block">Format requis : AAAA/CV/NNN (ex: 2025/CV/001)</div>
+                <div class="invalid-feedback d-block">{{ 'ui.formatRequisAaaaCvNnnEx2025' | translate }}</div>
               }
               @if (editForm.get('ancienneRef')?.errors?.['maxlength']) {
-                <div class="invalid-feedback d-block">Max 50 caractères.</div>
+                <div class="invalid-feedback d-block">{{ 'ui.max50Caracteres' | translate }}</div>
               }
             </div>
           </div>
@@ -93,11 +173,13 @@
         <div class="form-section">
           <div class="form-section-title">
             <fa-icon icon="calendar-alt" class="me-2 text-primary"></fa-icon>
-            Dates
+            {{ 'ui.dates' | translate }}
           </div>
           <div class="row g-3">
             <div class="col-md-4">
-              <label class="form-label" for="field_dateFacture">Date de facturation <span class="text-danger">*</span></label>
+              <label class="form-label" for="field_dateFacture"
+                >{{ 'ui.dateDeFacturation' | translate }} <span class="text-danger">*</span></label
+              >
               <div class="input-group">
                 <input
                   id="field_dateFacture"
@@ -109,16 +191,21 @@
                   formControlName="dateFacture"
                   placeholder="JJ/MM/AAAA"
                 />
-                <button type="button" class="btn btn-outline-secondary" (click)="dateFactureDp.toggle()" title="Ouvrir le calendrier">
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  (click)="dateFactureDp.toggle()"
+                  [title]="'ui.ouvrirLeCalendrier' | translate"
+                >
                   <fa-icon icon="calendar-alt"></fa-icon>
                 </button>
               </div>
               @if (editForm.get('dateFacture')?.invalid && editForm.get('dateFacture')?.touched) {
-                <div class="invalid-feedback d-block">Champ obligatoire.</div>
+                <div class="invalid-feedback d-block">{{ 'ui.champObligatoire' | translate }}</div>
               }
             </div>
             <div class="col-md-4">
-              <label class="form-label" for="field_dateEcheance">Date d'échéance</label>
+              <label class="form-label" for="field_dateEcheance">{{ 'ui.dateDEcheance' | translate }}</label>
               <div class="input-group">
                 <input
                   id="field_dateEcheance"
@@ -130,13 +217,18 @@
                   formControlName="dateEcheance"
                   placeholder="JJ/MM/AAAA"
                 />
-                <button type="button" class="btn btn-outline-secondary" (click)="dateEcheanceDp.toggle()" title="Ouvrir le calendrier">
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  (click)="dateEcheanceDp.toggle()"
+                  [title]="'ui.ouvrirLeCalendrier' | translate"
+                >
                   <fa-icon icon="calendar-alt"></fa-icon>
                 </button>
               </div>
             </div>
             <div class="col-md-4">
-              <label class="form-label" for="field_dateCreation">Date de création</label>
+              <label class="form-label" for="field_dateCreation">{{ 'ui.dateDeCreation' | translate }}</label>
               <input
                 id="field_dateCreation"
                 data-cy="dateCreation"
@@ -153,11 +245,13 @@
         <div class="form-section">
           <div class="form-section-title">
             <fa-icon icon="money-bill-wave" class="me-2 text-primary"></fa-icon>
-            Montants (MRU)
+            {{ 'ui.montantsMru' | translate }}
           </div>
           <div class="row g-3">
             <div class="col-md-4">
-              <label class="form-label" for="field_montantTotal">Montant total HT <span class="text-danger">*</span></label>
+              <label class="form-label" for="field_montantTotal"
+                >{{ 'ui.montantTotalHt' | translate }} <span class="text-danger">*</span></label
+              >
               <div class="input-group">
                 <input
                   type="number"
@@ -170,21 +264,21 @@
                 <span class="input-group-text fw-semibold">MRU</span>
               </div>
               @if (editForm.get('montantTotal')?.invalid && editForm.get('montantTotal')?.touched) {
-                <div class="invalid-feedback d-block">Obligatoire, valeur positive.</div>
+                <div class="invalid-feedback d-block">{{ 'ui.obligatoireValeurPositive' | translate }}</div>
               }
             </div>
             <div class="col-md-2">
-              <label class="form-label" for="field_tva">TVA (%)</label>
+              <label class="form-label" for="field_tva">{{ 'ui.tva2' | translate }}</label>
               <div class="input-group">
                 <input type="number" class="form-control" id="field_tva" data-cy="tva" formControlName="tva" placeholder="0" />
                 <span class="input-group-text">%</span>
               </div>
               @if (editForm.get('tva')?.errors?.min || editForm.get('tva')?.errors?.max) {
-                <div class="invalid-feedback d-block">Entre 0 et 100.</div>
+                <div class="invalid-feedback d-block">{{ 'ui.entre0Et100' | translate }}</div>
               }
             </div>
             <div class="col-md-4">
-              <label class="form-label" for="field_montantTTC">Montant TTC</label>
+              <label class="form-label" for="field_montantTTC">{{ 'ui.montantTtc' | translate }}</label>
               <div class="input-group">
                 <input
                   type="number"
@@ -204,23 +298,23 @@
         <div class="form-section">
           <div class="form-section-title">
             <fa-icon icon="link" class="me-2 text-primary"></fa-icon>
-            Partenaire & Convention liés
+            {{ 'ui.partenaireConventionLies' | translate }}
           </div>
           <div class="row g-3">
             <div class="col-md-6">
-              <label class="form-label" for="field_client">Partenaire <span class="text-danger">*</span></label>
+              <label class="form-label" for="field_client">{{ 'ui.partenaire' | translate }} <span class="text-danger">*</span></label>
               <select class="form-select" id="field_client" data-cy="client" formControlName="client" [compareWith]="compareClient">
-                <option [ngValue]="null">— Sélectionner un partenaire —</option>
+                <option [ngValue]="null">{{ 'ui.selectionnerUnPartenaire' | translate }}</option>
                 @for (clientOption of clientsSharedCollection; track $index) {
                   <option [ngValue]="clientOption">{{ clientOption.nomClient ?? clientOption.id }}</option>
                 }
               </select>
               @if (editForm.get('client')?.invalid && editForm.get('client')?.touched) {
-                <div class="invalid-feedback d-block">Champ obligatoire.</div>
+                <div class="invalid-feedback d-block">{{ 'ui.champObligatoire' | translate }}</div>
               }
             </div>
             <div class="col-md-6">
-              <label class="form-label" for="field_convention">Convention associée</label>
+              <label class="form-label" for="field_convention">{{ 'ui.conventionAssociee' | translate }}</label>
               <select
                 class="form-select"
                 id="field_convention"
@@ -228,10 +322,11 @@
                 formControlName="convention"
                 [compareWith]="compareConvention"
               >
-                <option [ngValue]="null">— Sélectionner une convention —</option>
+                <option [ngValue]="null">{{ 'ui.selectionnerUneConvention' | translate }}</option>
                 @for (conventionOption of conventionsSharedCollection; track $index) {
                   <option [ngValue]="conventionOption">
-                    Conv. N° {{ conventionOption.numConvention ?? conventionOption.id }} — {{ conventionOption.client?.nomClient ?? '' }}
+                    {{ 'ui.convN' | translate }} {{ conventionOption.numConvention ?? conventionOption.id }} —
+                    {{ conventionOption.client?.nomClient ?? '' }}
                   </option>
                 }
               </select>
@@ -242,22 +337,24 @@
         <!-- Section : Lignes de facturation -->
         <div class="form-section">
           <div class="form-section-title d-flex justify-content-between align-items-center">
-            <span><fa-icon icon="list" class="me-2 text-primary"></fa-icon>Lignes de facturation</span>
-            <button type="button" class="btn btn-success btn-sm" (click)="addLigne()">
-              <fa-icon icon="plus"></fa-icon> Ajouter une ligne
+            <span><fa-icon icon="list" class="me-2 text-primary"></fa-icon>{{ 'ui.lignesDeFacturation' | translate }}</span>
+            <button type="button" class="btn btn-success btn-sm" (click)="addLigne()" [hidden]="estEmise">
+              <fa-icon icon="plus"></fa-icon> {{ 'ui.ajouterUneLigne' | translate }}
             </button>
           </div>
           <div class="table-responsive">
             <table class="table table-sm table-bordered align-middle mb-1">
               <thead class="table-dark">
                 <tr>
-                  <th>Désignation <span class="text-danger">*</span></th>
-                  <th class="text-end">P.U. (MRU)</th>
-                  <th class="text-end">Qté</th>
-                  <th class="text-end">Montant HT</th>
-                  <th class="text-end">TVA (%)</th>
-                  <th class="text-end">Montant TTC</th>
-                  <th scope="col"><span class="visually-hidden">Actions</span></th>
+                  <th>{{ 'ui.designation' | translate }} <span class="text-danger">*</span></th>
+                  <th class="text-end">{{ 'ui.pUMru' | translate }}</th>
+                  <th class="text-end">{{ 'ui.qte' | translate }}</th>
+                  <th class="text-end">{{ 'ui.montantHt' | translate }}</th>
+                  <th class="text-end">{{ 'ui.tva2' | translate }}</th>
+                  <th class="text-end">{{ 'ui.montantTtc' | translate }}</th>
+                  <th scope="col">
+                    <span class="visually-hidden">{{ 'ui.actions' | translate }}</span>
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -270,7 +367,8 @@
                           class="form-control form-control-sm"
                           [(ngModel)]="ligne.designation"
                           [ngModelOptions]="{ standalone: true }"
-                          placeholder="Désignation"
+                          [disabled]="estEmise"
+                          [placeholder]="'ui.designation' | translate"
                           required
                         />
                       </td>
@@ -280,8 +378,9 @@
                           class="form-control form-control-sm text-end"
                           [(ngModel)]="ligne.prixUnitaire"
                           [ngModelOptions]="{ standalone: true }"
+                          [disabled]="estEmise"
                           min="0"
-                          title="Prix unitaire"
+                          [title]="'ui.prixUnitaire' | translate"
                           placeholder="0"
                           (input)="calcLigne(ligne)"
                         />
@@ -292,8 +391,9 @@
                           class="form-control form-control-sm text-end"
                           [(ngModel)]="ligne.quantite"
                           [ngModelOptions]="{ standalone: true }"
+                          [disabled]="estEmise"
                           min="1"
-                          title="Quantité"
+                          [title]="'ui.quantite' | translate"
                           placeholder="1"
                           (input)="calcLigne(ligne)"
                         />
@@ -305,9 +405,10 @@
                           class="form-control form-control-sm text-end"
                           [(ngModel)]="ligne.tauxTVA"
                           [ngModelOptions]="{ standalone: true }"
+                          [disabled]="estEmise"
                           min="0"
                           max="100"
-                          title="Taux TVA %"
+                          [title]="'ui.tauxTva2' | translate"
                           placeholder="0"
                           (input)="calcLigne(ligne)"
                         />
@@ -317,8 +418,9 @@
                         <button
                           type="button"
                           class="btn btn-outline-danger btn-sm py-0 px-1"
+                          [hidden]="estEmise"
                           (click)="removeLigne($index)"
-                          title="Supprimer"
+                          [title]="'ui.supprimer' | translate"
                         >
                           <fa-icon icon="times"></fa-icon>
                         </button>
@@ -328,13 +430,15 @@
                 }
                 @if (lignesActives.length === 0) {
                   <tr>
-                    <td colspan="7" class="text-center text-muted py-2"><small>Aucune ligne. Cliquez sur "Ajouter une ligne".</small></td>
+                    <td colspan="7" class="text-center text-muted py-2">
+                      <small>{{ 'ui.aucuneLigneCliquezSurAjouterUneLigne' | translate }}</small>
+                    </td>
                   </tr>
                 }
               </tbody>
               <tfoot class="table-light fw-semibold">
                 <tr>
-                  <td colspan="3" class="text-end">Total :</td>
+                  <td colspan="3" class="text-end">{{ 'ui.total' | translate }} :</td>
                   <td class="text-end">{{ totalHT | number: '1.2-2' }} MRU</td>
                   <td></td>
                   <td class="text-end">{{ totalTTC | number: '1.2-2' }} MRU</td>
@@ -345,27 +449,29 @@
           </div>
         </div>
 
-        <!-- Section : Observations -->
-        <div class="form-section">
-          <div class="form-section-title">
-            <fa-icon icon="comment-alt" class="me-2 text-primary"></fa-icon>
-            Observations
+        <!-- Section : Observations (factures générées ; les manuelles l'ont dans la section Motif) -->
+        @if (estGeneree) {
+          <div class="form-section">
+            <div class="form-section-title">
+              <fa-icon icon="comment-alt" class="me-2 text-primary"></fa-icon>
+              {{ 'ui.observations' | translate }}
+            </div>
+            <textarea
+              class="form-control"
+              id="field_observations"
+              data-cy="observations"
+              formControlName="observations"
+              rows="3"
+              [placeholder]="'ui.notesOuInformationsComplementaires' | translate"
+            ></textarea>
           </div>
-          <textarea
-            class="form-control"
-            id="field_observations"
-            data-cy="observations"
-            formControlName="observations"
-            rows="3"
-            placeholder="Notes ou informations complémentaires…"
-          ></textarea>
-        </div>
+        }
       </div>
 
       <!-- Pied de carte -->
       <div class="form-card-footer">
         <button type="button" class="btn btn-outline-secondary" (click)="previousState()">
-          <fa-icon icon="ban"></fa-icon>&nbsp;<span>Annuler</span>
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span>{{ 'ui.annuler' | translate }}</span>
         </button>
         <button
           type="submit"
@@ -374,7 +480,7 @@
           [disabled]="editForm.invalid || isSaving"
           class="btn btn-primary px-4"
         >
-          <fa-icon icon="save"></fa-icon>&nbsp;<span>Sauvegarder</span>
+          <fa-icon icon="save"></fa-icon>&nbsp;<span>{{ 'ui.sauvegarder' | translate }}</span>
         </button>
       </div>
     </form>

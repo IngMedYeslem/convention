@@ -1,7 +1,10 @@
 package com.convention.web.rest;
 
 import com.convention.domain.ConventionEntity;
+import com.convention.domain.enumeration.CauseSuspension;
 import com.convention.service.ConventionWorkflowService;
+import java.time.LocalDate;
+import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
@@ -14,9 +17,14 @@ public class ConventionWorkflowResource {
     private static final Logger LOG = LoggerFactory.getLogger(ConventionWorkflowResource.class);
 
     private final ConventionWorkflowService workflowService;
+    private final com.convention.service.HistoriqueStatutService historiqueStatutService;
 
-    public ConventionWorkflowResource(ConventionWorkflowService workflowService) {
+    public ConventionWorkflowResource(
+        ConventionWorkflowService workflowService,
+        com.convention.service.HistoriqueStatutService historiqueStatutService
+    ) {
         this.workflowService = workflowService;
+        this.historiqueStatutService = historiqueStatutService;
     }
 
     // ─── Approbation hiérarchique ─────────────────────────────────────────────
@@ -49,7 +57,7 @@ public class ConventionWorkflowResource {
         return ResponseEntity.ok(workflowService.approuverDirection(id));
     }
 
-    /** Any approver: SOUMIS|APPROUVE_DEPT → REJETE */
+    /** DEPARTEMENT: SOUMIS → REJETE (retour au service) ; DIRECTION: APPROUVE_DEPT → SOUMIS (retour au département) */
     @PutMapping("/{id}/rejeter")
     public ResponseEntity<ConventionEntity> rejeter(
         @PathVariable Long id,
@@ -61,10 +69,60 @@ public class ConventionWorkflowResource {
 
     // ─── Statut opérationnel ──────────────────────────────────────────────────
 
+    /**
+     * Corps de la suspension : cause (CLIENT = mois facturés, AGENCE = mois non facturés) et motif obligatoires ;
+     * date d'effet facultative (aujourd'hui par défaut, antérieure permise).
+     */
+    public record SuspensionRequest(CauseSuspension cause, String motif, LocalDate dateDebut) {}
+
+    /** Historique d'une suspension renvoyé au client. */
+    public record SuspensionDTO(
+        Long id,
+        CauseSuspension cause,
+        String motif,
+        LocalDate dateDebut,
+        LocalDate dateFin,
+        String suspenduPar,
+        String reactivePar
+    ) {}
+
     @PutMapping("/{id}/suspend")
-    public ResponseEntity<ConventionEntity> suspendConvention(@PathVariable Long id) {
+    public ResponseEntity<ConventionEntity> suspendConvention(
+        @PathVariable Long id,
+        @RequestBody(required = false) SuspensionRequest request
+    ) {
         LOG.debug("Suspension: {}", id);
-        return ResponseEntity.ok(workflowService.suspendConvention(id));
+        CauseSuspension cause = request != null ? request.cause() : null;
+        String motif = request != null ? request.motif() : null;
+        LocalDate dateDebut = request != null ? request.dateDebut() : null;
+        return ResponseEntity.ok(workflowService.suspendConvention(id, cause, motif, dateDebut));
+    }
+
+    /** {@code GET /convention-workflow/:id/historique} : changements de statut (qui, quand, de quoi vers quoi). */
+    @GetMapping("/{id}/historique")
+    public ResponseEntity<List<com.convention.domain.HistoriqueStatutConventionEntity>> historique(@PathVariable Long id) {
+        return ResponseEntity.ok(historiqueStatutService.historique(id));
+    }
+
+    @GetMapping("/{id}/suspensions")
+    public ResponseEntity<List<SuspensionDTO>> suspensions(@PathVariable Long id) {
+        return ResponseEntity.ok(
+            workflowService
+                .suspensions(id)
+                .stream()
+                .map(s ->
+                    new SuspensionDTO(
+                        s.getId(),
+                        s.getCause(),
+                        s.getMotif(),
+                        s.getDateDebut(),
+                        s.getDateFin(),
+                        s.getSuspenduPar(),
+                        s.getReactivePar()
+                    )
+                )
+                .toList()
+        );
     }
 
     @PutMapping("/{id}/reactivate")

@@ -1,7 +1,7 @@
 <div class="d-flex justify-content-center">
   <div class="col-8">
     <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
-      <h2 id="myUserLabel" jhiTranslate="userManagement.home.createOrEditLabel">Créer ou éditer un utilisateur</h2>
+      <h2 id="myUserLabel">{{ 'ui.editerUnUtilisateur' | translate }}</h2>
 
       <jhi-alert-error />
 
@@ -37,8 +37,15 @@
       </div>
 
       <div class="mb-3">
-        <label class="form-label" for="field_firstName" jhiTranslate="userManagement.firstName">Prénom</label>
-        <input type="text" id="field_firstName" class="form-control" name="firstName" formControlName="firstName" />
+        <label class="form-label" for="field_firstName">{{ 'ui.nomComplet' | translate }}</label>
+        <input
+          type="text"
+          id="field_firstName"
+          class="form-control"
+          name="firstName"
+          formControlName="firstName"
+          placeholder="Prénom Nom"
+        />
 
         @let firstNameRef = editForm.get('firstName')!;
         @if (firstNameRef.invalid && (firstNameRef.dirty || firstNameRef.touched)) {
@@ -46,54 +53,6 @@
             @if (firstNameRef?.errors?.maxlength) {
               <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '50' }"
                 >Ce champ doit faire moins de 50 caractères.</small
-              >
-            }
-          </div>
-        }
-      </div>
-
-      <div class="mb-3">
-        <label class="form-label" for="field_lastName" jhiTranslate="userManagement.lastName">Nom</label>
-        <input type="text" id="field_lastName" class="form-control" name="lastName" formControlName="lastName" />
-
-        @let lastNameRef = editForm.get('lastName')!;
-        @if (lastNameRef.invalid && (lastNameRef.dirty || lastNameRef.touched)) {
-          <div>
-            @if (lastNameRef?.errors?.maxlength) {
-              <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '50' }"
-                >Ce champ doit faire moins de 50 caractères.</small
-              >
-            }
-          </div>
-        }
-      </div>
-
-      <div class="mb-3">
-        <label class="form-label" for="field_email" jhiTranslate="userManagement.email">Email</label>
-        <input type="email" id="field_email" class="form-control" name="email" formControlName="email" />
-
-        @let emailRef = editForm.get('email')!;
-        @if (emailRef.invalid && (emailRef.dirty || emailRef.touched)) {
-          <div>
-            @if (emailRef?.errors?.required) {
-              <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
-            }
-
-            @if (emailRef?.errors?.maxlength) {
-              <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '100' }"
-                >Ce champ doit faire moins de 100 caractères.</small
-              >
-            }
-
-            @if (emailRef?.errors?.minlength) {
-              <small class="form-text text-danger" jhiTranslate="entity.validation.minlength" [translateValues]="{ min: '5' }"
-                >Ce champ doit faire au minimum 5 caractères.</small
-              >
-            }
-
-            @if (emailRef?.errors?.email) {
-              <small class="form-text text-danger" jhiTranslate="global.messages.validate.email.invalid"
-                >Votre email n&apos;est pas valide.</small
               >
             }
           </div>
@@ -137,15 +96,15 @@
       <div class="mb-3">
         <label class="form-label fw-semibold" for="field_unite_org">
           <fa-icon icon="sitemap" class="me-1 text-primary"></fa-icon>
-          Unité organisationnelle
+          {{ 'ui.uniteOrganisationnelle' | translate }}
         </label>
-        <select class="form-select" id="field_unite_org" formControlName="uniteOrgId" title="Unité organisationnelle">
-          <option [ngValue]="null">— Aucune (accès global) —</option>
+        <select class="form-select" id="field_unite_org" formControlName="uniteOrgId" [title]="'ui.uniteOrganisationnelle' | translate">
+          <option [ngValue]="null">{{ 'ui.aucuneAccesGlobal' | translate }}</option>
           @for (unite of unites; track unite.id) {
-            <option [ngValue]="unite.id">[{{ niveauLabel(unite.niveau) }}] {{ unite.nom }}</option>
+            <option [ngValue]="unite.id">[{{ 'enums.NiveauHierarchique.' + unite.niveau | translate }}] {{ unite.nom }}</option>
           }
         </select>
-        <small class="text-muted"> Service = voit ses propres conventions · Département = voit ses services · Direction = voit tout </small>
+        <small class="text-muted"> {{ 'ui.serviceVoitSesPropresConventionsDepartementVoit' | translate }} </small>
       </div>
 
       <button type="button" class="btn btn-secondary" (click)="previousState()">

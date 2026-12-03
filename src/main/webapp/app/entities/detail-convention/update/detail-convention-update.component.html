@@ -11,11 +11,11 @@
             <h5 class="mb-0 fw-bold">
               {{ editForm.controls.id.value !== null ? 'Éditer la ligne' : 'Nouvelle ligne de convention' }}
             </h5>
-            <small class="opacity-75">Détail d'une prestation rattachée à une convention</small>
+            <small class="opacity-75">{{ 'ui.detailDUnePrestationRattacheeAUne2' | translate }}</small>
           </div>
         </div>
         <button type="button" class="btn btn-outline-light btn-sm" (click)="previousState()">
-          <fa-icon icon="arrow-left" class="me-1"></fa-icon> Retour
+          <fa-icon icon="arrow-left" class="me-1"></fa-icon> {{ 'ui.retour' | translate }}
         </button>
       </div>
 
@@ -27,7 +27,7 @@
         <div class="form-section">
           <div class="form-section-title">
             <fa-icon icon="link" class="me-2 text-primary"></fa-icon>
-            Convention liée <span class="text-danger">*</span>
+            {{ 'ui.conventionLiee' | translate }} <span class="text-danger">*</span>
           </div>
           <div class="row g-3">
             <div class="col-12">
@@ -37,15 +37,15 @@
                 data-cy="convention"
                 formControlName="convention"
                 [compareWith]="compareConvention"
-                aria-label="Convention liée"
+                [attr.aria-label]="'ui.conventionLiee' | translate"
               >
-                <option [ngValue]="null">— Sélectionner une convention —</option>
+                <option [ngValue]="null">{{ 'ui.selectionnerUneConvention' | translate }}</option>
                 @for (conventionOption of conventionsSharedCollection; track $index) {
                   <option [ngValue]="conventionOption">{{ conventionOption.id }}</option>
                 }
               </select>
               @if (editForm.get('convention')?.invalid && editForm.get('convention')?.touched) {
-                <div class="invalid-feedback d-block">Champ obligatoire.</div>
+                <div class="invalid-feedback d-block">{{ 'ui.champObligatoire' | translate }}</div>
               }
             </div>
           </div>
@@ -55,25 +55,29 @@
         <div class="form-section">
           <div class="form-section-title">
             <fa-icon icon="box" class="me-2 text-primary"></fa-icon>
-            Détail de la prestation
+            {{ 'ui.detailDeLaPrestation' | translate }}
           </div>
           <div class="row g-3">
             <div class="col-12">
-              <label class="form-label" for="field_designation">Désignation <span class="text-danger">*</span></label>
+              <label class="form-label" for="field_designation"
+                >{{ 'ui.designation' | translate }} <span class="text-danger">*</span></label
+              >
               <input
                 type="text"
                 class="form-control"
                 id="field_designation"
                 data-cy="designation"
                 formControlName="designation"
-                placeholder="Décrire la prestation ou le service…"
+                [placeholder]="'ui.decrireLaPrestationOuLeService' | translate"
               />
               @if (editForm.get('designation')?.invalid && editForm.get('designation')?.touched) {
-                <div class="invalid-feedback d-block">Obligatoire, max 200 caractères.</div>
+                <div class="invalid-feedback d-block">{{ 'ui.obligatoireMax200Caracteres' | translate }}</div>
               }
             </div>
             <div class="col-md-4">
-              <label class="form-label" for="field_prixUnitaire">Prix unitaire <span class="text-danger">*</span></label>
+              <label class="form-label" for="field_prixUnitaire"
+                >{{ 'ui.prixUnitaire' | translate }} <span class="text-danger">*</span></label
+              >
               <div class="input-group">
                 <input
                   type="number"
@@ -86,18 +90,18 @@
                 <span class="input-group-text fw-semibold">MRU</span>
               </div>
               @if (editForm.get('prixUnitaire')?.invalid && editForm.get('prixUnitaire')?.touched) {
-                <div class="invalid-feedback d-block">Obligatoire, valeur positive.</div>
+                <div class="invalid-feedback d-block">{{ 'ui.obligatoireValeurPositive' | translate }}</div>
               }
             </div>
             <div class="col-md-3">
-              <label class="form-label" for="field_quantite">Quantité <span class="text-danger">*</span></label>
+              <label class="form-label" for="field_quantite">{{ 'ui.quantite' | translate }} <span class="text-danger">*</span></label>
               <input type="number" class="form-control" id="field_quantite" data-cy="quantite" formControlName="quantite" placeholder="1" />
               @if (editForm.get('quantite')?.invalid && editForm.get('quantite')?.touched) {
-                <div class="invalid-feedback d-block">Min. 1.</div>
+                <div class="invalid-feedback d-block">{{ 'ui.min1' | translate }}</div>
               }
             </div>
             <div class="col-md-5">
-              <label class="form-label" for="field_montantTotal">Montant total</label>
+              <label class="form-label" for="field_montantTotal">{{ 'ui.montantTotal' | translate }}</label>
               <div class="input-group">
                 <input
                   type="number"
@@ -105,7 +109,7 @@
                   id="field_montantTotal"
                   data-cy="montantTotal"
                   formControlName="montantTotal"
-                  placeholder="Calculé automatiquement"
+                  [placeholder]="'ui.calculeAutomatiquement' | translate"
                 />
                 <span class="input-group-text fw-semibold">MRU</span>
               </div>
@@ -117,11 +121,11 @@
         <div class="form-section">
           <div class="form-section-title">
             <fa-icon icon="comment-alt" class="me-2 text-primary"></fa-icon>
-            Informations complémentaires
+            {{ 'ui.informationsComplementaires' | translate }}
           </div>
           <div class="row g-3">
             <div class="col-md-4">
-              <label class="form-label" for="field_dateCreation">Date de création</label>
+              <label class="form-label" for="field_dateCreation">{{ 'ui.dateDeCreation' | translate }}</label>
               <div class="input-group">
                 <input
                   id="field_dateCreation"
@@ -133,20 +137,25 @@
                   formControlName="dateCreation"
                   placeholder="JJ/MM/AAAA"
                 />
-                <button type="button" class="btn btn-outline-secondary" (click)="dateCreationDp.toggle()" title="Ouvrir le calendrier">
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  (click)="dateCreationDp.toggle()"
+                  [title]="'ui.ouvrirLeCalendrier' | translate"
+                >
                   <fa-icon icon="calendar-alt"></fa-icon>
                 </button>
               </div>
             </div>
             <div class="col-md-8">
-              <label class="form-label" for="field_observations">Observations</label>
+              <label class="form-label" for="field_observations">{{ 'ui.observations' | translate }}</label>
               <textarea
                 class="form-control"
                 id="field_observations"
                 data-cy="observations"
                 formControlName="observations"
                 rows="2"
-                placeholder="Notes complémentaires…"
+                [placeholder]="'ui.notesComplementaires' | translate"
               ></textarea>
             </div>
           </div>
@@ -156,7 +165,7 @@
       <!-- Pied de carte -->
       <div class="form-card-footer">
         <button type="button" class="btn btn-outline-secondary" (click)="previousState()">
-          <fa-icon icon="ban"></fa-icon>&nbsp;<span>Annuler</span>
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span>{{ 'ui.annuler' | translate }}</span>
         </button>
         <button
           type="submit"
@@ -165,7 +174,7 @@
           [disabled]="editForm.invalid || isSaving"
           class="btn btn-primary px-4"
         >
-          <fa-icon icon="save"></fa-icon>&nbsp;<span>Sauvegarder</span>
+          <fa-icon icon="save"></fa-icon>&nbsp;<span>{{ 'ui.sauvegarder' | translate }}</span>
         </button>
       </div>
     </form>

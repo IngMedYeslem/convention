@@ -1,7 +1,10 @@
 <!-- Boutons hors impression -->
+@if (agence.provisoire) {
+  <div class="no-print alert alert-warning m-3 mb-0 py-2 small">{{ 'print.agence.provisoire' | translate }}</div>
+}
 <div class="no-print d-flex gap-2 p-3">
-  <button type="button" class="btn btn-secondary btn-sm" (click)="goBack()">← Retour</button>
-  <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">🖨 Imprimer / Enregistrer PDF</button>
+  <button type="button" class="btn btn-secondary btn-sm" (click)="goBack()">{{ 'print.retour' | translate }}</button>
+  <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">🖨 {{ 'print.imprimer' | translate }}</button>
 </div>
 
 @if (loading) {
@@ -13,19 +16,37 @@
     <!-- En-tête ANRPTS -->
     <div class="facture-header">
       <div class="header-left">
-        <div class="org-name">AGENCE NATIONALE DU REGISTRE DE LA POPULATION<br />ET DES TITRES SÉCURISÉS</div>
+        <div class="org-name" [innerHTML]="'print.orgName' | translate"></div>
         <div class="org-subtitle">ANRPTS</div>
-        <div class="org-address">Nouakchott — République Islamique de Mauritanie</div>
+        <div class="org-address">{{ agence.adresse || ('print.orgAddress' | translate) }}</div>
+        <div class="org-legal">
+          @if (agence.nif) {
+            <span
+              >{{ 'print.agence.nif' | translate }} : <span dir="ltr">{{ agence.nif }}</span></span
+            >
+          }
+          @if (agence.telephone) {
+            <span
+              >{{ 'print.agence.tel' | translate }} : <span dir="ltr">{{ agence.telephone }}</span></span
+            >
+          }
+          @if (agence.email) {
+            <span
+              >{{ 'print.agence.email' | translate }} : <span dir="ltr">{{ agence.email }}</span></span
+            >
+          }
+        </div>
       </div>
       <div class="header-right">
-        <div class="doc-title">FACTURE</div>
-        <div class="doc-num">N° {{ facture.numFacture }}</div>
-        @if (facture.ancienneRef) {
-          <div class="doc-ancref">Réf. précédente : {{ facture.ancienneRef }}</div>
-        }
-        <div class="doc-date">Date : {{ fmtDate(facture.dateFacture) }}</div>
+        <div class="doc-title">{{ titreCle | translate }}</div>
+        <div class="doc-num">
+          {{ 'print.numero' | translate }} <span dir="ltr">{{ facture.ancienneRef || facture.numFacture }}</span>
+        </div>
+        <div class="doc-date">
+          {{ 'print.date' | translate }} : <span dir="ltr">{{ fmtDate(facture.dateFacture) }}</span>
+        </div>
         @if (convention) {
-          <div class="doc-conv">Convention N° {{ convention.numConvention }}</div>
+          <div class="doc-conv">{{ 'print.convention' | translate }} {{ convention.numConvention }}</div>
         }
       </div>
     </div>
@@ -34,23 +55,25 @@
 
     <!-- Bloc client -->
     <div class="client-block">
-      <div class="client-label">DESTINATAIRE</div>
+      <div class="client-label">{{ 'print.facture.destinataire' | translate }}</div>
       <div class="client-name">{{ client?.nomClient ?? '—' }}</div>
       @if (client?.adresseClient) {
         <div>{{ client!.adresseClient }}</div>
       }
       @if (client?.emailClient) {
-        <div>Email : {{ client!.emailClient }}</div>
+        <div>
+          {{ 'print.facture.email' | translate }} : <span dir="ltr">{{ client!.emailClient }}</span>
+        </div>
       }
       @if (client?.nif) {
-        <div>NIF : {{ client!.nif }}</div>
+        <div>{{ 'print.facture.nif' | translate }} : {{ client!.nif }}</div>
       }
       @if (client?.rc) {
-        <div>RC : {{ client!.rc }}</div>
+        <div>{{ 'print.facture.rc' | translate }} : {{ client!.rc }}</div>
       }
       @if (client?.nomRepresentant) {
         <div>
-          À l'attention de : {{ client!.nomRepresentant }}
+          {{ 'print.facture.attention' | translate }} : {{ client!.nomRepresentant }}
           @if (client!.fonctionRepresentant) {
             — {{ client!.fonctionRepresentant }}
           }
@@ -60,7 +83,9 @@
 
     <!-- Objet convention -->
     @if (convention?.objet) {
-      <div class="objet-block"><strong>Objet :</strong> {{ convention!.objet }}</div>
+      <div class="objet-block">
+        <strong>{{ 'print.objet' | translate }} :</strong> {{ convention!.objet }}
+      </div>
     }
 
     <!-- Tableau lignes -->
@@ -68,31 +93,37 @@
       <thead>
         <tr>
           <th class="col-num">#</th>
-          <th class="col-designation">Désignation</th>
-          <th class="col-pu">Prix unitaire</th>
-          <th class="col-qte">Qté</th>
-          <th class="col-ht">Montant HT</th>
-          <th class="col-tva">TVA %</th>
-          <th class="col-tva">TVA</th>
-          <th class="col-ttc">Montant TTC</th>
+          <th class="col-designation">{{ 'print.facture.designation' | translate }}</th>
+          <th class="col-pu">{{ 'print.facture.prixUnitaire' | translate }}</th>
+          <th class="col-qte">{{ 'print.facture.quantite' | translate }}</th>
+          <th class="col-ht">{{ 'print.facture.montantHT' | translate }}</th>
+          <th class="col-tva">{{ 'print.facture.tauxTva' | translate }}</th>
+          <th class="col-tva">{{ 'print.facture.tva' | translate }}</th>
+          <th class="col-ttc">{{ 'print.facture.montantTTC' | translate }}</th>
         </tr>
       </thead>
       <tbody>
         @for (ligne of lignes; track ligne.id; let i = $index) {
           <tr>
             <td class="text-center">{{ i + 1 }}</td>
-            <td>{{ ligne.designation }}</td>
-            <td class="text-end">{{ ligne.prixUnitaire | number: '1.2-2' }}</td>
+            <td>
+              @if (globale) {
+                {{ 'print.factureGlobale.ligne' | translate: ligneGlobale(i) }}
+              } @else {
+                {{ ligne.designation }}
+              }
+            </td>
+            <td class="text-end" dir="ltr">{{ ligne.prixUnitaire | number: '1.2-2' }}</td>
             <td class="text-center">{{ ligne.quantite }}</td>
-            <td class="text-end">{{ ligne.montantHT | number: '1.2-2' }}</td>
+            <td class="text-end" dir="ltr">{{ ligne.montantHT | number: '1.2-2' }}</td>
             <td class="text-center">{{ ligne.tauxTVA ?? 0 }}%</td>
-            <td class="text-end">{{ ligne.montantTVA | number: '1.2-2' }}</td>
-            <td class="text-end fw-bold">{{ ligne.montantTTC | number: '1.2-2' }}</td>
+            <td class="text-end" dir="ltr">{{ ligne.montantTVA | number: '1.2-2' }}</td>
+            <td class="text-end fw-bold" dir="ltr">{{ ligne.montantTTC | number: '1.2-2' }}</td>
           </tr>
         }
         @if (lignes.length === 0) {
           <tr>
-            <td colspan="8" class="text-center text-muted py-3">Aucune ligne de détail</td>
+            <td colspan="8" class="text-center text-muted py-3">{{ 'print.facture.aucuneLigne' | translate }}</td>
           </tr>
         }
       </tbody>
@@ -102,16 +133,18 @@
     <div class="totaux-block">
       <table class="totaux-table">
         <tr>
-          <td class="totaux-label">Total Hors Taxes :</td>
-          <td class="totaux-val">{{ totalHT | number: '1.2-2' }} MRU</td>
+          <td class="totaux-label">{{ 'print.facture.totalHT' | translate }} :</td>
+          <td class="totaux-val" dir="ltr">{{ totalHT | number: '1.2-2' }} MRU</td>
         </tr>
         <tr>
-          <td class="totaux-label">TVA :</td>
-          <td class="totaux-val">{{ totalTVA | number: '1.2-2' }} MRU</td>
+          <td class="totaux-label">{{ 'print.facture.tva' | translate }} :</td>
+          <td class="totaux-val" dir="ltr">{{ totalTVA | number: '1.2-2' }} MRU</td>
         </tr>
         <tr class="totaux-ttc">
-          <td class="totaux-label"><strong>TOTAL TTC :</strong></td>
-          <td class="totaux-val">
+          <td class="totaux-label">
+            <strong>{{ 'print.facture.totalTTC' | translate }} :</strong>
+          </td>
+          <td class="totaux-val" dir="ltr">
             <strong>{{ totalTTC | number: '1.2-2' }} MRU</strong>
           </td>
         </tr>
@@ -120,34 +153,44 @@
 
     <!-- Montant en lettres -->
     <div class="montant-lettres-block">
-      Arrêté la présente facture à la somme de : <strong>{{ montantNetEnLettres }}</strong>
+      {{ 'print.facture.arrete' | translate }} : <strong>{{ montantNetEnLettres }}</strong>
     </div>
 
     <!-- Observations -->
     @if (facture.observations) {
-      <div class="obs-block"><strong>Observations :</strong> {{ facture.observations }}</div>
+      <div class="obs-block">
+        <strong>{{ 'print.facture.observations' | translate }} :</strong> {{ facture.observations }}
+      </div>
     }
+
+    <!-- Modalités de paiement (coordonnées officielles de l'Agence) -->
+    <div class="paiement-block">
+      <div class="paiement-titre">{{ 'print.facture.paiementTitre' | translate }}</div>
+      <div
+        [innerHTML]="'print.facture.paiementTexte' | translate: { compte: agence.compteTresor, compteOperation: agence.compteOperation }"
+      ></div>
+    </div>
 
     <!-- Conditions -->
     <div class="conditions-block">
-      <p>
-        Conformément aux dispositions de la convention en vigueur, nous vous prions de bien vouloir régler le montant de la présente facture
-        dans les délais impartis.
-      </p>
-      <p>Le paiement peut être effectué par virement bancaire, chèque ou espèces auprès de nos services.</p>
+      <p>{{ 'print.facture.conditions1' | translate }}</p>
+      <p>{{ 'print.facture.conditions2' | translate }}</p>
     </div>
 
     <!-- Pied de page -->
     <div class="facture-footer">
       <div class="footer-left">
-        <div class="footer-org">ANRPTS — Agence Nationale du Registre de la Population et des Titres Sécurisés</div>
-        <div>Nouakchott, Mauritanie</div>
+        <div class="footer-org">{{ 'print.footerOrg' | translate }}</div>
+        <div>{{ agence.adresse || ('print.footerAddress' | translate) }}</div>
+        <div>
+          {{ 'print.facture.footerCompte' | translate }} : <span dir="ltr">{{ agence.compteTresor }}</span>
+        </div>
       </div>
       <div class="footer-right">
         <div class="signature-block">
-          <div>Le Directeur Général</div>
+          <div>{{ 'print.facture.dg' | translate }}</div>
           <div class="signature-line"></div>
-          <div>Signature et cachet</div>
+          <div>{{ 'print.facture.signature' | translate }}</div>
         </div>
       </div>
     </div>
@@ -155,6 +198,11 @@
 }
 
 <style>
+  :host-context([dir='rtl']) .facture-page,
+  :host-context([dir='rtl']) .lettre-page {
+    font-family: 'Noto Kufi Arabic', 'Times New Roman', serif;
+    line-height: 1.8;
+  }
   @media screen {
     .facture-page {
       max-width: 800px;
@@ -192,7 +240,7 @@
   .header-left .org-subtitle {
     font-size: 18px;
     font-weight: bold;
-    color: #1a3a6c;
+    color: #2f693f;
     margin-top: 4px;
   }
   .header-left .org-address {
@@ -201,12 +249,12 @@
     margin-top: 4px;
   }
   .header-right {
-    text-align: right;
+    text-align: end;
   }
   .header-right .doc-title {
     font-size: 22px;
     font-weight: bold;
-    color: #1a3a6c;
+    color: #2f693f;
     letter-spacing: 2px;
   }
   .header-right .doc-num {
@@ -225,7 +273,7 @@
     font-size: 11px;
   }
   .divider {
-    border-top: 2px solid #1a3a6c;
+    border-top: 2px solid #2f693f;
     margin: 0.5rem 0 1rem;
   }
   .client-block {
@@ -255,7 +303,7 @@
     font-size: 11px;
   }
   .lignes-table th {
-    background: #1a3a6c;
+    background: #2f693f;
     color: white;
     padding: 5px 6px;
     text-align: center;
@@ -284,7 +332,7 @@
     width: 8%;
   }
   .text-end {
-    text-align: right;
+    text-align: end;
   }
   .text-center {
     text-align: center;
@@ -305,32 +353,51 @@
     padding: 3px 8px;
   }
   .totaux-label {
-    text-align: right;
+    text-align: end;
     min-width: 150px;
   }
   .totaux-val {
-    text-align: right;
+    text-align: end;
     min-width: 120px;
-    border-left: 1px solid #ddd;
+    border-inline-start: 1px solid #ddd;
   }
   .totaux-ttc td {
     background: #f0f2f5;
-    border-top: 2px solid #1a3a6c;
+    border-top: 2px solid #2f693f;
   }
   .montant-lettres-block {
-    border: 1px solid #1a3a6c;
+    border: 1px solid #2f693f;
     border-radius: 3px;
     padding: 0.5rem 0.8rem;
     margin-bottom: 0.8rem;
-    background: #f0f4ff;
+    background: #eef5f0;
     font-size: 11px;
   }
   .obs-block {
-    border-left: 3px solid #1a3a6c;
+    border-inline-start: 3px solid #2f693f;
     padding: 0.4rem 0.8rem;
     margin-bottom: 1rem;
     font-size: 11px;
     background: #f8f9fa;
+  }
+  .org-legal {
+    font-size: 10px;
+    color: #555;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.8rem;
+  }
+  .paiement-block {
+    border: 1px solid #cfdcd3;
+    border-radius: 4px;
+    padding: 0.5rem 0.8rem;
+    margin-bottom: 1rem;
+    font-size: 11px;
+  }
+  .paiement-titre {
+    font-weight: 700;
+    color: #2f693f;
+    margin-bottom: 0.2rem;
   }
   .conditions-block {
     font-size: 10px;

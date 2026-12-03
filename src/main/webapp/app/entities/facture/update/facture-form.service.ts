@@ -41,6 +41,8 @@ type FactureFormGroupContent = {
   typeFacture: FormControl<FactureFormRawValue['typeFacture']>;
   statut: FormControl<FactureFormRawValue['statut']>;
   dateEcheance: FormControl<FactureFormRawValue['dateEcheance']>;
+  motifManuel: FormControl<FactureFormRawValue['motifManuel']>;
+  motifAnnulation: FormControl<FactureFormRawValue['motifAnnulation']>;
   dateCreation: FormControl<FactureFormRawValue['dateCreation']>;
   client: FormControl<FactureFormRawValue['client']>;
   convention: FormControl<FactureFormRawValue['convention']>;
@@ -78,7 +80,7 @@ export class FactureFormService {
       }),
       observations: new FormControl(factureRawValue.observations),
       ancienneRef: new FormControl(factureRawValue.ancienneRef, {
-        validators: [Validators.maxLength(50), Validators.pattern(/^\d{4}\/CV\/\d{3}$/)],
+        validators: [Validators.maxLength(50), Validators.pattern(/^\d{4}\/CV\/\d{3,}$/)],
       }),
       typeFacture: new FormControl(factureRawValue.typeFacture, {
         validators: [Validators.required],
@@ -87,6 +89,8 @@ export class FactureFormService {
         validators: [Validators.required],
       }),
       dateEcheance: new FormControl(factureRawValue.dateEcheance),
+      motifManuel: new FormControl(factureRawValue.motifManuel),
+      motifAnnulation: new FormControl(factureRawValue.motifAnnulation),
       dateCreation: new FormControl(factureRawValue.dateCreation),
       client: new FormControl(factureRawValue.client, {
         validators: [Validators.required],

@@ -21,6 +21,9 @@ logging:
     com.convention: DEBUG
 
 spring:
+  docker:
+    compose:
+      enabled: false
   devtools:
     restart:
       enabled: true
@@ -45,7 +48,7 @@ spring:
         useServerPrepStmts: true
   liquibase:
     # Remove 'faker' if you do not want the sample data to be loaded automatically
-    contexts: dev, faker
+    contexts: dev
   mail:
     host: localhost
     port: 25
@@ -89,8 +92,8 @@ jhipster:
         # This token must be encoded using Base64 and be at least 256 bits long (you can type `openssl rand -base64 64` on your command line to generate a 512 bits one)
         base64-secret: NGQxYmE4Nzc2Zjk0MTlkZTNkZDBkNmRhMDdkMGE4NDAyMmZiNDk1ZjYwODU0OTIzZTE0N2UwMjg5ZWIzOWQ5MTI1ODE0ZDE1YTdjNTEwMzg2NTZhNzM1N2FkYmE5ZGRkMTMxNGNmOGU5NzM4MWVkY2ZiZjU4ZjBiYTBiMjA3MWY=
         # Token is valid 24 hours
-        token-validity-in-seconds: 86400
-        token-validity-in-seconds-for-remember-me: 2592000
+        token-validity-in-seconds: 28800 # 8 h (journée de travail)
+        token-validity-in-seconds-for-remember-me: 86400 # 24 h
   mail: # specific JHipster mail property, for standard properties see MailProperties
     base-url: http://127.0.0.1:8080
   logging:

@@ -17,7 +17,7 @@
           </dd>
           <dt><span jhiTranslate="conventionApp.facture.numFacture">Num Facture</span></dt>
           <dd>
-            <span>{{ factureRef.numFacture }}</span>
+            <span dir="ltr">{{ factureRef.ancienneRef || factureRef.numFacture }}</span>
           </dd>
           <dt><span jhiTranslate="conventionApp.facture.dateFacture">Date Facture</span></dt>
           <dd>
@@ -41,7 +41,20 @@
           </dd>
           <dt><span jhiTranslate="conventionApp.facture.ancienneRef">Ancienne Ref</span></dt>
           <dd>
-            <span>{{ factureRef.ancienneRef }}</span>
+            <span dir="ltr">{{ factureRef.ancienneRef }}</span>
+          </dd>
+          @if (factureRef.motifAnnulation) {
+            <dt>{{ 'conventionApp.factureManuelle.motifAnnulation' | translate }}</dt>
+            <dd class="text-danger">{{ factureRef.motifAnnulation }}</dd>
+          }
+          <dt>{{ 'conventionApp.factureManuelle.origine' | translate }}</dt>
+          <dd>
+            @if (factureRef.motifManuel) {
+              <span class="badge bg-warning text-dark">{{ 'conventionApp.factureManuelle.saisieManuelle' | translate }}</span>
+              {{ 'conventionApp.MotifFactureManuelle.' + factureRef.motifManuel | translate }}
+            } @else {
+              <span class="badge bg-success">{{ 'conventionApp.factureManuelle.generee2' | translate }}</span>
+            }
           </dd>
           <dt><span jhiTranslate="conventionApp.facture.typeFacture">Type Facture</span></dt>
           <dd>
@@ -87,16 +100,18 @@
           <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
         </button>
 
-        <button type="button" [routerLink]="['/facture', factureRef.id, 'edit']" class="btn btn-primary">
-          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
-        </button>
+        @if (accountService.estDirection()) {
+          <button type="button" [routerLink]="['/facture', factureRef.id, 'edit']" class="btn btn-primary">
+            <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+          </button>
+        }
 
         <button type="button" [routerLink]="['/facture', factureRef.id, 'imprimer']" class="btn btn-outline-dark ms-2">
-          <fa-icon icon="file-pdf"></fa-icon>&nbsp;Imprimer facture
+          <fa-icon icon="file-pdf"></fa-icon>{{ 'ui.imprimerFacture' | translate }}
         </button>
 
         <button type="button" [routerLink]="['/facture', factureRef.id, 'lettre-paiement']" class="btn btn-outline-secondary ms-1">
-          <fa-icon icon="envelope"></fa-icon>&nbsp;Lettre de paiement
+          <fa-icon icon="envelope"></fa-icon>{{ 'ui.lettreDePaiement' | translate }}
         </button>
       </div>
     }

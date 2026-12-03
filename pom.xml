@@ -6,7 +6,7 @@
     <groupId>com.convention</groupId>
     <artifactId>convention</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <packaging>jar</packaging>
+    <packaging>war</packaging>
     <name>Convention</name>
     <description>Description for Convention</description>
     <parent>
@@ -155,6 +155,9 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-undertow</artifactId>
+            <!-- provided : utilisé par spring-boot:run et java -jar (WEB-INF/lib-provided),
+                 mais fourni par le conteneur (Tomcat) lors du déploiement du WAR -->
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -370,6 +373,8 @@
 
     <build>
         <defaultGoal>spring-boot:run</defaultGoal>
+        <!-- doit correspondre au <base href="/conventionV1/"> de index.html -->
+        <finalName>conventionV1</finalName>
         <resources>
             <resource>
                 <directory>${basedir}/src/main/resources/</directory>
@@ -1174,6 +1179,12 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-war-plugin</artifactId>
+                        <configuration>
+                            <!-- Ceinture et bretelles : exclut tout reste de serveur embarqué / API Servlet de WEB-INF/lib -->
+                            <packagingExcludes>
+                                WEB-INF/lib/spring-boot-starter-undertow-*.jar,WEB-INF/lib/undertow-*.jar,WEB-INF/lib/xnio-*.jar,WEB-INF/lib/jboss-threads-*.jar,WEB-INF/lib/wildfly-*.jar,WEB-INF/lib/jakarta.servlet-api-*.jar,WEB-INF/lib/jakarta.websocket-api-*.jar,WEB-INF/lib/jakarta.websocket-client-api-*.jar
+                            </packagingExcludes>
+                        </configuration>
                     </plugin>
                 </plugins>
             </build>

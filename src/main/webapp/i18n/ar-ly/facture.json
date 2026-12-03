@@ -1,0 +1,36 @@
+{
+  "conventionApp": {
+    "facture": {
+      "home": {
+        "title": "الفواتير",
+        "refreshListLabel": "تحديث القائمة",
+        "createLabel": "إنشاء فاتورة جديد",
+        "createOrEditLabel": "إنشاء أو تعديل فاتورة",
+        "notFound": "لا يوجد أي فاتورة"
+      },
+      "created": "تم إنشاء فاتورة جديد بالمعرف {{ param }}",
+      "updated": "تم تحديث فاتورة ذي المعرف {{ param }}",
+      "deleted": "تم حذف فاتورة ذي المعرف {{ param }}",
+      "delete": {
+        "question": "هل أنت متأكد من حذف فاتورة {{ id }}؟"
+      },
+      "detail": {
+        "title": "فاتورة"
+      },
+      "id": "المعرف",
+      "numFacture": "رقم الفاتورة",
+      "dateFacture": "تاريخ الفاتورة",
+      "montantTotal": "المبلغ دون ضريبة",
+      "montantTTC": "المبلغ شامل الضريبة",
+      "tva": "الضريبة على القيمة المضافة",
+      "observations": "ملاحظات",
+      "ancienneRef": "المرجع",
+      "typeFacture": "نوع الفاتورة",
+      "statut": "الحالة",
+      "dateEcheance": "تاريخ الاستحقاق",
+      "dateCreation": "تاريخ الإنشاء",
+      "client": "الزبون",
+      "convention": "الاتفاقية"
+    }
+  }
+}

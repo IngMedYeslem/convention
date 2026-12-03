@@ -1,0 +1,31 @@
+{
+  "suspension": {
+    "titre": "Suspendre la convention N° {{ num }}",
+    "causeQuestion": "Quelle est la cause de la suspension ?",
+    "cause": {
+      "CLIENT": "Imputable au client (non-paiement, manquement)",
+      "AGENCE": "Imputable à l'Agence ou d'accord entre les parties"
+    },
+    "effet": {
+      "CLIENT": "Les mois de suspension restent dus et sont facturés, même pendant la suspension.",
+      "AGENCE": "Les mois de suspension ne sont pas facturés."
+    },
+    "factureCourt": {
+      "CLIENT": "Mois facturés",
+      "AGENCE": "Mois non facturés"
+    },
+    "motif": "Motif",
+    "confirmer": "Suspendre",
+    "regle15": "Règle du 15 : suspendue avant le 15, le mois en cours n'est pas facturé ; le 15 ou après, il est facturé. Même règle à la réactivation.",
+    "confirmReactivation": "Réactiver cette convention ? La facturation reprendra selon la règle du 15.",
+    "historique": "Historique des suspensions",
+    "du": "Du",
+    "au": "Au",
+    "causeCol": "Cause",
+    "facturation": "Facturation",
+    "par": "Par",
+    "enCours": "En cours",
+    "dateEffet": "Date d'effet de la suspension",
+    "dateEffetAide": "Aujourd'hui par défaut. Une date antérieure peut être saisie sur décision de la Direction."
+  }
+}

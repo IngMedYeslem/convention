@@ -3,8 +3,24 @@ import { Routes } from '@angular/router';
 import { UserRouteAccessService } from 'app/core/auth/user-route-access.service';
 import { ASC } from 'app/config/navigation.constants';
 import FactureResolve from './route/facture-routing-resolve.service';
+import { inject } from '@angular/core';
+import { CanActivateFn, Router } from '@angular/router';
+import { AccountService } from 'app/core/auth/account.service';
+import { map } from 'rxjs/operators';
+
+/** Saisie et modification manuelles réservées à la Direction (les autres utilisent « Générer »). */
+const directionSeule: CanActivateFn = () => {
+  const accountService = inject(AccountService);
+  const router = inject(Router);
+  return accountService.identity().pipe(map(() => accountService.estDirection() || router.parseUrl('/facture')));
+};
 
 const factureRoute: Routes = [
+  {
+    path: 'monitoring',
+    loadComponent: () => import('./monitoring/facture-monitoring.component').then(m => m.FactureMonitoringComponent),
+    canActivate: [UserRouteAccessService],
+  },
   {
     path: '',
     loadComponent: () => import('./list/facture.component').then(m => m.FactureComponent),
@@ -27,7 +43,7 @@ const factureRoute: Routes = [
     resolve: {
       facture: FactureResolve,
     },
-    canActivate: [UserRouteAccessService],
+    canActivate: [UserRouteAccessService, directionSeule],
   },
   {
     path: ':id/edit',
@@ -35,7 +51,7 @@ const factureRoute: Routes = [
     resolve: {
       facture: FactureResolve,
     },
-    canActivate: [UserRouteAccessService],
+    canActivate: [UserRouteAccessService, directionSeule],
   },
 ];
 

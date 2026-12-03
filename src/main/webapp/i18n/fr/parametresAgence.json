@@ -1,0 +1,18 @@
+{
+  "parametresAgence": {
+    "titre": "Données de l'Agence",
+    "aide": "Ces informations sont imprimées sur chaque facture et lettre de paiement. Seule la Direction (ou l'administrateur) peut les modifier.",
+    "provisoire": "Valeurs provisoires : remplacez le NIF, le téléphone et l'e-mail par les données réelles de l'Agence, puis enregistrez.",
+    "lectureSeule": "Consultation seulement : la modification est réservée à la Direction.",
+    "enregistre": "Données de l'Agence enregistrées.",
+    "derniereModif": "Dernière modification le {{ date }} par {{ par }}.",
+    "champ": {
+      "adresse": "Adresse",
+      "nif": "NIF (numéro fiscal)",
+      "telephone": "Téléphone",
+      "email": "E-mail",
+      "compteTresor": "Compte au Trésor public N°",
+      "compteOperation": "Compte d'opération (BCM) N°"
+    }
+  }
+}

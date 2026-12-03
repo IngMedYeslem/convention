@@ -17,6 +17,7 @@ import { FilterComponent, FilterOptions, IFilterOption, IFilterOptions } from 'a
 import { EntityArrayResponseType, FactureService } from '../service/facture.service';
 import { FactureDeleteDialogComponent } from '../delete/facture-delete-dialog.component';
 import { IFacture } from '../facture.model';
+import { AccountService } from 'app/core/auth/account.service';
 
 @Component({
   selector: 'jhi-facture',
@@ -52,6 +53,7 @@ export class FactureComponent implements OnInit {
   protected dataUtils = inject(DataUtils);
   protected modalService = inject(NgbModal);
   protected ngZone = inject(NgZone);
+  protected readonly accountService = inject(AccountService);
 
   trackId = (item: IFacture): number => this.factureService.getFactureIdentifier(item);
 

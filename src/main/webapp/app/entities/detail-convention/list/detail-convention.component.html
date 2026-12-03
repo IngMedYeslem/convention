@@ -4,18 +4,18 @@
     <div>
       <h4 class="mb-0 fw-bold">
         <fa-icon icon="list-alt" class="me-2 text-primary"></fa-icon>
-        Lignes de Convention
+        {{ 'ui.lignesDeConvention' | translate }}
       </h4>
-      <small class="text-muted">Détails et prestations rattachés aux conventions</small>
+      <small class="text-muted">{{ 'ui.detailsEtPrestationsRattachesAuxConventions' | translate }}</small>
     </div>
     <div class="d-flex gap-2">
       <button class="btn btn-outline-secondary btn-sm" (click)="load()" [disabled]="isLoading">
         <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
-        Actualiser
+        {{ 'ui.actualiser' | translate }}
       </button>
       <a class="btn btn-primary btn-sm" [routerLink]="['/detail-convention/new']">
         <fa-icon icon="plus" class="me-1"></fa-icon>
-        Nouvelle ligne
+        {{ 'ui.nouvelleLigne' | translate }}
       </a>
     </div>
   </div>
@@ -26,9 +26,9 @@
   @if (detailConventions().length === 0) {
     <div class="entity-empty text-center py-5">
       <fa-icon icon="list-alt" class="text-muted fa-3x mb-3 d-block"></fa-icon>
-      <p class="text-muted mb-0">Aucune ligne de convention enregistrée.</p>
+      <p class="text-muted mb-0">{{ 'ui.aucuneLigneDeConventionEnregistree' | translate }}</p>
       <a [routerLink]="['/detail-convention/new']" class="btn btn-primary btn-sm mt-3">
-        <fa-icon icon="plus" class="me-1"></fa-icon> Ajouter la première
+        <fa-icon icon="plus" class="me-1"></fa-icon> {{ 'ui.ajouterLaPremiere' | translate }}
       </a>
     </div>
   } @else {
@@ -37,13 +37,19 @@
         <thead class="table-dark">
           <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
             <th scope="col" class="ps-3" jhiSortBy="id">#</th>
-            <th scope="col" jhiSortBy="convention.id">Convention <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" jhiSortBy="designation">Désignation <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" jhiSortBy="prixUnitaire" class="text-end">P.U. (MRU) <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" jhiSortBy="quantite" class="text-center">Qté <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" jhiSortBy="montantTotal" class="text-end">Total (MRU) <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" jhiSortBy="dateCreation">Créé le <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" class="text-end pe-3">Actions</th>
+            <th scope="col" jhiSortBy="convention.id">{{ 'ui.convention' | translate }} <fa-icon class="ms-1" icon="sort"></fa-icon></th>
+            <th scope="col" jhiSortBy="designation">{{ 'ui.designation' | translate }} <fa-icon class="ms-1" icon="sort"></fa-icon></th>
+            <th scope="col" jhiSortBy="prixUnitaire" class="text-end">
+              {{ 'ui.pUMru' | translate }} <fa-icon class="ms-1" icon="sort"></fa-icon>
+            </th>
+            <th scope="col" jhiSortBy="quantite" class="text-center">
+              {{ 'ui.qte' | translate }} <fa-icon class="ms-1" icon="sort"></fa-icon>
+            </th>
+            <th scope="col" jhiSortBy="montantTotal" class="text-end">
+              {{ 'ui.totalMru' | translate }} <fa-icon class="ms-1" icon="sort"></fa-icon>
+            </th>
+            <th scope="col" jhiSortBy="dateCreation">{{ 'ui.creeLe' | translate }} <fa-icon class="ms-1" icon="sort"></fa-icon></th>
+            <th scope="col" class="text-end pe-3">{{ 'ui.actions' | translate }}</th>
           </tr>
         </thead>
         <tbody infinite-scroll (scrolled)="loadNextPage()" [infiniteScrollDisabled]="!hasMorePage()" [infiniteScrollDistance]="0">
@@ -53,7 +59,7 @@
               <td>
                 @if (detailConvention.convention) {
                   <a [routerLink]="['/convention', detailConvention.convention.id, 'view']" class="text-decoration-none small">
-                    Conv. #{{ detailConvention.convention.id }}
+                    {{ 'ui.conv2' | translate }}{{ detailConvention.convention.id }}
                   </a>
                 } @else {
                   <span class="text-muted">—</span>
@@ -89,7 +95,7 @@
                   <a
                     [routerLink]="['/detail-convention', detailConvention.id, 'view']"
                     class="btn btn-outline-secondary"
-                    title="Voir"
+                    [title]="'ui.voir' | translate"
                     data-cy="entityDetailsButton"
                   >
                     <fa-icon icon="eye"></fa-icon>
@@ -97,7 +103,7 @@
                   <a
                     [routerLink]="['/detail-convention', detailConvention.id, 'edit']"
                     class="btn btn-outline-primary"
-                    title="Éditer"
+                    [title]="'ui.editer' | translate"
                     data-cy="entityEditButton"
                   >
                     <fa-icon icon="pencil-alt"></fa-icon>
@@ -106,7 +112,7 @@
                     type="button"
                     (click)="delete(detailConvention)"
                     class="btn btn-outline-danger"
-                    title="Supprimer"
+                    [title]="'ui.supprimer' | translate"
                     data-cy="entityDeleteButton"
                   >
                     <fa-icon icon="times"></fa-icon>

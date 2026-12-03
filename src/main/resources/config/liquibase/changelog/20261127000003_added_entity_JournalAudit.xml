@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Journal d'audit des opérations sensibles. -->
+    <changeSet id="20261127000003-1" author="convention">
+        <createTable tableName="journal_audit">
+            <column name="id" type="bigint" autoIncrement="true"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="date_action" type="${datetimeType}"><constraints nullable="false"/></column>
+            <column name="utilisateur" type="varchar(100)"><constraints nullable="false"/></column>
+            <column name="niveau" type="varchar(20)"/>
+            <column name="objet" type="varchar(30)"><constraints nullable="false"/></column>
+            <column name="objet_id" type="bigint"/>
+            <column name="reference" type="varchar(100)"/>
+            <column name="action" type="varchar(30)"><constraints nullable="false"/></column>
+            <column name="details" type="varchar(2000)"/>
+        </createTable>
+        <createIndex tableName="journal_audit" indexName="idx_journal_audit_date"><column name="date_action"/></createIndex>
+        <createIndex tableName="journal_audit" indexName="idx_journal_audit_objet"><column name="objet"/><column name="objet_id"/></createIndex>
+    </changeSet>
+
+    <!-- Motif d'annulation d'une facture (une facture émise ne se supprime pas : elle s'annule). -->
+    <changeSet id="20261127000003-2" author="convention">
+        <addColumn tableName="facture">
+            <column name="motif_annulation" type="varchar(500)"/>
+        </addColumn>
+    </changeSet>
+</databaseChangeLog>

@@ -4,19 +4,29 @@
     <div>
       <h4 class="mb-0 fw-bold">
         <fa-icon icon="file-invoice-dollar" class="me-2 text-primary"></fa-icon>
-        Factures
+        {{ 'ui.factures' | translate }}
       </h4>
       <small class="text-muted">{{ totalItems }} facture{{ totalItems > 1 ? 's' : '' }}</small>
     </div>
     <div class="d-flex gap-2">
       <button class="btn btn-outline-secondary btn-sm" (click)="load()" [disabled]="isLoading">
         <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
-        Actualiser
+        {{ 'ui.actualiser' | translate }}
       </button>
-      <a class="btn btn-primary btn-sm" [routerLink]="['/facture/new']">
-        <fa-icon icon="plus" class="me-1"></fa-icon>
-        Nouvelle facture
+      <a class="btn btn-outline-primary btn-sm" [routerLink]="['/facture/monitoring']">
+        <fa-icon icon="bolt" class="me-1"></fa-icon>
+        {{ 'conventionApp.factureManuelle.genererDepuisControle' | translate }}
       </a>
+      @if (accountService.estDirection()) {
+        <a
+          class="btn btn-primary btn-sm"
+          [routerLink]="['/facture/new']"
+          [title]="'conventionApp.factureManuelle.avertissement' | translate"
+        >
+          <fa-icon icon="plus" class="me-1"></fa-icon>
+          {{ 'conventionApp.factureManuelle.nouvelle' | translate }}
+        </a>
+      }
     </div>
   </div>
 
@@ -27,9 +37,9 @@
   @if (factures().length === 0) {
     <div class="entity-empty text-center py-5">
       <fa-icon icon="file-invoice" class="text-muted fa-3x mb-3 d-block"></fa-icon>
-      <p class="text-muted mb-0">Aucune facture enregistrée.</p>
-      <a [routerLink]="['/facture/new']" class="btn btn-primary btn-sm mt-3">
-        <fa-icon icon="plus" class="me-1"></fa-icon> Créer la première
+      <p class="text-muted mb-0">{{ 'ui.aucuneFactureEnregistree' | translate }}</p>
+      <a [routerLink]="['/facture/monitoring']" class="btn btn-primary btn-sm mt-3">
+        <fa-icon icon="bolt" class="me-1"></fa-icon> {{ 'conventionApp.factureManuelle.genererDepuisControle' | translate }}
       </a>
     </div>
   } @else {
@@ -37,15 +47,21 @@
       <table class="table table-sm table-hover align-middle mb-0" aria-describedby="page-heading">
         <thead class="table-dark">
           <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
-            <th scope="col" class="ps-3" jhiSortBy="numFacture">N° Facture <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" jhiSortBy="dateFacture">Date <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" jhiSortBy="typeFacture">Type <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" jhiSortBy="client.id">Partenaire <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" jhiSortBy="convention.id">Convention <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" jhiSortBy="montantTTC" class="text-end">Montant TTC (MRU) <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" jhiSortBy="dateEcheance">Échéance <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" jhiSortBy="statut" class="text-center">Statut <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" class="text-end pe-3">Actions</th>
+            <th scope="col" class="ps-3" jhiSortBy="numFacture">
+              {{ 'ui.nFacture' | translate }} <fa-icon class="ms-1" icon="sort"></fa-icon>
+            </th>
+            <th scope="col" jhiSortBy="dateFacture">{{ 'ui.date' | translate }} <fa-icon class="ms-1" icon="sort"></fa-icon></th>
+            <th scope="col" jhiSortBy="typeFacture">{{ 'ui.type' | translate }} <fa-icon class="ms-1" icon="sort"></fa-icon></th>
+            <th scope="col" jhiSortBy="client.id">{{ 'ui.partenaire' | translate }} <fa-icon class="ms-1" icon="sort"></fa-icon></th>
+            <th scope="col" jhiSortBy="convention.id">{{ 'ui.convention' | translate }} <fa-icon class="ms-1" icon="sort"></fa-icon></th>
+            <th scope="col" jhiSortBy="montantTTC" class="text-end">
+              {{ 'ui.montantTtcMru' | translate }} <fa-icon class="ms-1" icon="sort"></fa-icon>
+            </th>
+            <th scope="col" jhiSortBy="dateEcheance">{{ 'ui.echeance' | translate }} <fa-icon class="ms-1" icon="sort"></fa-icon></th>
+            <th scope="col" jhiSortBy="statut" class="text-center">
+              {{ 'ui.statut' | translate }} <fa-icon class="ms-1" icon="sort"></fa-icon>
+            </th>
+            <th scope="col" class="text-end pe-3">{{ 'ui.actions' | translate }}</th>
           </tr>
         </thead>
         <tbody>
@@ -53,7 +69,7 @@
             <tr data-cy="entityTable">
               <td class="ps-3">
                 <a [routerLink]="['/facture', facture.id, 'view']" class="fw-semibold text-dark text-decoration-none">
-                  {{ facture.numFacture ? 'F-' + facture.numFacture : '#' + facture.id }}
+                  <span dir="ltr">{{ facture.ancienneRef || (facture.numFacture ? 'F-' + facture.numFacture : '#' + facture.id) }}</span>
                 </a>
               </td>
               <td class="small">
@@ -66,16 +82,16 @@
               <td>
                 @switch (facture.typeFacture) {
                   @case ('NORMALE') {
-                    <span class="badge bg-primary">Normale</span>
+                    <span class="badge bg-primary">{{ 'ui.normale' | translate }}</span>
                   }
                   @case ('AVOIR') {
-                    <span class="badge bg-warning text-dark">Avoir</span>
+                    <span class="badge bg-warning text-dark">{{ 'ui.avoir' | translate }}</span>
                   }
                   @case ('ACOMPTE') {
-                    <span class="badge bg-info">Acompte</span>
+                    <span class="badge bg-info">{{ 'ui.acompte' | translate }}</span>
                   }
                   @case ('SOLDE') {
-                    <span class="badge bg-dark">Solde</span>
+                    <span class="badge bg-dark">{{ 'ui.solde' | translate }}</span>
                   }
                   @default {
                     <span class="badge bg-light text-muted border">—</span>
@@ -94,7 +110,7 @@
               <td class="small">
                 @if (facture.convention) {
                   <a [routerLink]="['/convention', facture.convention.id, 'view']" class="text-decoration-none">
-                    Conv. #{{ facture.convention.id }}
+                    {{ 'ui.conv2' | translate }}{{ facture.convention.id }}
                   </a>
                 } @else {
                   <span class="text-muted">—</span>
@@ -117,19 +133,19 @@
               <td class="text-center">
                 @switch (facture.statut) {
                   @case ('BROUILLON') {
-                    <span class="badge bg-secondary">Brouillon</span>
+                    <span class="badge bg-secondary">{{ 'ui.brouillon' | translate }}</span>
                   }
                   @case ('EMISE') {
-                    <span class="badge bg-primary">Émise</span>
+                    <span class="badge bg-primary">{{ 'ui.emise' | translate }}</span>
                   }
                   @case ('PAYEE') {
-                    <span class="badge bg-success">Payée</span>
+                    <span class="badge bg-success">{{ 'ui.payee' | translate }}</span>
                   }
                   @case ('IMPAYEE') {
-                    <span class="badge bg-danger">Impayée</span>
+                    <span class="badge bg-danger">{{ 'ui.impayee' | translate }}</span>
                   }
                   @case ('ANNULEE') {
-                    <span class="badge bg-dark">Annulée</span>
+                    <span class="badge bg-dark">{{ 'ui.annulee' | translate }}</span>
                   }
                   @default {
                     <span class="badge bg-light text-muted border">—</span>
@@ -141,28 +157,31 @@
                   <a
                     [routerLink]="['/facture', facture.id, 'view']"
                     class="btn btn-outline-secondary"
-                    title="Voir"
+                    [title]="'ui.voir' | translate"
                     data-cy="entityDetailsButton"
                   >
                     <fa-icon icon="eye"></fa-icon>
                   </a>
-                  <a
-                    [routerLink]="['/facture', facture.id, 'edit']"
-                    class="btn btn-outline-primary"
-                    title="Éditer"
-                    data-cy="entityEditButton"
-                  >
-                    <fa-icon icon="pencil-alt"></fa-icon>
-                  </a>
-                  <button
-                    type="button"
-                    (click)="delete(facture)"
-                    class="btn btn-outline-danger"
-                    title="Supprimer"
-                    data-cy="entityDeleteButton"
-                  >
-                    <fa-icon icon="times"></fa-icon>
-                  </button>
+                  @if (accountService.estDirection()) {
+                    <a
+                      [routerLink]="['/facture', facture.id, 'edit']"
+                      class="btn btn-outline-primary"
+                      [title]="'ui.editer' | translate"
+                      data-cy="entityEditButton"
+                    >
+                      <fa-icon icon="pencil-alt"></fa-icon>
+                    </a>
+                    <button
+                      type="button"
+                      [hidden]="facture.statut !== 'BROUILLON'"
+                      (click)="delete(facture)"
+                      class="btn btn-outline-danger"
+                      [title]="'ui.supprimer' | translate"
+                      data-cy="entityDeleteButton"
+                    >
+                      <fa-icon icon="times"></fa-icon>
+                    </button>
+                  }
                 </div>
               </td>
             </tr>

@@ -1,96 +1,62 @@
-<div class="login-page d-flex min-vh-100">
-  <!-- Panneau gauche — branding -->
-  <div class="login-brand d-none d-lg-flex flex-column justify-content-center align-items-center text-white p-5">
-    <div class="text-center">
-      <div class="brand-icon mb-4">
-        <fa-icon icon="file-contract" class="fa-4x"></fa-icon>
-      </div>
-      <h2 class="fw-bold mb-2">Système de Gestion</h2>
-      <h3 class="fw-bold mb-2">des Conventions</h3>
-      <p class="brand-org mb-4">
-        ANRPTS<br /><span class="brand-org-full">Agence Nationale du Registre de la Population et des Titres Sécurisés</span>
-      </p>
-      <p class="brand-desc">Plateforme officielle de gestion, de suivi et d'archivage des conventions et accords institutionnels.</p>
-      <hr class="border-white opacity-50 my-4" />
-      <ul class="list-unstyled text-start brand-features">
-        <li class="mb-2"><fa-icon icon="check-circle" class="me-2"></fa-icon> Gestion du cycle de vie des conventions</li>
-        <li class="mb-2"><fa-icon icon="check-circle" class="me-2"></fa-icon> Circuit d'approbation et de validation</li>
-        <li class="mb-2"><fa-icon icon="check-circle" class="me-2"></fa-icon> Suivi budgétaire en MRU</li>
-        <li class="mb-2"><fa-icon icon="check-circle" class="me-2"></fa-icon> Tableaux de bord et rapports</li>
-      </ul>
-    </div>
+<div class="gov-login">
+  <div class="gov-login-head text-center">
+    <img class="gov-login-emblem" src="content/images/embleme-rim.png" alt="" />
+    <h1 class="gov-login-app">{{ 'brand.appName' | translate }}</h1>
+    <div class="gov-login-rep">{{ 'brand.republique' | translate }}</div>
+    <div class="gov-login-agence">{{ 'brand.agence' | translate }}</div>
   </div>
 
-  <!-- Panneau droit — formulaire -->
-  <div class="login-form-panel d-flex flex-column justify-content-center align-items-center p-4 flex-grow-1">
-    <div class="login-card w-100">
-      <!-- Logo mobile (visible uniquement sur petits écrans) -->
-      <div class="d-lg-none text-center mb-4">
-        <fa-icon icon="file-contract" class="text-primary fa-3x"></fa-icon>
-        <h4 class="fw-bold mt-2 text-primary">Gestion des Conventions</h4>
+  <div class="gov-card gov-login-card">
+    @if (authenticationError()) {
+      <div class="alert alert-danger d-flex align-items-center gap-2 mb-3" data-cy="loginError">
+        <fa-icon icon="exclamation-triangle"></fa-icon>
+        @if (compteVerrouille()) {
+          <span>{{ 'motdepasse.verrouille' | translate: { minutes: compteVerrouille() } }}</span>
+        } @else {
+          <span>{{ 'ui.identifiantOuMotDePasseIncorrectVeuillez' | translate }}</span>
+        }
+      </div>
+    }
+
+    <form class="form" (ngSubmit)="login()" [formGroup]="loginForm">
+      <div class="mb-4">
+        <label class="form-label" for="username">{{ 'ui.nomDUtilisateur' | translate }}</label>
+        <input
+          type="text"
+          class="form-control form-control-lg"
+          name="username"
+          id="username"
+          formControlName="username"
+          #username
+          data-cy="username"
+          autocomplete="username"
+          required
+        />
       </div>
 
-      <div class="text-center mb-4">
-        <h4 class="fw-bold text-dark mb-1">Connexion</h4>
-        <p class="text-muted small">Veuillez vous authentifier pour accéder à la plateforme</p>
+      <div class="mb-4">
+        <label class="form-label" for="password">{{ 'ui.motDePasse' | translate }}</label>
+        <input
+          type="password"
+          class="form-control form-control-lg"
+          name="password"
+          id="password"
+          formControlName="password"
+          data-cy="password"
+          autocomplete="current-password"
+          required
+        />
       </div>
 
-      @if (authenticationError()) {
-        <div class="alert alert-danger d-flex align-items-center gap-2 mb-3" data-cy="loginError">
-          <fa-icon icon="exclamation-triangle"></fa-icon>
-          <span>Identifiant ou mot de passe incorrect. Veuillez réessayer.</span>
-        </div>
-      }
+      <div class="form-check mb-4">
+        <input class="form-check-input" type="checkbox" name="rememberMe" id="rememberMe" formControlName="rememberMe" />
+        <label class="form-check-label" for="rememberMe">{{ 'ui.garderLaSessionOuverte' | translate }}</label>
+      </div>
 
-      <form class="form" (ngSubmit)="login()" [formGroup]="loginForm">
-        <div class="mb-3">
-          <label class="form-label fw-semibold" for="username">Nom d'utilisateur</label>
-          <div class="input-group">
-            <span class="input-group-text bg-light"><fa-icon icon="user"></fa-icon></span>
-            <input
-              type="text"
-              class="form-control"
-              name="username"
-              id="username"
-              placeholder="Votre identifiant"
-              formControlName="username"
-              data-cy="username"
-              autocomplete="username"
-            />
-          </div>
-        </div>
-
-        <div class="mb-3">
-          <label class="form-label fw-semibold" for="password">Mot de passe</label>
-          <div class="input-group">
-            <span class="input-group-text bg-light"><fa-icon icon="lock"></fa-icon></span>
-            <input
-              type="password"
-              class="form-control"
-              name="password"
-              id="password"
-              placeholder="Votre mot de passe"
-              formControlName="password"
-              data-cy="password"
-              autocomplete="current-password"
-            />
-          </div>
-        </div>
-
-        <div class="d-flex justify-content-between align-items-center mb-4">
-          <div class="form-check mb-0">
-            <input class="form-check-input" type="checkbox" name="rememberMe" id="rememberMe" formControlName="rememberMe" />
-            <label class="form-check-label small" for="rememberMe">Garder la session ouverte</label>
-          </div>
-          <a class="small text-primary text-decoration-none" routerLink="/account/reset/request" data-cy="forgetYourPasswordSelector">
-            Mot de passe oublié ?
-          </a>
-        </div>
-
-        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold" data-cy="submit" [disabled]="loginForm.invalid">
-          <fa-icon icon="sign-in-alt" class="me-2"></fa-icon> Se connecter
-        </button>
-      </form>
-    </div>
+      <button type="submit" class="btn btn-primary btn-lg px-4" data-cy="submit" [disabled]="loginForm.invalid">
+        {{ 'ui.connexion' | translate }}
+      </button>
+      <div class="small text-muted mt-3">{{ 'ui.motDePasseOublieContactezUnAdministrateur' | translate }}</div>
+    </form>
   </div>
 </div>

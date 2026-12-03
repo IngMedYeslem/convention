@@ -29,13 +29,6 @@ const userManagementRoute: Routes = [
     },
   },
   {
-    path: 'new',
-    loadComponent: () => import('./update/user-management-update.component'),
-    resolve: {
-      user: userManagementResolve,
-    },
-  },
-  {
     path: ':login/edit',
     loadComponent: () => import('./update/user-management-update.component'),
     resolve: {

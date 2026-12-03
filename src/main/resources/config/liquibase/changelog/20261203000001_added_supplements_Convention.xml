@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!--
+        Le montant initial est toujours partagé 50 % signature / 50 % livraison du service.
+        Tout montant payable en entier à l'une de ces deux échéances (ex. équipements payés 100 % à la signature)
+        a désormais son propre champ, avec son libellé.
+    -->
+    <changeSet id="20261203000001-1" author="convention">
+        <addColumn tableName="convention">
+            <column name="montant_supplement_signature" type="decimal(21,2)"/>
+            <column name="libelle_supplement_signature" type="varchar(200)"/>
+            <column name="montant_supplement_livraison" type="decimal(21,2)"/>
+            <column name="libelle_supplement_livraison" type="varchar(200)"/>
+        </addColumn>
+    </changeSet>
+
+    <!--
+        Conventions déjà saisies avec deux tranches inégales (ex. 135 000 / 35 000) :
+        la plus petite tranche est la moitié du montant partagé, l'excédent devient un supplément.
+        Les montants facturés à chaque échéance restent identiques.
+    -->
+    <changeSet id="20261203000001-2" author="convention">
+        <sql>
+            UPDATE convention
+               SET montant_supplement_signature = montant_a_signature - montant_a_livraison,
+                   montant_initial = 2 * montant_a_livraison,
+                   montant_a_signature = montant_a_livraison
+             WHERE montant_a_signature IS NOT NULL AND montant_a_livraison IS NOT NULL
+               AND montant_a_signature - montant_a_livraison &gt; 1;
+            UPDATE convention
+               SET montant_supplement_livraison = montant_a_livraison - montant_a_signature,
+                   montant_initial = 2 * montant_a_signature,
+                   montant_a_livraison = montant_a_signature
+             WHERE montant_a_signature IS NOT NULL AND montant_a_livraison IS NOT NULL
+               AND montant_a_livraison - montant_a_signature &gt; 1;
+        </sql>
+    </changeSet>
+</databaseChangeLog>

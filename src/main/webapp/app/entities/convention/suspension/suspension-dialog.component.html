@@ -1,0 +1,67 @@
+<form (ngSubmit)="confirmer()">
+  <div class="modal-header">
+    <h5 class="modal-title">{{ 'suspension.titre' | translate: { num: numConvention } }}</h5>
+    <button type="button" class="btn-close" (click)="activeModal.dismiss()"></button>
+  </div>
+
+  <div class="modal-body">
+    <p class="fw-semibold mb-2">{{ 'suspension.causeQuestion' | translate }} <span class="text-danger">*</span></p>
+
+    <label class="cause-option" [class.selected]="cause === 'CLIENT'">
+      <input class="form-check-input" type="radio" name="cause" value="CLIENT" [(ngModel)]="cause" />
+      <span>
+        <span class="d-block fw-semibold">{{ 'suspension.cause.CLIENT' | translate }}</span>
+        <small class="text-muted">{{ 'suspension.effet.CLIENT' | translate }}</small>
+      </span>
+    </label>
+
+    <label class="cause-option" [class.selected]="cause === 'AGENCE'">
+      <input class="form-check-input" type="radio" name="cause" value="AGENCE" [(ngModel)]="cause" />
+      <span>
+        <span class="d-block fw-semibold">{{ 'suspension.cause.AGENCE' | translate }}</span>
+        <small class="text-muted">{{ 'suspension.effet.AGENCE' | translate }}</small>
+      </span>
+    </label>
+
+    <label class="form-label fw-semibold mt-3" for="motif">{{ 'suspension.motif' | translate }} <span class="text-danger">*</span></label>
+    <textarea id="motif" name="motif" class="form-control" rows="3" maxlength="500" required [(ngModel)]="motif"></textarea>
+
+    <label class="form-label fw-semibold mt-3" for="dateDebut"
+      >{{ 'suspension.dateEffet' | translate }} <span class="text-danger">*</span></label
+    >
+    <input id="dateDebut" name="dateDebut" type="date" class="form-control" required [max]="aujourdhui" [(ngModel)]="dateDebut" />
+    <small class="text-muted">{{ 'suspension.dateEffetAide' | translate }}</small>
+
+    <div class="alert alert-light border small mt-3 mb-0">
+      <fa-icon icon="info-circle" class="me-1"></fa-icon>{{ 'suspension.regle15' | translate }}
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="activeModal.dismiss()">{{ 'entity.action.cancel' | translate }}</button>
+    <button type="submit" class="btn btn-warning" [disabled]="!valide">
+      <fa-icon icon="pause"></fa-icon> {{ 'suspension.confirmer' | translate }}
+    </button>
+  </div>
+</form>
+
+<style>
+  .cause-option {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    border: 1px solid #dfe3e6;
+    border-radius: 6px;
+    padding: 0.65rem 0.85rem;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+  }
+  .cause-option.selected {
+    border-color: var(--gov-green);
+    background: #eef5f0;
+  }
+  .cause-option .form-check-input {
+    margin-top: 0.3rem;
+    flex-shrink: 0;
+  }
+</style>

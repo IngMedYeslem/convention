@@ -1,14 +1,14 @@
-<h3 id="endpointsRequestsMetrics">Endpoints requests (time in millisecond)</h3>
+<h3 id="endpointsRequestsMetrics">{{ 'ui.endpointsRequestsTimeInMillisecond' | translate }}</h3>
 
 @if (!updating() && endpointsRequestsMetrics()) {
   <div class="table-responsive">
     <table class="table table-striped" aria-describedby="endpointsRequestsMetrics">
       <thead>
         <tr>
-          <th scope="col">Method</th>
-          <th scope="col">Endpoint url</th>
-          <th scope="col" class="text-end">Count</th>
-          <th scope="col" class="text-end">Mean</th>
+          <th scope="col">{{ 'ui.method' | translate }}</th>
+          <th scope="col">{{ 'ui.endpointUrl' | translate }}</th>
+          <th scope="col" class="text-end">{{ 'ui.count' | translate }}</th>
+          <th scope="col" class="text-end">{{ 'ui.mean' | translate }}</th>
         </tr>
       </thead>
       <tbody>

@@ -1,0 +1,14 @@
+{
+  "messages": {
+    "motifRejet": "Motif du rejet (optionnel) :",
+    "erreurPdf": "Erreur lors du téléchargement du PDF.",
+    "confirmReset": "Réinitialiser le mot de passe de « {{ login }} » à « 1234 » ?",
+    "resetFait": "Mot de passe provisoire de « {{ login }} » : {{ pwd }}\nCommuniquez-le en main propre ; il devra être changé à la prochaine connexion.",
+    "confirmSupprDocument": "Supprimer ce document ?",
+    "confirmSupprPaiement": "Êtes-vous sûr de vouloir supprimer ce paiement ?",
+    "confirmSupprAvenant": "Supprimer cet avenant ?",
+    "confirmSupprUnite": "Supprimer l'unité « {{ nom }} » ?",
+    "erreurSuppression": "Erreur lors de la suppression.",
+    "erreurSauvegarde": "Erreur lors de l'enregistrement."
+  }
+}

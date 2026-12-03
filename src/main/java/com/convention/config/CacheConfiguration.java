@@ -46,7 +46,6 @@ public class CacheConfiguration {
     public JCacheManagerCustomizer cacheManagerCustomizer() {
         return cm -> {
             createCache(cm, com.convention.repository.UserRepository.USERS_BY_LOGIN_CACHE);
-            createCache(cm, com.convention.repository.UserRepository.USERS_BY_EMAIL_CACHE);
             createCache(cm, com.convention.domain.UserEntity.class.getName());
             createCache(cm, com.convention.domain.Authority.class.getName());
             createCache(cm, com.convention.domain.UserEntity.class.getName() + ".authorities");

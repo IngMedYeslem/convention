@@ -2,20 +2,20 @@
   <h2 id="page-heading" data-cy="ConventionHeading">
     <span>
       @if (account()?.niveauHierarchique === 'SERVICE') {
-        Mes Conventions
+        {{ 'ui.mesConventions' | translate }}
         <small class="text-muted fs-6 ms-2">— {{ account()?.uniteOrgNom }}</small>
       } @else if (account()?.niveauHierarchique === 'DEPARTEMENT') {
-        Conventions du département
+        {{ 'ui.conventionsDuDepartement' | translate }}
         <small class="text-muted fs-6 ms-2">— {{ account()?.uniteOrgNom }}</small>
       } @else {
-        Conventions
+        {{ 'ui.conventions' | translate }}
       }
     </span>
     <div class="d-flex justify-content-end gap-2">
       <button type="button" class="btn btn-info btn-sm" (click)="load()" [disabled]="isLoading">
-        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon> Actualiser
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon> {{ 'ui.actualiser' | translate }}
       </button>
-      @if (account()?.niveauHierarchique === 'SERVICE' || !account()?.niveauHierarchique) {
+      @if (account()?.niveauHierarchique === 'SERVICE') {
         <button
           type="button"
           id="jh-create-entity"
@@ -23,7 +23,7 @@
           class="btn btn-primary btn-sm"
           [routerLink]="['/convention/new']"
         >
-          <fa-icon icon="plus"></fa-icon> Nouvelle Convention
+          <fa-icon icon="plus"></fa-icon> {{ 'ui.nouvelleConvention' | translate }}
         </button>
       }
     </div>
@@ -35,7 +35,7 @@
 
   @if (conventions().length === 0) {
     <div class="alert alert-warning" id="no-result">
-      <span>Aucune convention trouvée</span>
+      <span>{{ 'ui.aucuneConventionTrouvee' | translate }}</span>
     </div>
   } @else {
     <div class="table-responsive table-entities" id="entities">
@@ -43,26 +43,26 @@
         <thead class="table-dark">
           <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
             <th scope="col" jhiSortBy="numConvention">
-              <div class="d-flex">N° Conv <fa-icon class="p-1" icon="sort"></fa-icon></div>
+              <div class="d-flex">{{ 'ui.nConv' | translate }} <fa-icon class="p-1" icon="sort"></fa-icon></div>
             </th>
-            <th scope="col">Partenaire</th>
+            <th scope="col">{{ 'ui.partenaire' | translate }}</th>
             <th scope="col" jhiSortBy="statut">
-              <div class="d-flex">Statut <fa-icon class="p-1" icon="sort"></fa-icon></div>
+              <div class="d-flex">{{ 'ui.statut' | translate }} <fa-icon class="p-1" icon="sort"></fa-icon></div>
             </th>
-            <th scope="col">Type</th>
+            <th scope="col">{{ 'ui.type' | translate }}</th>
             <th scope="col" jhiSortBy="dateSignConv">
-              <div class="d-flex">Signature <fa-icon class="p-1" icon="sort"></fa-icon></div>
+              <div class="d-flex">{{ 'ui.signature' | translate }} <fa-icon class="p-1" icon="sort"></fa-icon></div>
             </th>
             <th scope="col" jhiSortBy="periodeEcheance">
-              <div class="d-flex">Période <fa-icon class="p-1" icon="sort"></fa-icon></div>
+              <div class="d-flex">{{ 'ui.periode' | translate }} <fa-icon class="p-1" icon="sort"></fa-icon></div>
             </th>
             <th scope="col" jhiSortBy="nomResponsable">
-              <div class="d-flex">Responsable <fa-icon class="p-1" icon="sort"></fa-icon></div>
+              <div class="d-flex">{{ 'ui.responsable' | translate }} <fa-icon class="p-1" icon="sort"></fa-icon></div>
             </th>
             <th scope="col" class="text-end" jhiSortBy="redevance">
-              <div class="d-flex justify-content-end">Redevance (MRU) <fa-icon class="p-1" icon="sort"></fa-icon></div>
+              <div class="d-flex justify-content-end">{{ 'ui.redevanceMru' | translate }} <fa-icon class="p-1" icon="sort"></fa-icon></div>
             </th>
-            <th scope="col" class="text-end">Actions</th>
+            <th scope="col" class="text-end">{{ 'ui.actions' | translate }}</th>
           </tr>
         </thead>
         <tbody>
@@ -77,28 +77,35 @@
               <td>
                 @switch (convention.statut) {
                   @case ('BROUILLON') {
-                    <span class="badge bg-secondary">Brouillon</span>
+                    <span class="badge bg-secondary">{{ 'ui.brouillon' | translate }}</span>
                   }
                   @case ('SOUMIS') {
-                    <span class="badge bg-primary">En attente dept.</span>
+                    <span class="badge bg-primary">{{ 'ui.enAttenteDept' | translate }}</span>
+                    @if (convention.commentaireRejet) {
+                      <!-- Renvoyée par la Direction au département, avec le motif -->
+                      <div class="text-danger small mt-1" title="{{ convention.commentaireRejet }}">
+                        <fa-icon icon="undo" class="me-1"></fa-icon>{{ 'ui.renvoyeeParDirection' | translate }} :
+                        {{ convention.commentaireRejet | slice: 0 : 60 }}{{ convention.commentaireRejet.length > 60 ? '…' : '' }}
+                      </div>
+                    }
                   }
                   @case ('APPROUVE_DEPT') {
-                    <span class="badge bg-info text-dark">En attente dir.</span>
+                    <span class="badge bg-info text-dark">{{ 'ui.enAttenteDir' | translate }}</span>
                   }
                   @case ('ACTIVE') {
-                    <span class="badge bg-success">Active</span>
+                    <span class="badge bg-success">{{ 'ui.active' | translate }}</span>
                   }
                   @case ('SUSPENDUE') {
-                    <span class="badge bg-warning text-dark">Suspendue</span>
+                    <span class="badge bg-warning text-dark">{{ 'ui.suspendue' | translate }}</span>
                   }
                   @case ('TERMINEE') {
-                    <span class="badge bg-dark">Terminée</span>
+                    <span class="badge bg-dark">{{ 'ui.terminee' | translate }}</span>
                   }
                   @case ('ANNULEE') {
-                    <span class="badge bg-danger">Annulée</span>
+                    <span class="badge bg-danger">{{ 'ui.annulee' | translate }}</span>
                   }
                   @case ('REJETE') {
-                    <span class="badge bg-danger">Rejeté</span>
+                    <span class="badge bg-danger">{{ 'ui.rejete' | translate }}</span>
                     @if (account()?.niveauHierarchique === 'SERVICE' && convention.commentaireRejet) {
                       <div class="text-danger small mt-1" title="{{ convention.commentaireRejet }}">
                         <fa-icon icon="exclamation-circle" class="me-1"></fa-icon>{{ convention.commentaireRejet | slice: 0 : 60
@@ -112,7 +119,9 @@
                 }
               </td>
               <td>
-                <small class="text-muted">{{ convention.typeConvention ?? '—' }}</small>
+                <small class="text-muted">{{
+                  convention.typeConvention ? ('enums.TypeConvention.' + convention.typeConvention | translate) : '—'
+                }}</small>
               </td>
               <td>
                 @if (convention.dateSignConv) {
@@ -123,9 +132,9 @@
               </td>
               <td>
                 @if (convention.periodeEcheance === 'MENSUEL') {
-                  <span class="badge bg-info text-dark">Mensuel</span>
+                  <span class="badge bg-info text-dark">{{ 'ui.mensuel' | translate }}</span>
                 } @else if (convention.periodeEcheance === 'ANNUEL') {
-                  <span class="badge bg-primary">Annuel</span>
+                  <span class="badge bg-primary">{{ 'ui.annuel' | translate }}</span>
                 } @else {
                   <span class="text-muted">—</span>
                 }
@@ -141,25 +150,38 @@
               <td class="text-end">
                 <div class="btn-group btn-group-sm flex-nowrap">
                   <!-- Voir — disponible pour tous -->
-                  <a [routerLink]="['/convention', convention.id, 'view']" class="btn btn-outline-info btn-sm" title="Voir">
+                  <a
+                    [routerLink]="['/convention', convention.id, 'view']"
+                    class="btn btn-outline-info btn-sm"
+                    [title]="'ui.voir' | translate"
+                  >
                     <fa-icon icon="eye"></fa-icon>
                   </a>
 
                   <!-- ─── SERVICE ───────────────────────────────────────────── -->
-                  @if (account()?.niveauHierarchique === 'SERVICE' || !account()?.niveauHierarchique) {
+                  @if (account()?.niveauHierarchique === 'SERVICE') {
                     @if (convention.statut === 'BROUILLON' || convention.statut === 'REJETE') {
-                      <a [routerLink]="['/convention', convention.id, 'edit']" class="btn btn-outline-primary btn-sm" title="Modifier">
+                      <a
+                        [routerLink]="['/convention', convention.id, 'edit']"
+                        class="btn btn-outline-primary btn-sm"
+                        [title]="'ui.modifier' | translate"
+                      >
                         <fa-icon icon="pencil-alt"></fa-icon>
                       </a>
                       <button
                         type="button"
                         (click)="soumettre(convention.id!)"
                         class="btn btn-primary btn-sm"
-                        title="Soumettre pour approbation"
+                        [title]="'ui.soumettrePourApprobation' | translate"
                       >
                         <fa-icon icon="paper-plane"></fa-icon>
                       </button>
-                      <button type="button" (click)="delete(convention)" class="btn btn-outline-danger btn-sm" title="Supprimer">
+                      <button
+                        type="button"
+                        (click)="delete(convention)"
+                        class="btn btn-outline-danger btn-sm"
+                        [title]="'ui.supprimer' | translate"
+                      >
                         <fa-icon icon="times"></fa-icon>
                       </button>
                     }
@@ -168,27 +190,19 @@
                         type="button"
                         (click)="rappeler(convention.id!)"
                         class="btn btn-outline-warning btn-sm"
-                        title="Rappeler (retirer la soumission)"
+                        [title]="'ui.rappelerRetirerLaSoumission' | translate"
                       >
                         <fa-icon icon="undo"></fa-icon>
                       </button>
                     }
                     @if (convention.statut === 'ACTIVE') {
-                      <button type="button" (click)="suspendConvention(convention.id!)" class="btn btn-warning btn-sm" title="Suspendre">
-                        <fa-icon icon="pause"></fa-icon>
-                      </button>
                       <button
                         type="button"
                         (click)="generateInvoice(convention.id!)"
                         class="btn btn-outline-info btn-sm"
-                        title="Générer Facture"
+                        [title]="'ui.genererFacture' | translate"
                       >
                         <fa-icon icon="file-invoice"></fa-icon>
-                      </button>
-                    }
-                    @if (convention.statut === 'SUSPENDUE') {
-                      <button type="button" (click)="reactivateConvention(convention.id!)" class="btn btn-success btn-sm" title="Réactiver">
-                        <fa-icon icon="play"></fa-icon>
                       </button>
                     }
                   }
@@ -196,10 +210,20 @@
                   <!-- ─── DEPARTEMENT ────────────────────────────────────────── -->
                   @if (account()?.niveauHierarchique === 'DEPARTEMENT') {
                     @if (convention.statut === 'SOUMIS') {
-                      <button type="button" (click)="approuverDept(convention.id!)" class="btn btn-success btn-sm" title="Approuver">
+                      <button
+                        type="button"
+                        (click)="approuverDept(convention.id!)"
+                        class="btn btn-success btn-sm"
+                        [title]="'ui.approuver' | translate"
+                      >
                         <fa-icon icon="check"></fa-icon>
                       </button>
-                      <button type="button" (click)="rejeter(convention.id!)" class="btn btn-danger btn-sm" title="Rejeter">
+                      <button
+                        type="button"
+                        (click)="rejeter(convention.id!)"
+                        class="btn btn-danger btn-sm"
+                        [title]="'ui.rejeter' | translate"
+                      >
                         <fa-icon icon="times"></fa-icon>
                       </button>
                     }
@@ -212,21 +236,36 @@
                         type="button"
                         (click)="approuverDirection(convention.id!)"
                         class="btn btn-success btn-sm"
-                        title="Approuver (activation finale)"
+                        [title]="'ui.approuverActivationFinale' | translate"
                       >
                         <fa-icon icon="check-double"></fa-icon>
                       </button>
-                      <button type="button" (click)="rejeter(convention.id!)" class="btn btn-danger btn-sm" title="Rejeter">
+                      <button
+                        type="button"
+                        (click)="rejeter(convention.id!)"
+                        class="btn btn-danger btn-sm"
+                        [title]="'ui.rejeter' | translate"
+                      >
                         <fa-icon icon="times"></fa-icon>
                       </button>
                     }
                     @if (convention.statut === 'ACTIVE') {
-                      <button type="button" (click)="suspendConvention(convention.id!)" class="btn btn-warning btn-sm" title="Suspendre">
+                      <button
+                        type="button"
+                        (click)="suspendConvention(convention.id!, convention.numConvention)"
+                        class="btn btn-warning btn-sm"
+                        [title]="'ui.suspendre' | translate"
+                      >
                         <fa-icon icon="pause"></fa-icon>
                       </button>
                     }
                     @if (convention.statut === 'SUSPENDUE') {
-                      <button type="button" (click)="reactivateConvention(convention.id!)" class="btn btn-success btn-sm" title="Réactiver">
+                      <button
+                        type="button"
+                        (click)="reactivateConvention(convention.id!)"
+                        class="btn btn-success btn-sm"
+                        [title]="'ui.reactiver' | translate"
+                      >
                         <fa-icon icon="play"></fa-icon>
                       </button>
                     }
@@ -237,7 +276,7 @@
                     type="button"
                     (click)="downloadPdf(convention.id!)"
                     class="btn btn-outline-secondary btn-sm"
-                    title="Télécharger PDF"
+                    [title]="'ui.telechargerPdf' | translate"
                   >
                     <fa-icon icon="file-pdf"></fa-icon>
                   </button>

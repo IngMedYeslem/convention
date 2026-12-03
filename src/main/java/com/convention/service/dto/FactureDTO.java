@@ -1,5 +1,6 @@
 package com.convention.service.dto;
 
+import com.convention.domain.enumeration.MotifFactureManuelle;
 import com.convention.domain.enumeration.StatutFacture;
 import com.convention.domain.enumeration.TypeFacture;
 import jakarta.persistence.Lob;
@@ -47,6 +48,27 @@ public class FactureDTO implements Serializable {
     private StatutFacture statut;
 
     private LocalDate dateEcheance;
+
+    private MotifFactureManuelle motifManuel;
+
+    @jakarta.validation.constraints.Size(max = 500)
+    private String motifAnnulation;
+
+    public String getMotifAnnulation() {
+        return motifAnnulation;
+    }
+
+    public void setMotifAnnulation(String motifAnnulation) {
+        this.motifAnnulation = motifAnnulation;
+    }
+
+    public MotifFactureManuelle getMotifManuel() {
+        return motifManuel;
+    }
+
+    public void setMotifManuel(MotifFactureManuelle motifManuel) {
+        this.motifManuel = motifManuel;
+    }
 
     private Instant dateCreation;
 

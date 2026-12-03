@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Données officielles de l'Agence imprimées sur les factures (ligne unique id = 1), valeurs provisoires à remplacer depuis l'interface. -->
+    <changeSet id="20261126000002-1" author="convention">
+        <createTable tableName="parametre_agence">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="nif" type="varchar(50)"/>
+            <column name="adresse" type="varchar(255)"/>
+            <column name="telephone" type="varchar(50)"/>
+            <column name="email" type="varchar(100)"/>
+            <column name="compte_tresor" type="varchar(50)"/>
+            <column name="compte_operation" type="varchar(50)"/>
+            <column name="provisoire" type="boolean"/>
+            <column name="date_modification" type="${datetimeType}"/>
+            <column name="modifie_par" type="varchar(50)"/>
+        </createTable>
+        <insert tableName="parametre_agence">
+            <column name="id" valueNumeric="1"/>
+            <column name="nif" value="000000000"/>
+            <column name="adresse" value="Nouakchott — Mauritanie"/>
+            <column name="telephone" value="+222 00 00 00 00"/>
+            <column name="email" value="contact@anrpts.mr"/>
+            <column name="compte_tresor" value="430300855"/>
+            <column name="compte_operation" value="3211001"/>
+            <column name="provisoire" valueBoolean="true"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>

@@ -46,7 +46,6 @@ class AuthenticateControllerIT {
     void testAuthorize() throws Exception {
         UserEntity user = new UserEntity();
         user.setLogin("user-jwt-controller");
-        user.setEmail("user-jwt-controller@example.com");
         user.setActivated(true);
         user.setPassword(passwordEncoder.encode("test"));
 
@@ -69,7 +68,6 @@ class AuthenticateControllerIT {
     void testAuthorizeWithRememberMe() throws Exception {
         UserEntity user = new UserEntity();
         user.setLogin("user-jwt-controller-remember-me");
-        user.setEmail("user-jwt-controller-remember-me@example.com");
         user.setActivated(true);
         user.setPassword(passwordEncoder.encode("test"));
 

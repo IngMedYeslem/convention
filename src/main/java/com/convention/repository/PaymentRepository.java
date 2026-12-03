@@ -11,6 +11,8 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface PaymentRepository extends JpaRepository<PaymentEntity, Long> {
     List<PaymentEntity> findByFactureId(Long factureId);
+    boolean existsByNumPaiement(String numPaiement);
+    boolean existsByNumPaiementAndIdNot(String numPaiement, Long id);
     List<PaymentEntity> findByFactureConventionId(Long conventionId);
     Page<PaymentEntity> findByFacture_Convention_CreatedByUnite_Id(Long uniteId, Pageable pageable);
     Page<PaymentEntity> findByFacture_Convention_CreatedByUnite_Parent_Id(Long parentId, Pageable pageable);

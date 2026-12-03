@@ -1,0 +1,30 @@
+{
+  "conventionApp": {
+    "detailConvention": {
+      "home": {
+        "title": "تفاصيل الاتفاقيات",
+        "refreshListLabel": "تحديث القائمة",
+        "createLabel": "إنشاء بند اتفاقية جديد",
+        "createOrEditLabel": "إنشاء أو تعديل بند اتفاقية",
+        "notFound": "لا يوجد أي بند اتفاقية"
+      },
+      "created": "تم إنشاء بند اتفاقية جديد بالمعرف {{ param }}",
+      "updated": "تم تحديث بند اتفاقية ذي المعرف {{ param }}",
+      "deleted": "تم حذف بند اتفاقية ذي المعرف {{ param }}",
+      "delete": {
+        "question": "هل أنت متأكد من حذف بند اتفاقية {{ id }}؟"
+      },
+      "detail": {
+        "title": "بند اتفاقية"
+      },
+      "id": "المعرف",
+      "designation": "البيان",
+      "prixUnitaire": "سعر الوحدة",
+      "quantite": "الكمية",
+      "montantTotal": "المبلغ الإجمالي",
+      "observations": "ملاحظات",
+      "dateCreation": "تاريخ الإنشاء",
+      "convention": "الاتفاقية"
+    }
+  }
+}

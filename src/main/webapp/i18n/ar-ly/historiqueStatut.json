@@ -1,0 +1,29 @@
+{
+  "historiqueStatut": {
+    "titre": "سجل الحالات",
+    "vide": "لا يوجد تغيير مسجَّل في الحالة (يبدأ السجل مع هذه النسخة من التطبيق).",
+    "date": "التاريخ",
+    "action": "الإجراء",
+    "statut": "الحالة",
+    "par": "بواسطة",
+    "commentaire": "تعليق",
+    "actions": {
+      "CREATION": "إنشاء",
+      "SOUMISSION": "إرسال للمصادقة",
+      "RAPPEL": "سحب من المصلحة",
+      "APPROBATION_DEPARTEMENT": "موافقة القطاع",
+      "APPROBATION_DIRECTION": "تفعيل من الإدارة",
+      "REJET": "رفض",
+      "SUSPENSION": "إيقاف",
+      "REACTIVATION": "إعادة تفعيل",
+      "CLOTURE": "إنهاء",
+      "ANNULATION": "إلغاء"
+    },
+    "niveaux": {
+      "SERVICE": "مصلحة",
+      "DEPARTEMENT": "قطاع",
+      "DIRECTION": "إدارة",
+      "ADMIN": "مسؤول"
+    }
+  }
+}

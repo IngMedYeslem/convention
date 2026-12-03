@@ -1,5 +1,6 @@
 package com.convention.service.dto;
 
+import com.convention.domain.enumeration.CategorieConvention;
 import com.convention.domain.enumeration.QualiteSignature;
 import com.convention.domain.enumeration.TypeInstitution;
 import jakarta.persistence.Lob;
@@ -61,6 +62,8 @@ public class ClientDTO implements Serializable {
 
     @Size(max = 100)
     private String commune;
+
+    private CategorieConvention categorieClient;
 
     public Long getId() {
         return id;
@@ -196,6 +199,14 @@ public class ClientDTO implements Serializable {
 
     public void setCommune(String commune) {
         this.commune = commune;
+    }
+
+    public CategorieConvention getCategorieClient() {
+        return categorieClient;
+    }
+
+    public void setCategorieClient(CategorieConvention categorieClient) {
+        this.categorieClient = categorieClient;
     }
 
     @Override

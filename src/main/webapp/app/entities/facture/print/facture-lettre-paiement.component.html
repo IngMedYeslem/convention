@@ -1,7 +1,10 @@
 <!-- Boutons hors impression -->
+@if (agence.provisoire) {
+  <div class="no-print alert alert-warning m-3 mb-0 py-2 small">{{ 'print.agence.provisoire' | translate }}</div>
+}
 <div class="no-print d-flex gap-2 p-3">
-  <button type="button" class="btn btn-secondary btn-sm" (click)="goBack()">← Retour</button>
-  <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">🖨 Imprimer / Enregistrer PDF</button>
+  <button type="button" class="btn btn-secondary btn-sm" (click)="goBack()">{{ 'print.retour' | translate }}</button>
+  <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">🖨 {{ 'print.imprimer' | translate }}</button>
 </div>
 
 @if (loading) {
@@ -13,12 +16,17 @@
     <!-- En-tête ANRPTS -->
     <div class="lettre-header">
       <div class="header-left">
-        <div class="org-name">AGENCE NATIONALE DU REGISTRE DE LA POPULATION<br />ET DES TITRES SÉCURISÉS</div>
+        <div class="org-name" [innerHTML]="'print.orgName' | translate"></div>
         <div class="org-subtitle">ANRPTS</div>
-        <div class="org-address">Nouakchott — République Islamique de Mauritanie</div>
+        <div class="org-address">{{ agence.adresse || ('print.orgAddress' | translate) }}</div>
+        @if (agence.telephone || agence.email) {
+          <div class="org-address" dir="ltr">
+            {{ agence.telephone }}{{ agence.telephone && agence.email ? ' — ' : '' }}{{ agence.email }}
+          </div>
+        }
       </div>
       <div class="header-right">
-        <div>Nouakchott, le {{ fmtDateLong(today) }}</div>
+        <div>{{ 'print.lettre.lieuDate' | translate: { date: fmtDateLong(today) } }}</div>
       </div>
     </div>
 
@@ -26,53 +34,71 @@
 
     <!-- Destinataire -->
     <div class="destinataire-block">
-      <p><strong>A</strong></p>
       <p>
-        Monsieur Le Directeur Général de<br />
+        <strong>{{ 'print.lettre.a' | translate }}</strong>
+      </p>
+      <p>
+        {{ 'print.lettre.dgDe' | translate }}<br />
         <strong>{{ client?.nomClient ?? '—' }}</strong>
       </p>
     </div>
 
     <!-- Objet & Référence -->
     <div class="objet-ref-block">
-      <p><strong>Objet :</strong> Lettre de payement</p>
+      <p>
+        <strong>{{ 'print.objet' | translate }} :</strong> {{ 'print.lettre.objet' | translate }}
+      </p>
       @if (facture.ancienneRef) {
-        <p><strong>Réf :</strong> {{ facture.ancienneRef }}</p>
+        <p>
+          <strong>{{ 'print.lettre.ref' | translate }} :</strong> <span dir="ltr">{{ facture.ancienneRef }}</span>
+        </p>
       }
     </div>
 
     <!-- Corps -->
     <div class="corps-lettre">
-      <p>
-        En application de la convention entre nos deux institutions signée le
-        <strong>{{ fmtDate(convention?.dateSignConv) }}</strong
-        >, notamment l'article 5 et 6. J'ai l'honneur de vous demander de bien vouloir instruire vos services compétents à l'effet de
-        procéder au paiement du montant de <strong>{{ montant | number: '1.0-0' }} MRU ({{ montantLettres }} MRU)</strong> au profit de
-        l'ANRPTS au compte N° <strong>430300855</strong> ouvert dans les livres du Trésor Publique à travers le compte d'opération N° :
-        <strong>3211001</strong> au nom du trésor public dans les livres de la Banque Centrale de Mauritanie.
-      </p>
+      <p
+        [innerHTML]="
+          'print.lettre.corps'
+            | translate
+              : {
+                  dateSignature: fmtDate(convention?.dateSignConv),
+                  montant: (montant | number: '1.0-0'),
+                  lettres: montantLettres,
+                  compte: agence.compteTresor,
+                  compteOperation: agence.compteOperation,
+                }
+        "
+      ></p>
     </div>
 
     <!-- Signature -->
     <div class="signature-section">
       <div class="signature-block">
         <div class="sig-space"></div>
-        <div class="sig-name">Mohamed Lemine Sid'Elmoustaphe</div>
+        <div class="sig-name">{{ 'print.lettre.signataire' | translate }}</div>
       </div>
     </div>
 
     <!-- Pièces jointes -->
     <div class="pieces-jointes">
-      <p><strong>Pièces jointes :</strong></p>
+      <p>
+        <strong>{{ 'print.lettre.piecesJointes' | translate }} :</strong>
+      </p>
       <ul>
-        <li>Facture</li>
-        <li>Copie de l'article (5 et 6)</li>
+        <li>{{ 'print.lettre.pjFacture' | translate }}</li>
+        <li>{{ 'print.lettre.pjArticles' | translate }}</li>
       </ul>
     </div>
   </div>
 }
 
 <style>
+  :host-context([dir='rtl']) .facture-page,
+  :host-context([dir='rtl']) .lettre-page {
+    font-family: 'Noto Kufi Arabic', 'Times New Roman', serif;
+    line-height: 1.8;
+  }
   @media screen {
     .lettre-page {
       max-width: 800px;
@@ -113,7 +139,7 @@
   .header-left .org-subtitle {
     font-size: 20px;
     font-weight: bold;
-    color: #1a3a6c;
+    color: #2f693f;
     margin-top: 4px;
   }
   .header-left .org-address {
@@ -122,11 +148,11 @@
     margin-top: 4px;
   }
   .header-right {
-    text-align: right;
+    text-align: end;
     font-size: 12px;
   }
   .divider {
-    border-top: 2px solid #1a3a6c;
+    border-top: 2px solid #2f693f;
     margin: 0.5rem 0 2rem;
   }
   .destinataire-block {

@@ -1,5 +1,5 @@
 import dayjs from 'dayjs/esm';
-import { TypeInstitution } from 'app/entities/enumerations/type-institution.model';
+import { CategorieConvention } from 'app/entities/enumerations/categorie-convention.model';
 
 export interface IClient {
   id: number;
@@ -11,7 +11,7 @@ export interface IClient {
   obsClient?: string | null;
   dateCreation?: dayjs.Dayjs | null;
   actif?: boolean | null;
-  typeInstitution?: keyof typeof TypeInstitution | null;
+  categorieClient?: keyof typeof CategorieConvention | null;
   nif?: string | null;
   rc?: string | null;
   nomRepresentant?: string | null;

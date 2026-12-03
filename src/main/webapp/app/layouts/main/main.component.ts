@@ -7,6 +7,7 @@ import { AccountService } from 'app/core/auth/account.service';
 import { AppPageTitleStrategy } from 'app/app-page-title-strategy';
 import FooterComponent from '../footer/footer.component';
 import PageRibbonComponent from '../profiles/page-ribbon.component';
+import FindLanguageFromKeyPipe from 'app/shared/language/find-language-from-key.pipe';
 
 @Component({
   selector: 'jhi-main',
@@ -22,6 +23,7 @@ export default class MainComponent implements OnInit {
   private readonly accountService = inject(AccountService);
   private readonly translateService = inject(TranslateService);
   private readonly rootRenderer = inject(RendererFactory2);
+  private readonly findLanguageFromKeyPipe = new FindLanguageFromKeyPipe();
 
   constructor() {
     this.renderer = this.rootRenderer.createRenderer(document.querySelector('html'), null);
@@ -35,6 +37,11 @@ export default class MainComponent implements OnInit {
       this.appPageTitleStrategy.updateTitle(this.router.routerState.snapshot);
       dayjs.locale(langChangeEvent.lang);
       this.renderer.setAttribute(document.querySelector('html'), 'lang', langChangeEvent.lang);
+      this.updatePageDirection(langChangeEvent.lang);
     });
+  }
+
+  private updatePageDirection(lang: string): void {
+    this.renderer.setAttribute(document.querySelector('html'), 'dir', this.findLanguageFromKeyPipe.isRTL(lang) ? 'rtl' : 'ltr');
   }
 }

@@ -4,18 +4,18 @@
     <div>
       <h4 class="mb-0 fw-bold">
         <fa-icon icon="users" class="me-2 text-primary"></fa-icon>
-        Partenaires / Clients
+        {{ 'ui.partenairesClients' | translate }}
       </h4>
       <small class="text-muted">{{ totalItems }} partenaire{{ totalItems > 1 ? 's' : '' }} enregistré{{ totalItems > 1 ? 's' : '' }}</small>
     </div>
     <div class="d-flex gap-2">
       <button class="btn btn-outline-secondary btn-sm" (click)="load()" [disabled]="isLoading">
         <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
-        Actualiser
+        {{ 'ui.actualiser' | translate }}
       </button>
-      <a class="btn btn-primary btn-sm" [routerLink]="['/client/new']">
+      <a class="btn btn-primary btn-sm" [routerLink]="['/client/new']" [hidden]="!compte.estAgent()">
         <fa-icon icon="plus" class="me-1"></fa-icon>
-        Nouveau partenaire
+        {{ 'ui.nouveauPartenaire2' | translate }}
       </a>
     </div>
   </div>
@@ -27,9 +27,9 @@
   @if (clients().length === 0) {
     <div class="entity-empty text-center py-5">
       <fa-icon icon="users" class="text-muted fa-3x mb-3 d-block"></fa-icon>
-      <p class="text-muted mb-0">Aucun partenaire enregistré.</p>
-      <a [routerLink]="['/client/new']" class="btn btn-primary btn-sm mt-3">
-        <fa-icon icon="plus" class="me-1"></fa-icon> Ajouter le premier
+      <p class="text-muted mb-0">{{ 'ui.aucunPartenaireEnregistre' | translate }}</p>
+      <a [routerLink]="['/client/new']" class="btn btn-primary btn-sm mt-3" [hidden]="!compte.estAgent()">
+        <fa-icon icon="plus" class="me-1"></fa-icon> {{ 'ui.ajouterLePremier' | translate }}
       </a>
     </div>
   } @else {
@@ -38,13 +38,19 @@
         <thead class="table-dark">
           <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
             <th scope="col" jhiSortBy="numClient" class="ps-3">N° <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" jhiSortBy="nomClient">Nom / Institution <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" jhiSortBy="typeInstitution">Type <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" jhiSortBy="nomRepresentant">Représentant <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" jhiSortBy="wilaya">Wilaya <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" jhiSortBy="emailClient">Contact <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" jhiSortBy="actif" class="text-center">Statut <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" class="text-end pe-3">Actions</th>
+            <th scope="col" jhiSortBy="nomClient">{{ 'ui.nomInstitution' | translate }} <fa-icon class="ms-1" icon="sort"></fa-icon></th>
+            <th scope="col" jhiSortBy="categorieClient">
+              {{ 'ui.modeDeFacturation' | translate }} <fa-icon class="ms-1" icon="sort"></fa-icon>
+            </th>
+            <th scope="col" jhiSortBy="nomRepresentant">
+              {{ 'ui.representant' | translate }} <fa-icon class="ms-1" icon="sort"></fa-icon>
+            </th>
+            <th scope="col" jhiSortBy="wilaya">{{ 'ui.wilaya' | translate }} <fa-icon class="ms-1" icon="sort"></fa-icon></th>
+            <th scope="col" jhiSortBy="emailClient">{{ 'ui.contact' | translate }} <fa-icon class="ms-1" icon="sort"></fa-icon></th>
+            <th scope="col" jhiSortBy="actif" class="text-center">
+              {{ 'ui.statut' | translate }} <fa-icon class="ms-1" icon="sort"></fa-icon>
+            </th>
+            <th scope="col" class="text-end pe-3">{{ 'ui.actions' | translate }}</th>
           </tr>
         </thead>
         <tbody>
@@ -59,38 +65,33 @@
                 </a>
               </td>
               <td>
-                @if (client.typeInstitution) {
-                  @switch (client.typeInstitution) {
-                    @case ('MINISTERE') {
-                      <span class="badge bg-primary">Ministère</span>
+                @if (client.categorieClient) {
+                  @switch (client.categorieClient) {
+                    @case ('MENSUEL_CONSOMMATION') {
+                      <span class="badge rounded-pill text-bg-warning fw-semibold px-3 py-2">
+                        <fa-icon icon="signal" class="me-1"></fa-icon>{{ 'enums.CategorieConvention.MENSUEL_CONSOMMATION' | translate }}
+                      </span>
                     }
-                    @case ('ETABLISSEMENT_PUBLIC_ADMINISTRATIF') {
-                      <span class="badge bg-info">EPA</span>
+                    @case ('MONTANT_FIXE_MENSUEL') {
+                      <span class="badge rounded-pill text-bg-primary fw-semibold px-3 py-2">
+                        <fa-icon icon="landmark" class="me-1"></fa-icon>{{ 'enums.CategorieConvention.MONTANT_FIXE_MENSUEL' | translate }}
+                      </span>
                     }
-                    @case ('ETABLISSEMENT_PUBLIC_COMMERCIAL') {
-                      <span class="badge bg-info text-dark">EPC</span>
-                    }
-                    @case ('COLLECTIVITE_LOCALE') {
-                      <span class="badge bg-secondary">Collectivité</span>
-                    }
-                    @case ('SECTEUR_PRIVE') {
-                      <span class="badge bg-warning text-dark">Privé</span>
-                    }
-                    @case ('ORGANISATION_INTERNATIONALE') {
-                      <span class="badge bg-success">Org. Int.</span>
-                    }
-                    @case ('ONG') {
-                      <span class="badge bg-success">ONG</span>
-                    }
-                    @case ('UNIVERSITE') {
-                      <span class="badge bg-dark">Université</span>
-                    }
-                    @default {
-                      <span class="badge bg-light text-muted border">{{ client.typeInstitution }}</span>
+                    @case ('ANNUEL') {
+                      <span class="badge rounded-pill text-bg-success fw-semibold px-3 py-2">
+                        <fa-icon icon="university" class="me-1"></fa-icon>{{ 'enums.CategorieConvention.ANNUEL' | translate }}
+                      </span>
                     }
                   }
                 } @else {
-                  <span class="text-muted">—</span>
+                  <a
+                    [routerLink]="['/client', client.id, 'edit']"
+                    [hidden]="!compte.estAgent()"
+                    class="badge rounded-pill text-bg-secondary fw-semibold px-3 py-2 text-decoration-none"
+                    [title]="'ui.cliquerPourDefinirLeType' | translate"
+                  >
+                    <fa-icon icon="pencil-alt" class="me-1"></fa-icon>{{ 'ui.nonDefini' | translate }}
+                  </a>
                 }
               </td>
               <td>
@@ -117,9 +118,9 @@
               </td>
               <td class="text-center">
                 @if (client.actif) {
-                  <span class="badge bg-success">Actif</span>
+                  <span class="badge bg-success">{{ 'ui.actif' | translate }}</span>
                 } @else {
-                  <span class="badge bg-danger">Inactif</span>
+                  <span class="badge bg-danger">{{ 'ui.inactif' | translate }}</span>
                 }
               </td>
               <td class="text-end pe-3">
@@ -127,24 +128,26 @@
                   <a
                     [routerLink]="['/client', client.id, 'view']"
                     class="btn btn-outline-secondary"
-                    title="Voir"
+                    [title]="'ui.voir' | translate"
                     data-cy="entityDetailsButton"
                   >
                     <fa-icon icon="eye"></fa-icon>
                   </a>
                   <a
                     [routerLink]="['/client', client.id, 'edit']"
+                    [hidden]="!compte.estAgent()"
                     class="btn btn-outline-primary"
-                    title="Éditer"
+                    [title]="'ui.editer' | translate"
                     data-cy="entityEditButton"
                   >
                     <fa-icon icon="pencil-alt"></fa-icon>
                   </a>
                   <button
                     type="button"
+                    [hidden]="!compte.estDirection()"
                     (click)="delete(client)"
                     class="btn btn-outline-danger"
-                    title="Supprimer"
+                    [title]="'ui.supprimer' | translate"
                     data-cy="entityDeleteButton"
                   >
                     <fa-icon icon="times"></fa-icon>

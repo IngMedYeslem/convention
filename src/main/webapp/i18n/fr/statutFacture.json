@@ -2,11 +2,11 @@
   "conventionApp": {
     "StatutFacture": {
       "null": "",
-      "BROUILLON": "BROUILLON",
-      "EMISE": "EMISE",
-      "PAYEE": "PAYEE",
-      "ANNULEE": "ANNULEE",
-      "IMPAYEE": "IMPAYEE"
+      "BROUILLON": "Brouillon",
+      "EMISE": "Émise",
+      "PAYEE": "Payée",
+      "ANNULEE": "Annulée",
+      "IMPAYEE": "Impayée"
     }
   }
 }

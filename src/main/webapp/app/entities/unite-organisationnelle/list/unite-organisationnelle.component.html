@@ -1,10 +1,10 @@
 <div class="container-fluid py-4">
   <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
-      <h4 class="mb-0 fw-bold">Unités organisationnelles</h4>
-      <small class="text-muted">Gestion de la hiérarchie مصلحة / قطاع / إدارة</small>
+      <h4 class="mb-0 fw-bold">{{ 'ui.unitesOrganisationnelles' | translate }}</h4>
+      <small class="text-muted">{{ 'ui.gestionDeLaHierarchie' | translate }}</small>
     </div>
-    <a routerLink="new" class="btn btn-primary btn-sm"> <fa-icon icon="plus"></fa-icon> Nouvelle unité </a>
+    <a routerLink="new" class="btn btn-primary btn-sm"> <fa-icon icon="plus"></fa-icon> {{ 'ui.nouvelleUnite' | translate }} </a>
   </div>
 
   @if (isLoading) {
@@ -18,11 +18,11 @@
           <thead class="table-dark">
             <tr>
               <th>#</th>
-              <th>Nom</th>
-              <th>Code</th>
-              <th>Niveau</th>
-              <th>Unité parente</th>
-              <th class="text-center">Actions</th>
+              <th>{{ 'ui.nom' | translate }}</th>
+              <th>{{ 'ui.code' | translate }}</th>
+              <th>{{ 'ui.niveau' | translate }}</th>
+              <th>{{ 'ui.uniteParente' | translate }}</th>
+              <th class="text-center">{{ 'ui.actions' | translate }}</th>
             </tr>
           </thead>
           <tbody>
@@ -41,7 +41,7 @@
                     [class.bg-primary]="unite.niveau === 'DIRECTION'"
                     [class.text-dark]="unite.niveau === 'DEPARTEMENT'"
                   >
-                    {{ niveauLabel(unite.niveau) }}
+                    {{ 'enums.NiveauHierarchique.' + unite.niveau | translate }}
                   </span>
                 </td>
                 <td>{{ unite.parentNom ?? '—' }}</td>
@@ -57,7 +57,7 @@
             }
             @if (unites.length === 0) {
               <tr>
-                <td colspan="6" class="text-center text-muted py-4">Aucune unité organisationnelle.</td>
+                <td colspan="6" class="text-center text-muted py-4">{{ 'ui.aucuneUniteOrganisationnelle' | translate }}</td>
               </tr>
             }
           </tbody>

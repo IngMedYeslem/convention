@@ -1,0 +1,23 @@
+{
+  "conventionApp": {
+    "adminAuthority": {
+      "home": {
+        "title": "الصلاحيات",
+        "refreshListLabel": "تحديث القائمة",
+        "createLabel": "إنشاء صلاحية جديد",
+        "createOrEditLabel": "إنشاء أو تعديل صلاحية",
+        "notFound": "لا يوجد أي صلاحية"
+      },
+      "created": "تم إنشاء صلاحية جديد بالمعرف {{ param }}",
+      "updated": "تم تحديث صلاحية ذي المعرف {{ param }}",
+      "deleted": "تم حذف صلاحية ذي المعرف {{ param }}",
+      "delete": {
+        "question": "هل أنت متأكد من حذف صلاحية {{ id }}؟"
+      },
+      "detail": {
+        "title": "صلاحية"
+      },
+      "name": "الاسم"
+    }
+  }
+}

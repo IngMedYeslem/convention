@@ -13,7 +13,7 @@ public class AvenantDTO implements Serializable {
 
     private Long id;
 
-    @NotNull
+    /** Attribué automatiquement à la création (numéro suivant de la convention). */
     private Integer numeroAvenant;
 
     @NotNull
@@ -40,6 +40,25 @@ public class AvenantDTO implements Serializable {
 
     @NotNull
     private ConventionDTO convention;
+
+    // Révision des tarifs (null = inchangé), applicable à partir de la date de signature de l'avenant signé.
+    @DecimalMin(value = "0")
+    private BigDecimal nouveauPrixUnitaireBase;
+
+    @DecimalMin(value = "0")
+    private Integer nouveauSeuilUnites;
+
+    @DecimalMin(value = "0")
+    private BigDecimal nouveauPrixUnitaireReduit;
+
+    @DecimalMin(value = "0")
+    private BigDecimal nouveauMontantMensuelBanque;
+
+    @DecimalMin(value = "0")
+    private BigDecimal nouveauMontantAnnuelFixe;
+
+    @DecimalMin(value = "0")
+    private BigDecimal nouveauPrixUnitaireMinistere;
 
     public Long getId() {
         return id;
@@ -141,5 +160,53 @@ public class AvenantDTO implements Serializable {
     @Override
     public int hashCode() {
         return Objects.hash(this.id);
+    }
+
+    public BigDecimal getNouveauPrixUnitaireBase() {
+        return nouveauPrixUnitaireBase;
+    }
+
+    public void setNouveauPrixUnitaireBase(BigDecimal nouveauPrixUnitaireBase) {
+        this.nouveauPrixUnitaireBase = nouveauPrixUnitaireBase;
+    }
+
+    public Integer getNouveauSeuilUnites() {
+        return nouveauSeuilUnites;
+    }
+
+    public void setNouveauSeuilUnites(Integer nouveauSeuilUnites) {
+        this.nouveauSeuilUnites = nouveauSeuilUnites;
+    }
+
+    public BigDecimal getNouveauPrixUnitaireReduit() {
+        return nouveauPrixUnitaireReduit;
+    }
+
+    public void setNouveauPrixUnitaireReduit(BigDecimal nouveauPrixUnitaireReduit) {
+        this.nouveauPrixUnitaireReduit = nouveauPrixUnitaireReduit;
+    }
+
+    public BigDecimal getNouveauMontantMensuelBanque() {
+        return nouveauMontantMensuelBanque;
+    }
+
+    public void setNouveauMontantMensuelBanque(BigDecimal nouveauMontantMensuelBanque) {
+        this.nouveauMontantMensuelBanque = nouveauMontantMensuelBanque;
+    }
+
+    public BigDecimal getNouveauMontantAnnuelFixe() {
+        return nouveauMontantAnnuelFixe;
+    }
+
+    public void setNouveauMontantAnnuelFixe(BigDecimal nouveauMontantAnnuelFixe) {
+        this.nouveauMontantAnnuelFixe = nouveauMontantAnnuelFixe;
+    }
+
+    public BigDecimal getNouveauPrixUnitaireMinistere() {
+        return nouveauPrixUnitaireMinistere;
+    }
+
+    public void setNouveauPrixUnitaireMinistere(BigDecimal nouveauPrixUnitaireMinistere) {
+        this.nouveauPrixUnitaireMinistere = nouveauPrixUnitaireMinistere;
     }
 }

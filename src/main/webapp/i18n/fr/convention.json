@@ -20,7 +20,7 @@
       "id": "ID",
       "numConvention": "Num Convention",
       "dateSignConv": "Date Sign Conv",
-      "dateDebutConv": "Date Debut Conv",
+      "dateDebutConv": "Date d'effet de la convention",
       "echeanceConv": "Echeance Conv",
       "redevance": "Redevance",
       "nomResponsable": "Nom Responsable",

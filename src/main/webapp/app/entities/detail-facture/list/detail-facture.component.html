@@ -4,18 +4,18 @@
     <div>
       <h4 class="mb-0 fw-bold">
         <fa-icon icon="receipt" class="me-2 text-primary"></fa-icon>
-        Lignes de Facture
+        {{ 'ui.lignesDeFacture' | translate }}
       </h4>
-      <small class="text-muted">Détails et prestations rattachés aux factures</small>
+      <small class="text-muted">{{ 'ui.detailsEtPrestationsRattachesAuxFactures' | translate }}</small>
     </div>
     <div class="d-flex gap-2">
       <button class="btn btn-outline-secondary btn-sm" (click)="load()" [disabled]="isLoading">
         <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
-        Actualiser
+        {{ 'ui.actualiser' | translate }}
       </button>
       <a class="btn btn-primary btn-sm" [routerLink]="['/detail-facture/new']">
         <fa-icon icon="plus" class="me-1"></fa-icon>
-        Nouvelle ligne
+        {{ 'ui.nouvelleLigne' | translate }}
       </a>
     </div>
   </div>
@@ -26,9 +26,9 @@
   @if (detailFactures().length === 0) {
     <div class="entity-empty text-center py-5">
       <fa-icon icon="receipt" class="text-muted fa-3x mb-3 d-block"></fa-icon>
-      <p class="text-muted mb-0">Aucune ligne de facture enregistrée.</p>
+      <p class="text-muted mb-0">{{ 'ui.aucuneLigneDeFactureEnregistree' | translate }}</p>
       <a [routerLink]="['/detail-facture/new']" class="btn btn-primary btn-sm mt-3">
-        <fa-icon icon="plus" class="me-1"></fa-icon> Ajouter la première
+        <fa-icon icon="plus" class="me-1"></fa-icon> {{ 'ui.ajouterLaPremiere' | translate }}
       </a>
     </div>
   } @else {
@@ -37,14 +37,24 @@
         <thead class="table-dark">
           <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
             <th scope="col" class="ps-3" jhiSortBy="id">#</th>
-            <th scope="col" jhiSortBy="facture.id">Facture <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" jhiSortBy="designation">Désignation <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" jhiSortBy="prixUnitaire" class="text-end">P.U. (MRU) <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" jhiSortBy="quantite" class="text-center">Qté <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" jhiSortBy="montantHT" class="text-end">HT (MRU) <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" jhiSortBy="tauxTVA" class="text-center">TVA % <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" jhiSortBy="montantTTC" class="text-end">TTC (MRU) <fa-icon class="ms-1" icon="sort"></fa-icon></th>
-            <th scope="col" class="text-end pe-3">Actions</th>
+            <th scope="col" jhiSortBy="facture.id">{{ 'ui.facture' | translate }} <fa-icon class="ms-1" icon="sort"></fa-icon></th>
+            <th scope="col" jhiSortBy="designation">{{ 'ui.designation' | translate }} <fa-icon class="ms-1" icon="sort"></fa-icon></th>
+            <th scope="col" jhiSortBy="prixUnitaire" class="text-end">
+              {{ 'ui.pUMru' | translate }} <fa-icon class="ms-1" icon="sort"></fa-icon>
+            </th>
+            <th scope="col" jhiSortBy="quantite" class="text-center">
+              {{ 'ui.qte' | translate }} <fa-icon class="ms-1" icon="sort"></fa-icon>
+            </th>
+            <th scope="col" jhiSortBy="montantHT" class="text-end">
+              {{ 'ui.htMru' | translate }} <fa-icon class="ms-1" icon="sort"></fa-icon>
+            </th>
+            <th scope="col" jhiSortBy="tauxTVA" class="text-center">
+              {{ 'ui.tva' | translate }} <fa-icon class="ms-1" icon="sort"></fa-icon>
+            </th>
+            <th scope="col" jhiSortBy="montantTTC" class="text-end">
+              {{ 'ui.ttcMru' | translate }} <fa-icon class="ms-1" icon="sort"></fa-icon>
+            </th>
+            <th scope="col" class="text-end pe-3">{{ 'ui.actions' | translate }}</th>
           </tr>
         </thead>
         <tbody infinite-scroll (scrolled)="loadNextPage()" [infiniteScrollDisabled]="!hasMorePage()" [infiniteScrollDistance]="0">
@@ -95,7 +105,7 @@
                   <a
                     [routerLink]="['/detail-facture', detailFacture.id, 'view']"
                     class="btn btn-outline-secondary"
-                    title="Voir"
+                    [title]="'ui.voir' | translate"
                     data-cy="entityDetailsButton"
                   >
                     <fa-icon icon="eye"></fa-icon>
@@ -103,7 +113,7 @@
                   <a
                     [routerLink]="['/detail-facture', detailFacture.id, 'edit']"
                     class="btn btn-outline-primary"
-                    title="Éditer"
+                    [title]="'ui.editer' | translate"
                     data-cy="entityEditButton"
                   >
                     <fa-icon icon="pencil-alt"></fa-icon>
@@ -112,7 +122,7 @@
                     type="button"
                     (click)="delete(detailFacture)"
                     class="btn btn-outline-danger"
-                    title="Supprimer"
+                    [title]="'ui.supprimer' | translate"
                     data-cy="entityDeleteButton"
                   >
                     <fa-icon icon="times"></fa-icon>

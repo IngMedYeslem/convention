@@ -16,6 +16,7 @@ export default class LoginComponent implements OnInit, AfterViewInit {
   username = viewChild.required<ElementRef>('username');
 
   authenticationError = signal(false);
+  compteVerrouille = signal<string | null>(null);
   currentYear = new Date().getFullYear();
 
   loginForm = new FormGroup({
@@ -50,7 +51,11 @@ export default class LoginComponent implements OnInit, AfterViewInit {
           this.router.navigate(['']);
         }
       },
-      error: () => this.authenticationError.set(true),
+      error: err => {
+        this.authenticationError.set(true);
+        // identifiant verrouillé après plusieurs échecs : afficher la durée restante
+        this.compteVerrouille.set(err?.error?.message === 'error.auth.verrouille' ? (err.error.params?.minutes ?? '15') : null);
+      },
     });
   }
 }

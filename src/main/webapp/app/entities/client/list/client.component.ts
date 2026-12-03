@@ -1,3 +1,4 @@
+import { AccountService } from 'app/core/auth/account.service';
 import { Component, NgZone, OnInit, inject, signal } from '@angular/core';
 import { HttpHeaders } from '@angular/common/http';
 import { ActivatedRoute, Data, ParamMap, Router, RouterModule } from '@angular/router';
@@ -33,6 +34,7 @@ import { IClient } from '../client.model';
   ],
 })
 export class ClientComponent implements OnInit {
+  protected readonly compte = inject(AccountService);
   subscription: Subscription | null = null;
   clients = signal<IClient[]>([]);
   isLoading = false;

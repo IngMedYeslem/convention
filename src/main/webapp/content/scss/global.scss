@@ -11,13 +11,14 @@ h1,
 h2,
 h3,
 h4 {
-  font-weight: 300;
+  font-weight: 400;
 }
 
 /* Increase contrast of links to get 100% on Lighthouse Accessibility Audit. Override this color if you want to change the link color, or use a Bootswatch theme */
 a {
-  color: #533f03;
-  font-weight: bold;
+  color: var(--anrpts-primary);
+  font-weight: 600;
+  text-decoration: none;
 }
 
 /* override hover color for dropdown-item forced by bootstrap to all a:not([href]):not([tabindex]) elements in _reboot.scss */
@@ -31,7 +32,7 @@ a:not([href]):not([tabindex]):hover.dropdown-item {
 }
 
 a:hover {
-  color: #533f03;
+  color: var(--anrpts-primary-dark);
   /* make sure browsers use the pointer cursor for anchors, even with no href */
   cursor: pointer;
 }
@@ -55,13 +56,15 @@ Generic styles
 ========================================================================== */
 
 /* Error highlight on input fields */
-.ng-valid[required],
-.ng-valid.required {
-  border-left: 5px solid green;
+.form-control[required].ng-invalid,
+.form-select[required].ng-invalid,
+.ng-invalid.ng-touched:not(form):not(.ng-valid) {
+  border-inline-start: 8px solid var(--gov-required);
 }
 
-.ng-invalid:not(form) {
-  border-left: 5px solid red;
+.form-control[required].ng-valid,
+.form-select[required].ng-valid {
+  border-inline-start: 8px solid var(--gov-green);
 }
 
 /* other generic styles */
@@ -208,7 +211,7 @@ Shared entity list styles
   }
 
   tbody tr:hover {
-    background-color: #f0f4ff;
+    background-color: #eef5f0;
   }
 }
 
@@ -291,7 +294,7 @@ angular-cli removes postcss-rtl processed inline css, processed rules must be ad
 .navbar {
   ul.navbar-nav {
     .nav-item {
-      margin-left: 0.5em;
+      margin-inline-start: 0.5em;
     }
   }
 }
@@ -322,7 +325,7 @@ Form page — carte moderne (create/edit)
 }
 
 .form-card-header {
-  background: linear-gradient(135deg, #1a3a6c 0%, #0d6efd 100%);
+  background: var(--gov-green);
   padding: 1.5rem 2rem;
   display: flex;
   align-items: center;
@@ -425,6 +428,539 @@ Form page — carte moderne (create/edit)
   .table {
     font-size: 10px;
   }
+}
+
+/* ==========================================================================
+ANRPTS design tokens & base
+========================================================================== */
+:root {
+  /* Couleurs gouvernementales (charte RIM / ANRPTS) */
+  --gov-green: #2f693f;
+  --gov-green-dark: #24533a;
+  --gov-red: #b72b35;
+  --gov-required: #ea3323;
+  --gov-gold: #cda947;
+  --gov-muted: #6e757c;
+  --anrpts-primary: var(--gov-green);
+  --anrpts-primary-dark: var(--gov-green-dark);
+  --anrpts-primary-soft: #e7f1ea;
+  --anrpts-accent: var(--gov-gold);
+  --anrpts-nav: var(--gov-green);
+  --anrpts-bg: #ffffff;
+  --anrpts-surface: #ffffff;
+  --anrpts-surface-2: #f1f4f8;
+  --anrpts-border: #e2e7ee;
+  --anrpts-text: #1f2937;
+  --anrpts-muted: #6b7280;
+  --anrpts-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --anrpts-font-ar: 'Noto Kufi Arabic', 'Inter', Tahoma, 'Segoe UI', sans-serif;
+}
+
+/* Échelle globale : tout Bootstrap est en rem, réduire la racine (16px -> 14px)
+   rend l'interface plus compacte sur les écrans de bureau (1366x768, 1920x1080). */
+html {
+  font-size: 14px;
+}
+
+/* écrans 1024 / 1280 / 1366 px : un cran plus compact */
+@media (max-width: 1399.98px) {
+  html {
+    font-size: 13px;
+  }
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background: var(--anrpts-bg);
+  color: var(--anrpts-text);
+  font-family: var(--anrpts-font);
+  font-size: 0.95rem;
+}
+
+html[dir='rtl'] body,
+html[dir='rtl'] .tooltip,
+html[dir='rtl'] .popover,
+html[lang='ar-ly'] body {
+  font-family: var(--anrpts-font-ar);
+  line-height: 1.7;
+}
+
+h4,
+h5 {
+  font-weight: 700;
+  color: var(--anrpts-text);
+}
+
+.navbar .nav-link {
+  border-radius: 8px;
+  padding-inline: 0.65rem !important;
+}
+
+.navbar .nav-item.active > .nav-link,
+.navbar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.card,
+.panel {
+  background: var(--anrpts-surface);
+  border: 1px solid var(--anrpts-border);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.panel {
+  overflow: hidden;
+}
+
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--anrpts-primary);
+  --bs-btn-border-color: var(--anrpts-primary);
+  --bs-btn-hover-bg: var(--anrpts-primary-dark);
+  --bs-btn-hover-border-color: var(--anrpts-primary-dark);
+  --bs-btn-active-bg: var(--anrpts-primary-dark);
+  --bs-btn-disabled-bg: var(--anrpts-primary);
+  --bs-btn-disabled-border-color: var(--anrpts-primary);
+}
+
+.form-control,
+.form-select {
+  border-radius: 8px;
+  border-color: var(--anrpts-border);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--anrpts-primary);
+  box-shadow: 0 0 0 3px rgba(47, 105, 63, 0.18);
+}
+
+.table > thead.table-dark {
+  --bs-table-bg: var(--anrpts-nav);
+}
+
+.monitoring-page {
+  padding: 1.5rem 0.5rem;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+
+  .page-title {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .page-subtitle {
+    margin: 0.25rem 0 0;
+    color: var(--anrpts-muted);
+    font-size: 0.9rem;
+  }
+}
+
+.form-card-header {
+  background: linear-gradient(135deg, var(--anrpts-nav) 0%, var(--anrpts-primary) 100%) !important;
+}
+
+/* Numbers and codes stay left-to-right inside Arabic text */
+html[dir='rtl'] .text-nowrap[dir='ltr'],
+html[dir='rtl'] input[type='number'] {
+  unicode-bidi: plaintext;
+}
+
+/* ==========================================================================
+RTL (Arabic): mirror Bootstrap direction-dependent utilities
+========================================================================== */
+html[dir='rtl'] {
+  @each $key, $value in $spacers {
+    .ms-#{$key} {
+      margin-left: 0 !important;
+      margin-right: $value !important;
+    }
+    .me-#{$key} {
+      margin-right: 0 !important;
+      margin-left: $value !important;
+    }
+    .ps-#{$key} {
+      padding-left: 0 !important;
+      padding-right: $value !important;
+    }
+    .pe-#{$key} {
+      padding-right: 0 !important;
+      padding-left: $value !important;
+    }
+  }
+  @each $bp in map-keys($grid-breakpoints) {
+    $infix: if($bp == 'xs', '', '-#{$bp}');
+    @media (min-width: map-get($grid-breakpoints, $bp)) {
+      .ms#{$infix}-auto {
+        margin-left: 0 !important;
+        margin-right: auto !important;
+      }
+      .me#{$infix}-auto {
+        margin-right: 0 !important;
+        margin-left: auto !important;
+      }
+      .text#{$infix}-start {
+        text-align: right !important;
+      }
+      .text#{$infix}-end {
+        text-align: left !important;
+      }
+      .float#{$infix}-start {
+        float: right !important;
+      }
+      .float#{$infix}-end {
+        float: left !important;
+      }
+    }
+  }
+  .ms-auto {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+  }
+  .me-auto {
+    margin-right: 0 !important;
+    margin-left: auto !important;
+  }
+  .start-0 {
+    left: auto !important;
+    right: 0 !important;
+  }
+  .end-0 {
+    right: auto !important;
+    left: 0 !important;
+  }
+  .border-start {
+    border-left: 0 !important;
+    border-right: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color) !important;
+  }
+  .border-end {
+    border-right: 0 !important;
+    border-left: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color) !important;
+  }
+  .dropdown-menu {
+    text-align: right;
+  }
+  .dropdown-menu-end {
+    right: auto;
+    left: 0;
+  }
+  .dropdown-toggle::after {
+    margin-left: 0;
+    margin-right: 0.255em;
+  }
+  .form-select {
+    background-position: left 0.75rem center;
+    padding-right: 0.75rem;
+    padding-left: 2.25rem;
+  }
+  .form-check {
+    padding-left: 0;
+    padding-right: 1.5em;
+    .form-check-input {
+      float: right;
+      margin-left: 0;
+      margin-right: -1.5em;
+    }
+  }
+  .form-switch {
+    padding-right: 2.5em;
+    .form-check-input {
+      margin-right: -2.5em;
+    }
+  }
+  .input-group > :not(:first-child):not(.dropdown-menu) {
+    margin-left: 0;
+    margin-right: calc(var(--bs-border-width) * -1);
+    border-radius: var(--bs-border-radius) 0 0 var(--bs-border-radius);
+  }
+  .input-group > :not(:last-child):not(.dropdown-toggle):not(.dropdown-menu) {
+    border-radius: 0 var(--bs-border-radius) var(--bs-border-radius) 0;
+  }
+  .input-group > :only-child {
+    border-radius: var(--bs-border-radius);
+  }
+  .btn-close {
+    margin-left: 0;
+    margin-right: auto;
+  }
+  .alert-dismissible {
+    padding-right: 1rem;
+    padding-left: 3rem;
+    .btn-close {
+      right: auto;
+      left: 0;
+    }
+  }
+  .row-md.jh-entity-details > dt {
+    text-align: left;
+  }
+  .ribbon {
+    left: auto;
+    right: -3.5em;
+    transform: rotate(45deg);
+  }
+  .breadcrumb-item + .breadcrumb-item {
+    padding-left: 0;
+    padding-right: var(--bs-breadcrumb-item-padding-x);
+    &::before {
+      float: right;
+      padding-right: 0;
+      padding-left: var(--bs-breadcrumb-item-padding-x);
+    }
+  }
+  /* arrow icons point the reading direction */
+  fa-icon[icon='arrow-left'] svg {
+    transform: scaleX(-1);
+  }
+}
+
+/* ==========================================================================
+Charte gouvernementale : bandeau vert, liseré rouge en haut, filet or en bas
+========================================================================== */
+.navbar.gov-navbar {
+  background: var(--gov-green) !important;
+  border-top: 6px solid var(--gov-red);
+  border-bottom: 3px solid var(--gov-gold);
+  box-shadow: none;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+
+  .nav-link {
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 1.05rem;
+    white-space: nowrap;
+  }
+
+  /* Menu déplié dès 992 px (navbar-expand-lg), de plus en plus compact quand l'écran rétrécit */
+
+  /* < 1600 px : libellés plus petits, « Langue » / « Compte » en icône seule */
+  @media (max-width: 1599.98px) {
+    .nav-link {
+      font-size: 0.9rem;
+      padding-left: 0.35rem;
+      padding-right: 0.35rem;
+    }
+    .gov-brand .gov-emblem {
+      width: 50px;
+      height: 50px;
+    }
+    .gov-nav-label-xxl {
+      display: none;
+    }
+  }
+
+  /* 992–1399 px (écrans 1024 / 1280 / 1366) : marque réduite à une ligne, menu serré */
+  @media (min-width: 992px) and (max-width: 1399.98px) {
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+    .nav-link {
+      font-size: 0.85rem;
+      padding-left: 0.3rem;
+      padding-right: 0.3rem;
+    }
+    .gov-brand {
+      gap: 0.6rem;
+    }
+    .gov-brand .gov-emblem {
+      width: 40px;
+      height: 40px;
+    }
+    .gov-brand .gov-brand-text {
+      min-width: 0;
+    }
+    .gov-brand .gov-app {
+      font-size: 1.2rem;
+      white-space: nowrap;
+    }
+    .gov-brand .gov-line {
+      display: none !important;
+    }
+  }
+
+  /* 992–1199 px : icônes seules dans la barre (les sous-menus gardent leurs libellés) */
+  @media (min-width: 992px) and (max-width: 1199.98px) {
+    .navbar-nav > .nav-item > .nav-link > span > span {
+      display: none;
+    }
+    .nav-link {
+      font-size: 1rem;
+      padding-left: 0.55rem;
+      padding-right: 0.55rem;
+    }
+    .gov-brand .gov-version {
+      display: none;
+    }
+  }
+
+  /* menu replié (< 992 px) : libellés complets */
+  @media (max-width: 991.98px) {
+    .gov-nav-label-xxl {
+      display: inline;
+    }
+    .gov-brand .gov-brand-text {
+      min-width: 0;
+    }
+    .gov-brand .gov-line {
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+    .gov-brand .gov-line-agence {
+      display: none !important;
+    }
+  }
+
+  .nav-link:hover,
+  .nav-item.active > .nav-link {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .dropdown-menu {
+    border-top: 3px solid var(--gov-gold);
+  }
+}
+
+.gov-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  white-space: normal;
+  padding: 0;
+
+  .gov-emblem {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+  }
+
+  .gov-brand-text {
+    /* largeur fixe : le bloc ne se comprime pas quand le menu est long (libellés français) */
+    flex: 0 1 auto;
+    min-width: 265px;
+    max-width: 330px;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+    color: #fff;
+  }
+
+  .gov-app {
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+
+  .gov-version {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  .gov-line {
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.92);
+  }
+}
+
+/* Le conteneur de page n'a pas de cadre (comme la charte de référence) */
+.card.jh-card {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+html[dir='rtl'] .gov-login-rep,
+html[dir='rtl'] .gov-brand .gov-line {
+  letter-spacing: 0;
+}
+
+/* Carte à liseré vert supérieur (formulaires, panneaux) */
+.gov-card,
+.form-card-wrapper {
+  background: #fff;
+  border: 1px solid #dfe3e6;
+  border-top: 5px solid var(--gov-green);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.panel,
+.card {
+  border-radius: 6px;
+}
+
+.btn {
+  border-radius: 4px;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--gov-green);
+  --bs-btn-border-color: var(--gov-green);
+  --bs-btn-hover-bg: var(--gov-green);
+  --bs-btn-hover-border-color: var(--gov-green);
+  --bs-btn-active-bg: var(--gov-green-dark);
+  --bs-btn-active-border-color: var(--gov-green-dark);
+}
+
+.form-card-header {
+  background: var(--gov-green) !important;
+  border-bottom: 3px solid var(--gov-gold);
+}
+
+.form-page {
+  background: #fff;
+}
+
+.text-primary {
+  color: var(--gov-green) !important;
+}
+
+.bg-primary {
+  background-color: var(--gov-green) !important;
+}
+
+.table > thead.table-dark {
+  --bs-table-bg: var(--gov-green);
+  --bs-table-border-color: #3b7a4d;
+}
+
+.page-header .page-title,
+h4.fw-bold {
+  color: #212529;
+}
+
+.progress-bar {
+  background-color: var(--gov-green);
+}
+
+.nav-pills .nav-link.active,
+.page-item.active .page-link {
+  background-color: var(--gov-green);
+  border-color: var(--gov-green);
+}
+
+.page-link {
+  color: var(--gov-green);
+}
+
+.form-check-input:checked {
+  background-color: var(--gov-green);
+  border-color: var(--gov-green);
 }
 
 /* jhipster-needle-scss-add-main JHipster will add new css style */

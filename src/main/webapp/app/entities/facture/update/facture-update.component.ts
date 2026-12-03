@@ -18,6 +18,8 @@ import { IDetailFacture, NewDetailFacture } from 'app/entities/detail-facture/de
 import { DetailFactureService } from 'app/entities/detail-facture/service/detail-facture.service';
 import { TypeFacture } from 'app/entities/enumerations/type-facture.model';
 import { StatutFacture } from 'app/entities/enumerations/statut-facture.model';
+import { MotifFactureManuelle } from 'app/entities/enumerations/motif-facture-manuelle.model';
+import { Validators } from '@angular/forms';
 import { FactureService } from '../service/facture.service';
 import { IFacture } from '../facture.model';
 import { FactureFormGroup, FactureFormService } from './facture-form.service';
@@ -45,6 +47,7 @@ export class FactureUpdateComponent implements OnInit {
   facture: IFacture | null = null;
   typeFactureValues = Object.keys(TypeFacture);
   statutFactureValues = Object.keys(StatutFacture);
+  motifValues = Object.keys(MotifFactureManuelle);
 
   clientsSharedCollection: IClient[] = [];
   conventionsSharedCollection: IConvention[] = [];
@@ -67,9 +70,73 @@ export class FactureUpdateComponent implements OnInit {
 
   compareConvention = (o1: IConvention | null, o2: IConvention | null): boolean => this.conventionService.compareConvention(o1, o2);
 
+  /** Facture émise, payée ou annulée : montants, dates, partenaire et lignes sont figés (règle comptable). */
+  get estEmise(): boolean {
+    return !!this.facture?.id && this.facture.statut !== 'BROUILLON';
+  }
+
+  /** Statuts proposés : brouillon ou émission pour un brouillon ; statut actuel ou annulation pour une facture émise. */
+  get statutOptions(): string[] {
+    if (!this.estEmise) {
+      return ['BROUILLON', 'EMISE'];
+    }
+    return this.facture?.statut === 'ANNULEE' ? ['ANNULEE'] : [this.facture!.statut!, 'ANNULEE'];
+  }
+
+  get annulationDemandee(): boolean {
+    return this.editForm.get('statut')?.value === 'ANNULEE' && this.facture?.statut !== 'ANNULEE';
+  }
+
+  /** Facture produite par « Générer » (sans motif) : ses montants viennent des règles de la convention. */
+  get estGeneree(): boolean {
+    return !!this.facture?.id && !this.facture.motifManuel;
+  }
+
+  get motifSelectionne(): string | null {
+    return this.editForm.get('motifManuel')?.value ?? null;
+  }
+
+  /** Le motif « avoir » impose le type « avoir », et inversement. */
+  onMotifChange(): void {
+    const type = this.editForm.get('typeFacture')?.value;
+    if (this.motifSelectionne === 'AVOIR') {
+      this.editForm.patchValue({ typeFacture: 'AVOIR' });
+    } else if (type === 'AVOIR') {
+      this.editForm.patchValue({ typeFacture: 'NORMALE' });
+    }
+  }
+
   ngOnInit(): void {
     this.activatedRoute.data.subscribe(({ facture }) => {
       this.facture = facture;
+      if (!facture?.id) {
+        this.editForm.patchValue({ statut: 'BROUILLON', montantTotal: 0, montantTTC: 0 });
+      }
+      this.editForm.get('montantTotal')?.disable();
+      this.editForm.get('montantTTC')?.disable();
+      if (facture?.id && facture.statut !== 'BROUILLON') {
+        for (const champ of [
+          'numFacture',
+          'typeFacture',
+          'dateFacture',
+          'montantTotal',
+          'montantTTC',
+          'tva',
+          'client',
+          'convention',
+          'ancienneRef',
+          'motifManuel',
+        ]) {
+          this.editForm.get(champ)?.disable();
+        }
+      }
+      if (!facture?.id || facture.motifManuel) {
+        // facture manuelle : motif et explication obligatoires
+        this.editForm.get('motifManuel')?.addValidators(Validators.required);
+        this.editForm.get('observations')?.addValidators(Validators.required);
+        this.editForm.get('motifManuel')?.updateValueAndValidity();
+        this.editForm.get('observations')?.updateValueAndValidity();
+      }
       if (facture) {
         this.updateForm(facture);
         if (facture.id) {
@@ -99,7 +166,7 @@ export class FactureUpdateComponent implements OnInit {
       prixUnitaire: 0,
       quantite: 1,
       montantHT: 0,
-      tauxTVA: 0,
+      tauxTVA: 16,
       montantTVA: 0,
       montantTTC: 0,
       observations: '',
@@ -113,12 +180,21 @@ export class FactureUpdateComponent implements OnInit {
     } else {
       this.lignes.splice(index, 1);
     }
+    this.majTotaux();
   }
 
   calcLigne(ligne: LigneFacture): void {
     ligne.montantHT = Math.round(ligne.prixUnitaire * ligne.quantite * 100) / 100;
     ligne.montantTVA = Math.round(((ligne.montantHT * ligne.tauxTVA) / 100) * 100) / 100;
     ligne.montantTTC = Math.round((ligne.montantHT + ligne.montantTVA) * 100) / 100;
+    this.majTotaux();
+  }
+
+  /** Les totaux de la facture sont toujours la somme des lignes (non saisissables). */
+  majTotaux(): void {
+    if (!this.estEmise) {
+      this.editForm.patchValue({ montantTotal: this.totalHT, montantTTC: this.totalTTC });
+    }
   }
 
   get lignesActives(): LigneFacture[] {
@@ -154,13 +230,31 @@ export class FactureUpdateComponent implements OnInit {
 
   save(): void {
     this.isSaving = true;
+    if (this.annulationDemandee && !this.editForm.get('motifAnnulation')?.value?.trim()) {
+      this.isSaving = false;
+      this.editForm.get('motifAnnulation')?.markAsTouched();
+      return;
+    }
     const facture = this.factureFormService.getFacture(this.editForm);
-    const save$ = facture.id !== null ? this.factureService.update(facture) : this.factureService.create(facture);
+    const statutVoulu = facture.statut;
+    if (this.estEmise) {
+      // facture émise : seuls l'annulation (avec motif), l'échéance et les observations sont transmis
+      this.factureService
+        .update(facture as IFacture)
+        .pipe(finalize(() => this.onSaveFinalize()))
+        .subscribe({ next: () => this.onSaveSuccess(), error: () => this.onSaveError() });
+      return;
+    }
+    // brouillon : enregistrer d'abord en brouillon, puis les lignes, puis émettre (le serveur recalcule les totaux)
+    const brouillon = { ...facture, statut: 'BROUILLON' as const, montantTotal: this.totalHT, montantTTC: this.totalTTC };
+    const save$ = brouillon.id !== null ? this.factureService.update(brouillon as IFacture) : this.factureService.create(brouillon);
+    let enregistree: IFacture | null = null;
 
     save$
       .pipe(
         switchMap((res: HttpResponse<IFacture>) => {
           const savedFacture = res.body!;
+          enregistree = savedFacture;
           const ops: Observable<any>[] = [];
           for (const ligne of this.lignes) {
             if (ligne._deleted && ligne.id) {
@@ -197,6 +291,11 @@ export class FactureUpdateComponent implements OnInit {
           }
           return ops.length > 0 ? forkJoin(ops) : of([]);
         }),
+        switchMap(() =>
+          statutVoulu && statutVoulu !== 'BROUILLON' && enregistree
+            ? this.factureService.update({ ...enregistree, statut: statutVoulu })
+            : of(null),
+        ),
         finalize(() => this.onSaveFinalize()),
       )
       .subscribe({

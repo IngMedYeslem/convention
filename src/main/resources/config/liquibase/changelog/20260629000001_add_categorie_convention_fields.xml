@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="20260629000001-1" author="convention">
+        <addColumn tableName="convention">
+            <!-- Catégorie de convention -->
+            <column name="categorie_convention" type="varchar(50)">
+                <constraints nullable="true"/>
+            </column>
+
+            <!-- Montant initial (commun) divisé en 2 parties égales -->
+            <column name="montant_initial" type="decimal(21,2)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="montant_a_signature" type="decimal(21,2)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="montant_a_livraison" type="decimal(21,2)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="date_livraison_service" type="date">
+                <constraints nullable="true"/>
+            </column>
+
+            <!-- Champs Opérateur Télécom -->
+            <column name="prix_unitaire_base" type="decimal(21,2)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="seuil_unites" type="integer">
+                <constraints nullable="true"/>
+            </column>
+            <column name="prix_unitaire_reduit" type="decimal(21,2)">
+                <constraints nullable="true"/>
+            </column>
+
+            <!-- Champ Banque -->
+            <column name="montant_mensuel_banque" type="decimal(21,2)">
+                <constraints nullable="true"/>
+            </column>
+
+            <!-- Champs Ministère -->
+            <column name="sous_type_ministere" type="varchar(50)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="montant_annuel_fixe" type="decimal(21,2)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="nombre_unites_annuel" type="integer">
+                <constraints nullable="true"/>
+            </column>
+            <column name="prix_unitaire_ministere" type="decimal(21,2)">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+</databaseChangeLog>

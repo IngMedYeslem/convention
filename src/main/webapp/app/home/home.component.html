@@ -6,18 +6,18 @@
         <fa-icon icon="file-contract" class="fa-lg text-white"></fa-icon>
       </div>
       <div class="text-white">
-        <div class="fw-bold">Gestion des Conventions</div>
-        <div class="header-subtitle">ANRPTS — Agence Nationale du Registre de la Population et des Titres Sécurisés</div>
+        <div class="fw-bold">{{ 'ui.gestionDesConventions' | translate }}</div>
+        <div class="header-subtitle">{{ 'ui.anrptsAgenceNationaleDuRegistreDeLa' | translate }}</div>
       </div>
     </div>
     <div>
       @if (account() !== null && $any(account())?.niveauHierarchique !== 'SERVICE') {
         <a routerLink="/dashboard" class="btn btn-outline-light btn-sm fw-semibold">
-          <fa-icon icon="tachometer-alt" class="me-1"></fa-icon> Tableau de bord
+          <fa-icon icon="tachometer-alt" class="me-1"></fa-icon> {{ 'ui.tableauDeBord' | translate }}
         </a>
       } @else if (account() === null) {
         <span (click)="login()" class="btn btn-outline-light btn-sm fw-semibold login-btn">
-          <fa-icon icon="sign-in-alt" class="me-1"></fa-icon> Se connecter
+          <fa-icon icon="sign-in-alt" class="me-1"></fa-icon> {{ 'ui.seConnecter' | translate }}
         </span>
       }
     </div>
@@ -31,33 +31,33 @@
         <div class="col-lg-6 text-white">
           <div class="hero-badge mb-4">
             <fa-icon icon="shield-alt" class="me-2"></fa-icon>
-            Plateforme officielle sécurisée
+            {{ 'ui.plateformeOfficielleSecurisee' | translate }}
           </div>
           <h1 class="hero-title mb-4">
-            Système de Gestion<br />
-            <span class="hero-accent">des Conventions</span>
+            {{ 'ui.systemeDeGestion' | translate }}<br />
+            <span class="hero-accent">{{ 'ui.desConventions' | translate }}</span>
           </h1>
           <p class="hero-desc mb-5">
-            Gérez, suivez et archivez vos conventions et accords institutionnels depuis une plateforme centralisée, moderne et sécurisée.
+            {{ 'ui.gerezSuivezEtArchivezVosConventionsEt' | translate }}
           </p>
 
           @if (account() !== null) {
             <div class="d-flex gap-3 flex-wrap">
               @if ($any(account())?.niveauHierarchique !== 'SERVICE') {
                 <a routerLink="/dashboard" class="btn btn-white btn-hero">
-                  <fa-icon icon="tachometer-alt" class="me-2"></fa-icon> Tableau de bord
+                  <fa-icon icon="tachometer-alt" class="me-2"></fa-icon> {{ 'ui.tableauDeBord' | translate }}
                 </a>
               }
               <a routerLink="/convention" class="btn btn-outline-light btn-hero">
-                <fa-icon icon="list" class="me-2"></fa-icon> Conventions
+                <fa-icon icon="list" class="me-2"></fa-icon> {{ 'ui.conventions' | translate }}
               </a>
             </div>
           } @else {
             <div class="d-flex gap-3 flex-wrap align-items-center">
               <button type="button" class="btn btn-white btn-hero" (click)="login()">
-                <fa-icon icon="sign-in-alt" class="me-2"></fa-icon> Accéder à la plateforme
+                <fa-icon icon="sign-in-alt" class="me-2"></fa-icon> {{ 'ui.accederALaPlateforme' | translate }}
               </button>
-              <span class="text-white-50 small">Connexion requise</span>
+              <span class="text-white-50 small">{{ 'ui.connexionRequise' | translate }}</span>
             </div>
           }
         </div>
@@ -70,8 +70,8 @@
                 <div class="feature-icon text-primary mb-3">
                   <fa-icon icon="file-contract" class="fa-2x"></fa-icon>
                 </div>
-                <h6 class="fw-bold mb-1">Conventions</h6>
-                <p class="text-muted small mb-0">Création, suivi et archivage complet du cycle de vie</p>
+                <h6 class="fw-bold mb-1">{{ 'ui.conventions' | translate }}</h6>
+                <p class="text-muted small mb-0">{{ 'ui.creationSuiviEtArchivageCompletDuCycle' | translate }}</p>
               </div>
             </div>
             <div class="col-6">
@@ -79,8 +79,8 @@
                 <div class="feature-icon text-success mb-3">
                   <fa-icon icon="check-circle" class="fa-2x"></fa-icon>
                 </div>
-                <h6 class="fw-bold mb-1">Approbation</h6>
-                <p class="text-muted small mb-0">Circuit de validation multi-niveaux intégré</p>
+                <h6 class="fw-bold mb-1">{{ 'ui.approbation' | translate }}</h6>
+                <p class="text-muted small mb-0">{{ 'ui.circuitDeValidationMultiNiveauxIntegre' | translate }}</p>
               </div>
             </div>
             <div class="col-6">
@@ -88,8 +88,8 @@
                 <div class="feature-icon text-warning mb-3">
                   <fa-icon icon="chart-bar" class="fa-2x"></fa-icon>
                 </div>
-                <h6 class="fw-bold mb-1">Statistiques</h6>
-                <p class="text-muted small mb-0">Tableaux de bord et rapports analytiques</p>
+                <h6 class="fw-bold mb-1">{{ 'ui.statistiques' | translate }}</h6>
+                <p class="text-muted small mb-0">{{ 'ui.tableauxDeBordEtRapportsAnalytiques' | translate }}</p>
               </div>
             </div>
             <div class="col-6">
@@ -97,8 +97,8 @@
                 <div class="feature-icon text-info mb-3">
                   <fa-icon icon="file-pdf" class="fa-2x"></fa-icon>
                 </div>
-                <h6 class="fw-bold mb-1">Documents</h6>
-                <p class="text-muted small mb-0">Génération PDF et gestion documentaire</p>
+                <h6 class="fw-bold mb-1">{{ 'ui.documents' | translate }}</h6>
+                <p class="text-muted small mb-0">{{ 'ui.generationPdfEtGestionDocumentaire' | translate }}</p>
               </div>
             </div>
           </div>
@@ -114,25 +114,25 @@
         <div class="col-6 col-md-3">
           <div class="stat-item">
             <fa-icon icon="users" class="stat-icon mb-2"></fa-icon>
-            <div class="stat-label">Partenaires</div>
+            <div class="stat-label">{{ 'ui.partenaires' | translate }}</div>
           </div>
         </div>
         <div class="col-6 col-md-3">
           <div class="stat-item">
             <fa-icon icon="file-alt" class="stat-icon mb-2"></fa-icon>
-            <div class="stat-label">Conventions</div>
+            <div class="stat-label">{{ 'ui.conventions' | translate }}</div>
           </div>
         </div>
         <div class="col-6 col-md-3">
           <div class="stat-item">
             <fa-icon icon="money-bill-wave" class="stat-icon mb-2"></fa-icon>
-            <div class="stat-label">Suivi budgétaire MRU</div>
+            <div class="stat-label">{{ 'ui.suiviBudgetaireMru' | translate }}</div>
           </div>
         </div>
         <div class="col-6 col-md-3">
           <div class="stat-item">
             <fa-icon icon="lock" class="stat-icon mb-2"></fa-icon>
-            <div class="stat-label">Accès sécurisé</div>
+            <div class="stat-label">{{ 'ui.accesSecurise' | translate }}</div>
           </div>
         </div>
       </div>

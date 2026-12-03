@@ -13,12 +13,9 @@ import com.itextpdf.text.pdf.PdfPCell;
 import com.itextpdf.text.pdf.PdfPTable;
 import com.itextpdf.text.pdf.PdfWriter;
 import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.time.format.DateTimeFormatter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -140,7 +137,7 @@ public class PdfService {
     private void savePdfToFile(Long conventionId, byte[] pdfBytes) {
         try {
             // Créer le répertoire s'il n'existe pas
-            Path storageDir = Paths.get(pdfStorageConfig.getStoragePath());
+            Path storageDir = Path.of(pdfStorageConfig.getStoragePath());
             Files.createDirectories(storageDir);
 
             // Nom du fichier
@@ -148,7 +145,7 @@ public class PdfService {
             Path filePath = storageDir.resolve(fileName);
 
             // Sauvegarder le fichier
-            try (FileOutputStream fos = new FileOutputStream(filePath.toFile())) {
+            try (java.io.OutputStream fos = Files.newOutputStream(filePath)) {
                 fos.write(pdfBytes);
             }
 

@@ -1,0 +1,35 @@
+{
+  "conventionApp": {
+    "MotifFactureManuelle": {
+      "null": "",
+      "FACTURE_ANTERIEURE": "Facture antérieure à l'application",
+      "PRESTATION_HORS_TARIF": "Prestation ponctuelle hors redevance",
+      "AVOIR": "Avoir (remboursement / correction)",
+      "AUTRE": "Autre"
+    },
+    "factureManuelle": {
+      "titre": "Pourquoi cette facture est-elle saisie à la main ?",
+      "motif": "Motif",
+      "explication": "Explication",
+      "explicationAide": "Ex. : facture papier N° … émise le … ; prestation demandée par courrier du …",
+      "avertissement": "Saisie manuelle réservée aux exceptions. Pour les redevances et les deux moitiés du montant initial, utilisez « Générer » depuis le contrôle de facturation : le montant y est calculé automatiquement.",
+      "generee": "Facture générée : son montant vient des règles de la convention. Pour la corriger, annulez-la (statut « Annulée ») puis générez-la à nouveau depuis le contrôle de facturation.",
+      "generee2": "Générée",
+      "saisieManuelle": "Saisie manuelle",
+      "origine": "Origine",
+      "nouvelle": "Facture manuelle",
+      "editer": "Modifier la facture",
+      "genererDepuisControle": "Générer depuis le contrôle",
+      "aide": {
+        "FACTURE_ANTERIEURE": "Facture déjà émise sur papier ou dans l'ancien système : saisissez sa référence d'origine. Refusée si la période est déjà facturée.",
+        "PRESTATION_HORS_TARIF": "Service ponctuel avec un prix convenu, en plus de la redevance. Ne compte pas dans le contrôle de facturation.",
+        "AVOIR": "Montant rendu ou corrigé en faveur du partenaire. Le type de facture devient « Avoir ».",
+        "AUTRE": "Cas exceptionnel : expliquez-le précisément. Refusée si la période est déjà facturée."
+      },
+      "emettre": "Émettre la facture",
+      "motifAnnulation": "Motif d'annulation",
+      "motifAnnulationAide": "Ex. : montant erroné, facture en double, prestation non réalisée…",
+      "emiseFigee": "Facture émise : montants, date, partenaire, convention et lignes sont figés. Pour corriger, annulez-la (motif obligatoire, aucun paiement enregistré) puis émettez-en une nouvelle."
+    }
+  }
+}

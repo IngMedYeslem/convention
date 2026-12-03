@@ -1,3 +1,4 @@
+import { TranslateModule } from '@ngx-translate/core';
 import { AfterViewInit, Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule, CurrencyPipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
@@ -15,7 +16,7 @@ interface MonthlyEntry {
   selector: 'jhi-statistiques',
   templateUrl: './statistiques.component.html',
   styleUrls: ['./statistiques.component.scss'],
-  imports: [CommonModule, CurrencyPipe, RouterModule],
+  imports: [CommonModule, CurrencyPipe, RouterModule, TranslateModule],
 })
 export class StatistiquesComponent implements OnInit, AfterViewInit, OnDestroy {
   statistics: any = {};

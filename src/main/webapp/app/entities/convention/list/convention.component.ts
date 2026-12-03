@@ -1,3 +1,5 @@
+import { translateServerError } from 'app/core/util/server-error';
+import { TranslateService } from '@ngx-translate/core';
 import { Component, NgZone, OnInit, inject, signal } from '@angular/core';
 import { HttpHeaders } from '@angular/common/http';
 import { ActivatedRoute, Data, ParamMap, Router, RouterModule } from '@angular/router';
@@ -16,6 +18,7 @@ import { IConvention } from '../convention.model';
 
 import { ConventionService, EntityArrayResponseType } from '../service/convention.service';
 import { ConventionDeleteDialogComponent } from '../delete/convention-delete-dialog.component';
+import { SuspensionChoix, SuspensionDialogComponent } from '../suspension/suspension-dialog.component';
 import { HttpClient } from '@angular/common/http';
 import { AccountService } from 'app/core/auth/account.service';
 
@@ -51,6 +54,7 @@ export class ConventionComponent implements OnInit {
   protected readonly activatedRoute = inject(ActivatedRoute);
   protected readonly sortService = inject(SortService);
   protected modalService = inject(NgbModal);
+  private readonly translateSvc = inject(TranslateService);
   protected ngZone = inject(NgZone);
   protected http = inject(HttpClient);
   readonly account = inject(AccountService).trackCurrentAccount();
@@ -179,17 +183,26 @@ export class ConventionComponent implements OnInit {
   }
 
   rejeter(id: number): void {
-    const commentaire = prompt('Motif du rejet (optionnel) :') ?? '';
+    const commentaire = prompt(this.translateSvc.instant('messages.motifRejet') as string) ?? '';
     this.http
       .put(`/api/convention-workflow/${id}/rejeter?commentaire=${encodeURIComponent(commentaire)}`, {})
       .subscribe({ next: () => this.load() });
   }
 
-  suspendConvention(id: number): void {
-    this.http.put(`/api/convention-workflow/${id}/suspend`, {}).subscribe({ next: () => this.load() });
+  /** Ouvre la fenêtre de suspension (cause + motif obligatoires), puis suspend la convention. */
+  suspendConvention(id: number, numConvention?: number | null): void {
+    const modalRef = this.modalService.open(SuspensionDialogComponent, { backdrop: 'static' });
+    (modalRef.componentInstance as SuspensionDialogComponent).numConvention = numConvention;
+    modalRef.result.then(
+      (choix: SuspensionChoix) => this.http.put(`/api/convention-workflow/${id}/suspend`, choix).subscribe({ next: () => this.load() }),
+      () => undefined,
+    );
   }
 
   reactivateConvention(id: number): void {
+    if (!confirm(this.translateSvc.instant('suspension.confirmReactivation') as string)) {
+      return;
+    }
     this.http.put(`/api/convention-workflow/${id}/reactivate`, {}).subscribe({ next: () => this.load() });
   }
 
@@ -216,7 +229,7 @@ export class ConventionComponent implements OnInit {
       },
       error: error => {
         console.error('Erreur génération facture:', error);
-        alert('Erreur lors de la génération de la facture');
+        alert(translateServerError(this.translateSvc, error, 'monitoring.erreurGeneration'));
       },
     });
   }
@@ -235,7 +248,7 @@ export class ConventionComponent implements OnInit {
         },
         error: error => {
           console.error('Erreur téléchargement PDF:', error);
-          alert('Erreur lors du téléchargement du PDF');
+          alert(translateServerError(this.translateSvc, error, 'messages.erreurPdf'));
         },
       });
   }

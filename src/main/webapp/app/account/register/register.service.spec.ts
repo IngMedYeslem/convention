@@ -29,10 +29,11 @@ describe('RegisterService Service', () => {
     it('should call register endpoint with correct values', () => {
       // GIVEN
       const login = 'abc';
-      const email = 'test@test.com';
+      const firstName = 'Test';
+      const lastName = 'User';
       const password = 'pass';
       const langKey = 'FR';
-      const registration = new Registration(login, email, password, langKey);
+      const registration = new Registration(login, firstName, lastName, password, langKey);
 
       // WHEN
       service.save(registration).subscribe();
@@ -43,7 +44,7 @@ describe('RegisterService Service', () => {
       });
 
       // THEN
-      expect(testRequest.request.body).toEqual({ email, langKey, login, password });
+      expect(testRequest.request.body).toEqual({ login, firstName, lastName, password, langKey });
     });
   });
 });

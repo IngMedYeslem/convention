@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- The application no longer uses email for accounts (registration, password reset and
+         account management all work without it); drop the column entirely. -->
+    <changeSet id="20260629000005-1" author="convention">
+        <dropUniqueConstraint tableName="jhi_user" constraintName="ux_user_email"/>
+        <dropColumn tableName="jhi_user" columnName="email"/>
+    </changeSet>
+
+</databaseChangeLog>

@@ -7,7 +7,6 @@ import com.convention.service.mapper.ConventionDocumentMapper;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.time.Instant;
 import java.util.List;
@@ -44,7 +43,7 @@ public class ConventionDocumentService {
         String observations,
         String deposePar
     ) throws IOException {
-        Path uploadPath = Paths.get(uploadDir).resolve("convention-" + conventionId);
+        Path uploadPath = Path.of(uploadDir).resolve("convention-" + conventionId);
         Files.createDirectories(uploadPath);
 
         String originalFilename = file.getOriginalFilename();
@@ -85,7 +84,7 @@ public class ConventionDocumentService {
 
     @Transactional(readOnly = true)
     public Optional<Path> getFilePath(Long id) {
-        return documentRepository.findById(id).map(doc -> Paths.get(doc.getCheminFichier()));
+        return documentRepository.findById(id).map(doc -> Path.of(doc.getCheminFichier()));
     }
 
     public void delete(Long id) {
@@ -93,7 +92,7 @@ public class ConventionDocumentService {
             .findById(id)
             .ifPresent(doc -> {
                 try {
-                    Files.deleteIfExists(Paths.get(doc.getCheminFichier()));
+                    Files.deleteIfExists(Path.of(doc.getCheminFichier()));
                 } catch (IOException e) {
                     LOG.warn("Impossible de supprimer le fichier: {}", doc.getCheminFichier());
                 }

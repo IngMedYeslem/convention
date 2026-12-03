@@ -1,0 +1,31 @@
+{
+  "globale": {
+    "titre": "Factures globales (regroupement de factures)",
+    "aide": "Une facture globale regroupe plusieurs factures de la même convention (ex. 3 ou 12 mois) en un seul document envoyé au partenaire. Les factures d'origine restent inchangées.",
+    "nouvelle": "Nouvelle facture globale",
+    "creer": "Créer la facture globale",
+    "date": "Date de la facture globale",
+    "observations": "Observations",
+    "observationsPlaceholder": "ex. Factures du 1er trimestre 2026",
+    "selection": "{{ n }} facture(s) sélectionnée(s)",
+    "aucune": "Aucune facture globale pour cette convention.",
+    "reference": "N° facture globale",
+    "facturesRegroupees": "Factures regroupées",
+    "reste": "Reste dû (MRU)",
+    "imprimer": "Imprimer la facture globale",
+    "regler": "Régler la facture globale",
+    "reglerTitre": "Règlement de la facture globale",
+    "reglerAide": "Un paiement est enregistré sur chaque facture regroupée pour son reste dû ; s'il y en a plusieurs, le numéro de paiement reçoit le suffixe -1, -2…",
+    "numPaiement": "N° de paiement",
+    "datePaiement": "Date de paiement",
+    "modePaiement": "Mode de paiement",
+    "referenceVirement": "Référence / n° de virement",
+    "annuler": "Annuler la facture globale",
+    "motifInvite": "Motif d'annulation de la facture globale (les factures d'origine ne sont pas annulées) :",
+    "statut": {
+      "EMISE": "Émise",
+      "PAYEE": "Payée",
+      "ANNULEE": "Annulée"
+    }
+  }
+}

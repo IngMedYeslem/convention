@@ -1,0 +1,31 @@
+{
+  "conventionApp": {
+    "client": {
+      "home": {
+        "title": "الزبائن",
+        "refreshListLabel": "تحديث القائمة",
+        "createLabel": "إنشاء زبون جديد",
+        "createOrEditLabel": "إنشاء أو تعديل زبون",
+        "notFound": "لا يوجد أي زبون"
+      },
+      "created": "تم إنشاء زبون جديد بالمعرف {{ param }}",
+      "updated": "تم تحديث زبون ذي المعرف {{ param }}",
+      "deleted": "تم حذف زبون ذي المعرف {{ param }}",
+      "delete": {
+        "question": "هل أنت متأكد من حذف زبون {{ id }}؟"
+      },
+      "detail": {
+        "title": "زبون"
+      },
+      "id": "المعرف",
+      "numClient": "رقم الزبون",
+      "nomClient": "اسم الزبون",
+      "adresseClient": "العنوان",
+      "emailClient": "البريد الإلكتروني",
+      "whatsClient": "واتساب",
+      "obsClient": "ملاحظات",
+      "dateCreation": "تاريخ الإنشاء",
+      "actif": "نشط"
+    }
+  }
+}

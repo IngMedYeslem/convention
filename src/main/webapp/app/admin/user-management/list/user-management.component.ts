@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { HttpHeaders, HttpResponse } from '@angular/common/http';
@@ -34,6 +35,8 @@ export default class UserManagementComponent implements OnInit {
   private readonly sortService = inject(SortService);
   private readonly modalService = inject(NgbModal);
 
+  private readonly translateSvc = inject(TranslateService);
+
   ngOnInit(): void {
     this.handleNavigation();
   }
@@ -44,6 +47,15 @@ export default class UserManagementComponent implements OnInit {
 
   trackIdentity(item: User): number {
     return item.id!;
+  }
+
+  resetPassword(user: User): void {
+    if (!confirm(this.translateSvc.instant('messages.confirmReset', { login: user.login }) as string)) {
+      return;
+    }
+    this.userService.resetPassword(user.login!).subscribe(res => {
+      alert(this.translateSvc.instant('messages.resetFait', { login: user.login, pwd: res.newPassword }) as string);
+    });
   }
 
   deleteUser(user: User): void {

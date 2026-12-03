@@ -1,5 +1,8 @@
 package com.convention.web.rest;
 
+import com.convention.domain.ConventionEntity;
+import com.convention.domain.ConventionEntity_;
+import com.convention.domain.UniteOrganisationnelleEntity_;
 import com.convention.domain.enumeration.NiveauHierarchique;
 import com.convention.repository.ConventionRepository;
 import com.convention.repository.UserRepository;
@@ -8,7 +11,6 @@ import com.convention.service.ConventionQueryService;
 import com.convention.service.ConventionService;
 import com.convention.service.criteria.ConventionCriteria;
 import com.convention.service.dto.ConventionDTO;
-import com.convention.service.mapper.ConventionMapper;
 import com.convention.web.rest.errors.BadRequestAlertException;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
@@ -21,8 +23,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -53,20 +55,16 @@ public class ConventionResource {
 
     private final UserRepository userRepository;
 
-    private final ConventionMapper conventionMapper;
-
     public ConventionResource(
         ConventionService conventionService,
         ConventionRepository conventionRepository,
         ConventionQueryService conventionQueryService,
-        UserRepository userRepository,
-        ConventionMapper conventionMapper
+        UserRepository userRepository
     ) {
         this.conventionService = conventionService;
         this.conventionRepository = conventionRepository;
         this.conventionQueryService = conventionQueryService;
         this.userRepository = userRepository;
-        this.conventionMapper = conventionMapper;
     }
 
     /**
@@ -171,29 +169,8 @@ public class ConventionResource {
     ) {
         LOG.debug("REST request to get Conventions by criteria: {}", criteria);
 
-        // Apply data-scoping based on the current user's hierarchical level
-        Page<ConventionDTO> page = SecurityUtils.getCurrentUserLogin()
-            .flatMap(userRepository::findOneByLogin)
-            .filter(u -> u.getUniteOrg() != null)
-            .map(u -> {
-                NiveauHierarchique niveau = u.getUniteOrg().getNiveau();
-                if (niveau == NiveauHierarchique.SERVICE) {
-                    // SERVICE: only sees conventions it created
-                    return conventionRepository.findByCreatedByUniteId(u.getUniteOrg().getId(), pageable).map(conventionMapper::toDto);
-                } else if (niveau == NiveauHierarchique.DEPARTEMENT) {
-                    // DEPARTEMENT: sees conventions created by its subordinate SERVICE units
-                    return conventionRepository
-                        .findByCreatedByUniteParentId(u.getUniteOrg().getId(), pageable)
-                        .map(conventionMapper::toDto);
-                }
-                // DIRECTION: fall through to see all
-                return (Page<ConventionDTO>) null;
-            })
-            .orElse(null);
-
-        if (page == null) {
-            page = conventionQueryService.findByCriteria(criteria, pageable);
-        }
+        Specification<ConventionEntity> scopeSpecification = buildUnitScopeSpecification();
+        Page<ConventionDTO> page = conventionQueryService.findByCriteria(criteria, scopeSpecification, pageable);
 
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
         return ResponseEntity.ok().headers(headers).body(page.getContent());
@@ -208,7 +185,42 @@ public class ConventionResource {
     @GetMapping("/count")
     public ResponseEntity<Long> countConventions(ConventionCriteria criteria) {
         LOG.debug("REST request to count Conventions by criteria: {}", criteria);
-        return ResponseEntity.ok().body(conventionQueryService.countByCriteria(criteria));
+        Specification<ConventionEntity> scopeSpecification = buildUnitScopeSpecification();
+        return ResponseEntity.ok().body(conventionQueryService.countByCriteria(criteria, scopeSpecification));
+    }
+
+    /**
+     * Builds a {@link Specification} restricting conventions to those visible to the current user's
+     * organizational unit: a SERVICE only sees conventions it created itself, a DEPARTEMENT sees
+     * conventions created by its subordinate SERVICE units, and DIRECTION (or any user with no unit) sees
+     * everything, in which case {@code null} is returned.
+     */
+    private Specification<ConventionEntity> buildUnitScopeSpecification() {
+        return SecurityUtils.getCurrentUserLogin()
+            .flatMap(userRepository::findOneByLogin)
+            .filter(u -> u.getUniteOrg() != null)
+            .<Specification<ConventionEntity>>map(u -> {
+                NiveauHierarchique niveau = u.getUniteOrg().getNiveau();
+                Long uniteId = u.getUniteOrg().getId();
+                if (niveau == NiveauHierarchique.SERVICE) {
+                    // SERVICE: only sees conventions it created
+                    return (root, query, cb) ->
+                        cb.equal(root.get(ConventionEntity_.createdByUnite).get(UniteOrganisationnelleEntity_.id), uniteId);
+                } else if (niveau == NiveauHierarchique.DEPARTEMENT) {
+                    // DEPARTEMENT: sees conventions created by its subordinate SERVICE units
+                    return (root, query, cb) ->
+                        cb.equal(
+                            root
+                                .get(ConventionEntity_.createdByUnite)
+                                .get(UniteOrganisationnelleEntity_.parent)
+                                .get(UniteOrganisationnelleEntity_.id),
+                            uniteId
+                        );
+                }
+                // DIRECTION: no extra scoping
+                return null;
+            })
+            .orElse(null);
     }
 
     /**

@@ -1,0 +1,32 @@
+{
+  "settings": {
+    "title": "الملف الشخصي للمستخدم [<strong>{{username}}</strong>]",
+    "form": {
+      "firstname": "الاسم",
+      "firstname.placeholder": "اسمك",
+      "lastname": "اللقب",
+      "lastname.placeholder": "لقبك",
+      "language": "اللغة",
+      "button": "حفظ"
+    },
+    "messages": {
+      "error": {
+        "fail": "<strong>حدث خطأ!</strong> لم يتم حفظ الملف الشخصي.",
+        "emailexists": "<strong>البريد الإلكتروني مستخدم مسبقًا!</strong>"
+      },
+      "success": "<strong>تم حفظ الملف الشخصي!</strong>",
+      "validate": {
+        "firstname": {
+          "required": "الاسم مطلوب.",
+          "minlength": "يجب أن يحتوي الاسم على حرف واحد على الأقل.",
+          "maxlength": "يجب ألا يتجاوز الاسم 50 حرفًا."
+        },
+        "lastname": {
+          "required": "اللقب مطلوب.",
+          "minlength": "يجب أن يحتوي اللقب على حرف واحد على الأقل.",
+          "maxlength": "يجب ألا يتجاوز اللقب 50 حرفًا."
+        }
+      }
+    }
+  }
+}

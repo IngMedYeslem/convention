@@ -1,0 +1,42 @@
+{
+  "journal": {
+    "titre": "سجل التدقيق",
+    "description": "كل العمليات الحساسة: من فعل ماذا، ومتى، وعلى أي عنصر. للقراءة فقط؛ لا يمكن تعديل أي سطر ولا حذفه.",
+    "objet": "العنصر",
+    "tous": "الكل",
+    "utilisateur": "المستخدم",
+    "date": "التاريخ",
+    "reference": "المرجع",
+    "action": "العملية",
+    "details": "التفاصيل",
+    "vide": "لا توجد عمليات مسجلة.",
+    "objets": {
+      "FACTURE": "فاتورة",
+      "PAIEMENT": "دفعة",
+      "PARTENAIRE": "شريك",
+      "AVENANT": "ملحق",
+      "PARAMETRES_AGENCE": "بيانات الوكالة",
+      "UTILISATEUR": "مستخدم",
+      "CONNEXION": "دخول"
+    },
+    "actions": {
+      "GENERATION": "توليد",
+      "CREATION_MANUELLE": "إدخال يدوي",
+      "CREATION": "إنشاء",
+      "MODIFICATION": "تعديل",
+      "EMISSION": "إصدار",
+      "ANNULATION": "إلغاء",
+      "SUPPRESSION": "حذف",
+      "SUPPRESSION_BROUILLON": "حذف مسودة",
+      "SIGNATURE": "توقيع",
+      "REINITIALISATION_MDP": "إعادة تعيين كلمة المرور",
+      "CHANGEMENT_MDP": "تغيير كلمة المرور",
+      "VERROUILLAGE": "قفل الحساب"
+    }
+  },
+  "motdepasse": {
+    "provisoire": "كلمة مروركم مؤقتة: اختاروا كلمة جديدة للمتابعة.",
+    "politique": "10 أحرف على الأقل، منها حرف ورقم على الأقل؛ دون اسم المستخدم؛ ومختلفة عن الحالية.",
+    "verrouille": "محاولات فاشلة كثيرة: هذا الحساب مقفل لمدة {{ minutes }} دقيقة."
+  }
+}

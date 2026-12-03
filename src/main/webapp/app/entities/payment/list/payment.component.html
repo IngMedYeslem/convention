@@ -4,18 +4,18 @@
     <div>
       <h4 class="mb-0 fw-bold">
         <fa-icon icon="money-bill-wave" class="me-2 text-primary"></fa-icon>
-        Paiements
+        {{ 'ui.paiements' | translate }}
       </h4>
-      <small class="text-muted">Historique des règlements effectués</small>
+      <small class="text-muted">{{ 'ui.historiqueDesReglementsEffectues' | translate }}</small>
     </div>
     <div class="d-flex gap-2">
       <button class="btn btn-outline-secondary btn-sm" (click)="loadPayments()">
         <fa-icon icon="sync"></fa-icon>
-        Actualiser
+        {{ 'ui.actualiser' | translate }}
       </button>
-      <button type="button" class="btn btn-primary btn-sm" (click)="createPayment()">
+      <button type="button" class="btn btn-primary btn-sm" (click)="createPayment()" [hidden]="!compte.estAgent()">
         <fa-icon icon="plus" class="me-1"></fa-icon>
-        Nouveau paiement
+        {{ 'ui.nouveauPaiement' | translate }}
       </button>
     </div>
   </div>
@@ -23,9 +23,9 @@
   @if (payments.length === 0) {
     <div class="entity-empty text-center py-5">
       <fa-icon icon="money-bill-wave" class="text-muted fa-3x mb-3 d-block"></fa-icon>
-      <p class="text-muted mb-0">Aucun paiement enregistré.</p>
-      <button type="button" class="btn btn-primary btn-sm mt-3" (click)="createPayment()">
-        <fa-icon icon="plus" class="me-1"></fa-icon> Enregistrer le premier
+      <p class="text-muted mb-0">{{ 'ui.aucunPaiementEnregistre2' | translate }}</p>
+      <button type="button" class="btn btn-primary btn-sm mt-3" (click)="createPayment()" [hidden]="!compte.estAgent()">
+        <fa-icon icon="plus" class="me-1"></fa-icon> {{ 'ui.enregistrerLePremier' | translate }}
       </button>
     </div>
   } @else {
@@ -33,13 +33,13 @@
       <table class="table table-sm table-hover align-middle mb-0">
         <thead class="table-dark">
           <tr>
-            <th scope="col" class="ps-3">N° Paiement</th>
-            <th scope="col">Date</th>
-            <th scope="col">Facture</th>
-            <th scope="col" class="text-end">Montant (MRU)</th>
-            <th scope="col" class="text-center">Mode</th>
-            <th scope="col">Référence</th>
-            <th scope="col" class="text-end pe-3">Actions</th>
+            <th scope="col" class="ps-3">{{ 'ui.nPaiement' | translate }}</th>
+            <th scope="col">{{ 'ui.date' | translate }}</th>
+            <th scope="col">{{ 'ui.facture' | translate }}</th>
+            <th scope="col" class="text-end">{{ 'ui.montantMru' | translate }}</th>
+            <th scope="col" class="text-center">{{ 'ui.mode' | translate }}</th>
+            <th scope="col">{{ 'ui.reference' | translate }}</th>
+            <th scope="col" class="text-end pe-3">{{ 'ui.actions' | translate }}</th>
           </tr>
         </thead>
         <tbody>
@@ -59,7 +59,9 @@
               </td>
               <td>
                 @if (payment.facture) {
-                  <span class="badge bg-primary">F-{{ payment.facture.numFacture ?? payment.facture.id }}</span>
+                  <span class="badge bg-primary" dir="ltr">{{
+                    payment.facture.ancienneRef || 'F-' + (payment.facture.numFacture ?? payment.facture.id)
+                  }}</span>
                 } @else {
                   <span class="text-muted">—</span>
                 }
@@ -74,16 +76,16 @@
               <td class="text-center">
                 @switch (payment.modePaiement) {
                   @case ('VIREMENT') {
-                    <span class="badge bg-success">Virement</span>
+                    <span class="badge bg-success">{{ 'ui.virement' | translate }}</span>
                   }
                   @case ('CARTE_BANCAIRE') {
-                    <span class="badge bg-info">Carte</span>
+                    <span class="badge bg-info">{{ 'ui.carte' | translate }}</span>
                   }
                   @case ('CHEQUE') {
-                    <span class="badge bg-warning text-dark">Chèque</span>
+                    <span class="badge bg-warning text-dark">{{ 'ui.cheque' | translate }}</span>
                   }
                   @case ('ESPECES') {
-                    <span class="badge bg-secondary">Espèces</span>
+                    <span class="badge bg-secondary">{{ 'ui.especes' | translate }}</span>
                   }
                   @default {
                     @if (payment.modePaiement) {
@@ -97,13 +99,25 @@
               <td class="small text-muted">{{ payment.reference || '—' }}</td>
               <td class="text-end pe-3">
                 <div class="btn-group btn-group-sm flex-nowrap">
-                  <button type="button" class="btn btn-outline-secondary" (click)="viewPayment(payment.id)" title="Voir">
+                  <button type="button" class="btn btn-outline-secondary" (click)="viewPayment(payment.id)" [title]="'ui.voir' | translate">
                     <fa-icon icon="eye"></fa-icon>
                   </button>
-                  <button type="button" class="btn btn-outline-primary" (click)="editPayment(payment.id)" title="Éditer">
+                  <button
+                    type="button"
+                    class="btn btn-outline-primary"
+                    (click)="editPayment(payment.id)"
+                    [title]="'ui.editer' | translate"
+                    [hidden]="!compte.estDirection()"
+                  >
                     <fa-icon icon="pencil-alt"></fa-icon>
                   </button>
-                  <button type="button" class="btn btn-outline-danger" (click)="deletePayment(payment.id)" title="Supprimer">
+                  <button
+                    type="button"
+                    class="btn btn-outline-danger"
+                    [hidden]="!compte.estDirection()"
+                    (click)="deletePayment(payment.id)"
+                    [title]="'ui.supprimer' | translate"
+                  >
                     <fa-icon icon="times"></fa-icon>
                   </button>
                 </div>

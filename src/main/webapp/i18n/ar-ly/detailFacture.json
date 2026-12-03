@@ -1,0 +1,32 @@
+{
+  "conventionApp": {
+    "detailFacture": {
+      "home": {
+        "title": "تفاصيل الفواتير",
+        "refreshListLabel": "تحديث القائمة",
+        "createLabel": "إنشاء بند فاتورة جديد",
+        "createOrEditLabel": "إنشاء أو تعديل بند فاتورة",
+        "notFound": "لا يوجد أي بند فاتورة"
+      },
+      "created": "تم إنشاء بند فاتورة جديد بالمعرف {{ param }}",
+      "updated": "تم تحديث بند فاتورة ذي المعرف {{ param }}",
+      "deleted": "تم حذف بند فاتورة ذي المعرف {{ param }}",
+      "delete": {
+        "question": "هل أنت متأكد من حذف بند فاتورة {{ id }}؟"
+      },
+      "detail": {
+        "title": "بند فاتورة"
+      },
+      "id": "المعرف",
+      "designation": "البيان",
+      "prixUnitaire": "سعر الوحدة",
+      "quantite": "الكمية",
+      "montantHT": "المبلغ دون ضريبة",
+      "tauxTVA": "نسبة الضريبة",
+      "montantTVA": "مبلغ الضريبة",
+      "montantTTC": "المبلغ شامل الضريبة",
+      "observations": "ملاحظات",
+      "facture": "الفاتورة"
+    }
+  }
+}

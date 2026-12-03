@@ -37,6 +37,21 @@ export class AccountService {
     return this.userIdentity.asReadonly();
   }
 
+  /** Utilisateur rattaché à une unité de niveau Direction (l'administrateur technique n'a pas ces droits métier). */
+  estDirection(): boolean {
+    return (this.userIdentity() as any)?.niveauHierarchique === 'DIRECTION';
+  }
+
+  /** Agent rattaché à une unité (et non compte technique administrateur). */
+  estAgent(): boolean {
+    return !!(this.userIdentity() as any)?.niveauHierarchique;
+  }
+
+  /** Utilisateur de niveau Service : seul à créer et modifier les conventions. */
+  estService(): boolean {
+    return (this.userIdentity() as any)?.niveauHierarchique === 'SERVICE';
+  }
+
   hasAnyAuthority(authorities: string[] | string): boolean {
     const userIdentity = this.userIdentity();
     if (!userIdentity) {

@@ -1,0 +1,235 @@
+<div [class.monitoring-page]="!embedded()">
+  @if (!embedded()) {
+    <div class="page-header">
+      <div>
+        <h4 class="page-title"><fa-icon icon="chart-line" class="text-primary me-2"></fa-icon>{{ 'monitoring.title' | translate }}</h4>
+        <p class="page-subtitle">{{ 'monitoring.subtitle' | translate }}</p>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <button class="btn btn-outline-secondary btn-sm" (click)="refresh()" [disabled]="loading()">
+          <fa-icon icon="sync" [animation]="loading() ? 'spin' : undefined" class="me-1"></fa-icon>{{ 'ui.actualiser' | translate }}
+        </button>
+        <button class="btn btn-primary btn-sm" (click)="genererTout()" [disabled]="busyKey() !== null">
+          <fa-icon icon="bolt" class="me-1"></fa-icon>{{ 'monitoring.genererConnues' | translate }}
+        </button>
+      </div>
+    </div>
+  }
+
+  @if (message(); as m) {
+    <div
+      class="alert py-2 d-flex align-items-center"
+      [class.alert-success]="m.type === 'success'"
+      [class.alert-danger]="m.type === 'danger'"
+    >
+      <span class="flex-grow-1">{{ m.text }}</span>
+      <button type="button" class="btn-close" (click)="message.set(null)"></button>
+    </div>
+  }
+
+  <div class="row g-3">
+    @if (!embedded()) {
+      <!-- Synthèse par client -->
+      <div class="col-lg-4 col-xl-3">
+        <div class="panel">
+          <div class="panel-title">{{ 'monitoring.parClient' | translate }}</div>
+          @if (clients().length === 0) {
+            <div class="text-muted small p-3">{{ 'monitoring.aucunClient' | translate }}</div>
+          }
+          <div class="client-list">
+            @for (c of clients(); track c.clientId) {
+              <button
+                type="button"
+                class="client-item"
+                [class.active]="c.clientId === selectedClientId()"
+                (click)="selectClient(c.clientId)"
+              >
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                  <div class="fw-semibold text-truncate">{{ c.nomClient }}</div>
+                  @if (c.nombreManquantes + c.nombreEcarts > 0) {
+                    <span class="badge rounded-pill bg-danger">{{ c.nombreManquantes + c.nombreEcarts }}</span>
+                  } @else {
+                    <fa-icon icon="check" class="text-success"></fa-icon>
+                  }
+                </div>
+                <div class="small text-muted">
+                  @if (c.categorie) {
+                    {{ 'monitoring.categorie.' + c.categorie | translate }} ·
+                  }
+                  {{ c.nombreConventions }} {{ 'monitoring.conventions' | translate }}
+                </div>
+                <div class="progress progress-thin mt-2">
+                  <div class="progress-bar" [class.bg-success]="taux(c) === 100" [style.width.%]="taux(c)"></div>
+                </div>
+                <div class="d-flex justify-content-between small mt-1">
+                  <span>{{ c.nombreCreees }}/{{ c.nombrePrevues }} {{ 'monitoring.emises' | translate }}</span>
+                  <span [class.text-danger]="c.ecart !== 0" [class.text-success]="c.ecart === 0" dir="ltr">
+                    {{ c.ecart | number: '1.0-2' }}
+                  </span>
+                </div>
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+    }
+
+    <div [class.col-lg-8]="!embedded()" [class.col-xl-9]="!embedded()" [class.col-12]="embedded()">
+      @if (!embedded() && selectedClient(); as sc) {
+        <h5 class="fw-bold mb-3">{{ sc.nomClient }}</h5>
+      }
+
+      <!-- Indicateurs -->
+      <div class="row g-2 mb-3">
+        <div class="col-6 col-md">
+          <div class="kpi">
+            <div class="kpi-value">{{ compteurs().total }}</div>
+            <div class="kpi-label">{{ 'monitoring.attendues' | translate }}</div>
+          </div>
+        </div>
+        <div class="col-6 col-md">
+          <div class="kpi kpi-success">
+            <div class="kpi-value">{{ compteurs().ok }}</div>
+            <div class="kpi-label">{{ 'monitoring.statut.OK' | translate }}</div>
+          </div>
+        </div>
+        <div class="col-6 col-md">
+          <div class="kpi kpi-danger">
+            <div class="kpi-value">{{ compteurs().manquantes }}</div>
+            <div class="kpi-label">{{ 'monitoring.statut.MANQUANTE' | translate }}</div>
+          </div>
+        </div>
+        <div class="col-6 col-md">
+          <div class="kpi kpi-warning">
+            <div class="kpi-value">{{ compteurs().ecarts }}</div>
+            <div class="kpi-label">{{ 'monitoring.statut.ECART' | translate }}</div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="kpi">
+            <div class="d-flex justify-content-between small">
+              <span class="text-muted">{{ 'monitoring.montantAttendu' | translate }}</span>
+              <span class="fw-semibold" dir="ltr">{{ compteurs().montantPrevu | number: '1.2-2' }} MRU</span>
+            </div>
+            <div class="d-flex justify-content-between small">
+              <span class="text-muted">{{ 'monitoring.montantFacture' | translate }}</span>
+              <span class="fw-semibold" dir="ltr">{{ compteurs().montantFacture | number: '1.2-2' }} MRU</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtres -->
+      <div class="filter-pills mb-3">
+        @for (f of ['A_TRAITER', 'MANQUANTE', 'ECART', 'OK', 'TOUT']; track f) {
+          <button type="button" class="btn btn-sm" [class.active]="filtre() === f" (click)="filtre.set($any(f))">
+            {{ 'monitoring.filtre.' + f | translate }}
+          </button>
+        }
+      </div>
+
+      @if (loading()) {
+        <div class="text-center py-5">
+          <div class="spinner-border text-primary"></div>
+        </div>
+      } @else if (lignes().length === 0) {
+        <div class="entity-empty text-center">
+          <fa-icon icon="check" class="text-success fa-2x mb-2 d-block"></fa-icon>
+          <span class="text-muted">{{ 'monitoring.rienATraiter' | translate }}</span>
+        </div>
+      } @else {
+        <div class="table-responsive panel p-0">
+          <table class="table table-hover align-middle mb-0 small">
+            <thead>
+              <tr>
+                <th>{{ 'monitoring.col.convention' | translate }}</th>
+                <th>{{ 'monitoring.col.echeance' | translate }}</th>
+                <th>{{ 'monitoring.col.periode' | translate }}</th>
+                <th class="text-end">{{ 'monitoring.col.attendu' | translate }}</th>
+                <th class="text-end">{{ 'monitoring.col.facture' | translate }}</th>
+                <th class="text-end">{{ 'monitoring.col.ecart' | translate }}</th>
+                <th class="text-center">{{ 'monitoring.col.statut' | translate }}</th>
+                <th class="text-end"></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (p of lignes(); track key(p)) {
+                <tr>
+                  <td>
+                    <a [routerLink]="['/convention', p.conventionId, 'view']" class="fw-semibold">N° {{ p.numConvention }}</a>
+                  </td>
+                  <td>{{ 'monitoring.type.' + p.typeFacture | translate }}</td>
+                  <td dir="ltr" class="text-nowrap">
+                    @if (!p.datePrevue) {
+                      —
+                    } @else if (p.typeFacture.startsWith('ANNUEL')) {
+                      {{ p.datePrevue | date: 'yyyy' }}
+                    } @else if (p.typeFacture.startsWith('MENSUEL')) {
+                      {{ p.datePrevue | date: 'MM/yyyy' }}
+                    } @else {
+                      {{ p.datePrevue | date: 'dd/MM/yyyy' }}
+                    }
+                  </td>
+                  <td class="text-end text-nowrap" dir="ltr">
+                    @if (p.montantPrevu !== null) {
+                      {{ p.montantPrevu | number: '1.2-2' }}
+                      @if (p.unites !== null) {
+                        <div class="text-muted">{{ p.unites | number }} {{ 'monitoring.unites' | translate }}</div>
+                      }
+                    } @else {
+                      <span class="text-muted" [title]="'monitoring.selonUnites' | translate">{{
+                        'monitoring.selonUnites' | translate
+                      }}</span>
+                    }
+                  </td>
+                  <td class="text-end text-nowrap" dir="ltr">
+                    @if (p.montantReel !== null) {
+                      @if (p.factureReelleId) {
+                        <a [routerLink]="['/facture', p.factureReelleId, 'view']">{{ p.montantReel | number: '1.2-2' }}</a>
+                      }
+                      @if (p.nombreFactures > 1) {
+                        <span class="badge bg-warning text-dark ms-1">×{{ p.nombreFactures }}</span>
+                      }
+                    } @else {
+                      <span class="text-muted">—</span>
+                    }
+                  </td>
+                  <td class="text-end text-nowrap fw-semibold" dir="ltr" [class.text-danger]="p.ecart" [class.text-success]="p.ecart === 0">
+                    {{ p.ecart !== null ? (p.ecart | number: '1.2-2') : '—' }}
+                  </td>
+                  <td class="text-center">
+                    <span class="status-badge" [class]="'status-' + p.statut">{{ 'monitoring.statut.' + p.statut | translate }}</span>
+                  </td>
+                  <td class="text-end text-nowrap">
+                    @if (peutGenerer(p)) {
+                      <div class="d-inline-flex gap-1 align-items-center">
+                        @if (p.unitesRequises) {
+                          <input
+                            type="number"
+                            min="0"
+                            class="form-control form-control-sm units-input"
+                            [placeholder]="'monitoring.unites' | translate"
+                            [(ngModel)]="unitesSaisies[key(p)]"
+                          />
+                        }
+                        <button class="btn btn-sm btn-primary" (click)="generer(p)" [disabled]="busyKey() !== null">
+                          @if (busyKey() === key(p)) {
+                            <span class="spinner-border spinner-border-sm"></span>
+                          } @else {
+                            <fa-icon icon="plus"></fa-icon>
+                          }
+                          {{ 'monitoring.generer' | translate }}
+                        </button>
+                      </div>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="small text-muted mt-2 mb-0"><fa-icon icon="info-circle" class="me-1"></fa-icon>{{ 'monitoring.regles' | translate }}</p>
+      }
+    </div>
+  </div>
+</div>

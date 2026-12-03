@@ -22,7 +22,7 @@ type ClientFormGroupContent = {
   obsClient: FormControl<ClientFormRawValue['obsClient']>;
   dateCreation: FormControl<ClientFormRawValue['dateCreation']>;
   actif: FormControl<ClientFormRawValue['actif']>;
-  typeInstitution: FormControl<ClientFormRawValue['typeInstitution']>;
+  categorieClient: FormControl<ClientFormRawValue['categorieClient']>;
   nif: FormControl<ClientFormRawValue['nif']>;
   rc: FormControl<ClientFormRawValue['rc']>;
   nomRepresentant: FormControl<ClientFormRawValue['nomRepresentant']>;
@@ -50,7 +50,7 @@ export class ClientFormService {
       obsClient: new FormControl(clientRawValue.obsClient),
       dateCreation: new FormControl(clientRawValue.dateCreation),
       actif: new FormControl(clientRawValue.actif, { validators: [Validators.required] }),
-      typeInstitution: new FormControl(clientRawValue.typeInstitution),
+      categorieClient: new FormControl(clientRawValue.categorieClient, { validators: [Validators.required] }),
       nif: new FormControl(clientRawValue.nif, { validators: [Validators.maxLength(50)] }),
       rc: new FormControl(clientRawValue.rc, { validators: [Validators.maxLength(50)] }),
       nomRepresentant: new FormControl(clientRawValue.nomRepresentant, { validators: [Validators.maxLength(150)] }),

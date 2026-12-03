@@ -1,0 +1,9 @@
+export enum MotifFactureManuelle {
+  FACTURE_ANTERIEURE = 'FACTURE_ANTERIEURE',
+
+  PRESTATION_HORS_TARIF = 'PRESTATION_HORS_TARIF',
+
+  AVOIR = 'AVOIR',
+
+  AUTRE = 'AUTRE',
+}

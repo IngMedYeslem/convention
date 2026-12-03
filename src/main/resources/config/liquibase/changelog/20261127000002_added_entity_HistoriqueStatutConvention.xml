@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Historique des changements de statut des conventions (qui, quand, de quoi vers quoi). -->
+    <changeSet id="20261127000002-1" author="convention">
+        <createTable tableName="historique_statut_convention">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="convention_id" type="bigint"><constraints nullable="false"/></column>
+            <column name="action" type="varchar(30)"><constraints nullable="false"/></column>
+            <column name="ancien_statut" type="varchar(20)"/>
+            <column name="nouveau_statut" type="varchar(20)"><constraints nullable="false"/></column>
+            <column name="utilisateur" type="varchar(100)"><constraints nullable="false"/></column>
+            <column name="niveau" type="varchar(20)"/>
+            <column name="date_action" type="${datetimeType}"><constraints nullable="false"/></column>
+            <column name="commentaire" type="varchar(1000)"/>
+        </createTable>
+        <createIndex tableName="historique_statut_convention" indexName="idx_hist_statut_convention">
+            <column name="convention_id"/>
+        </createIndex>
+    </changeSet>
+</databaseChangeLog>

@@ -52,6 +52,12 @@ const routes: Routes = [
     title: 'Imprimer la facture',
   },
   {
+    path: 'facture-globale/:id/imprimer',
+    data: { globale: true },
+    loadComponent: () => import('./entities/facture/print/facture-imprimer.component').then(m => m.FactureImprimerComponent),
+    title: 'Imprimer la facture',
+  },
+  {
     path: 'facture/:id/lettre-paiement',
     loadComponent: () => import('./entities/facture/print/facture-lettre-paiement.component').then(m => m.FactureLettreComponent),
     title: 'Lettre de paiement',

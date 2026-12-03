@@ -4,7 +4,6 @@ import com.convention.config.Constants;
 import com.convention.domain.UniteOrganisationnelleEntity;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -52,11 +51,6 @@ public class UserEntity extends AbstractAuditingEntity<Long> implements Serializ
     @Column(name = "last_name", length = 50)
     private String lastName;
 
-    @Email
-    @Size(min = 5, max = 254)
-    @Column(length = 254, unique = true)
-    private String email;
-
     @NotNull
     @Column(nullable = false)
     private boolean activated = false;
@@ -85,6 +79,18 @@ public class UserEntity extends AbstractAuditingEntity<Long> implements Serializ
     @ManyToOne
     @JoinColumn(name = "unite_org_id")
     private UniteOrganisationnelleEntity uniteOrg;
+
+    /** Mot de passe provisoire (création du compte ou réinitialisation) : à changer à la prochaine connexion. */
+    @Column(name = "doit_changer_mdp", nullable = false)
+    private boolean doitChangerMotDePasse = false;
+
+    public boolean isDoitChangerMotDePasse() {
+        return doitChangerMotDePasse;
+    }
+
+    public void setDoitChangerMotDePasse(boolean doitChangerMotDePasse) {
+        this.doitChangerMotDePasse = doitChangerMotDePasse;
+    }
 
     @JsonIgnore
     @ManyToMany
@@ -136,14 +142,6 @@ public class UserEntity extends AbstractAuditingEntity<Long> implements Serializ
 
     public void setLastName(String lastName) {
         this.lastName = lastName;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
     }
 
     public String getImageUrl() {
@@ -234,7 +232,6 @@ public class UserEntity extends AbstractAuditingEntity<Long> implements Serializ
             "login='" + login + '\'' +
             ", firstName='" + firstName + '\'' +
             ", lastName='" + lastName + '\'' +
-            ", email='" + email + '\'' +
             ", imageUrl='" + imageUrl + '\'' +
             ", activated='" + activated + '\'' +
             ", langKey='" + langKey + '\'' +

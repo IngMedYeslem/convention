@@ -1,0 +1,19 @@
+{
+  "home": {
+    "title": "مرحبًا بكم",
+    "subtitle": "نظام تسيير الاتفاقيات والفوترة",
+    "logged": {
+      "message": "أنت متصل باسم \"{{username}}\"."
+    },
+    "question": "",
+    "link": {
+      "homepage": "",
+      "stackoverflow": "",
+      "bugtracker": "",
+      "chat": "",
+      "follow": ""
+    },
+    "like": "",
+    "github": ""
+  }
+}

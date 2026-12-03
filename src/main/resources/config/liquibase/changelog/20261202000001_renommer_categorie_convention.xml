@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!--
+        CategorieConvention : les codes désignaient la nature du client (OPERATEUR_TELECOM, BANQUE, MINISTERE)
+        alors qu'ils fixent le MODE DE FACTURATION (des organismes non ministériels sont facturés « comme un ministère »).
+        Nouveaux codes :
+          OPERATEUR_TELECOM -> MENSUEL_CONSOMMATION  (mensuel, unités consommées × prix dégressif)
+          BANQUE            -> MONTANT_FIXE_MENSUEL  (forfait mensuel fixe)
+          MINISTERE         -> ANNUEL                (annuel : MONTANT_FIXE_ANNUEL ou BASE_UNITES_ANNUELLES)
+        La nature réelle du client reste dans client.type_institution (non modifié).
+    -->
+    <changeSet id="20261202000001-1" author="convention">
+        <update tableName="client">
+            <column name="categorie_client" value="MENSUEL_CONSOMMATION"/>
+            <where>categorie_client = 'OPERATEUR_TELECOM'</where>
+        </update>
+        <update tableName="client">
+            <column name="categorie_client" value="MONTANT_FIXE_MENSUEL"/>
+            <where>categorie_client = 'BANQUE'</where>
+        </update>
+        <update tableName="client">
+            <column name="categorie_client" value="ANNUEL"/>
+            <where>categorie_client = 'MINISTERE'</where>
+        </update>
+
+        <update tableName="convention">
+            <column name="categorie_convention" value="MENSUEL_CONSOMMATION"/>
+            <where>categorie_convention = 'OPERATEUR_TELECOM'</where>
+        </update>
+        <update tableName="convention">
+            <column name="categorie_convention" value="MONTANT_FIXE_MENSUEL"/>
+            <where>categorie_convention = 'BANQUE'</where>
+        </update>
+        <update tableName="convention">
+            <column name="categorie_convention" value="ANNUEL"/>
+            <where>categorie_convention = 'MINISTERE'</where>
+        </update>
+    </changeSet>
+</databaseChangeLog>

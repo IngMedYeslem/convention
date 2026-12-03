@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import { Component, OnInit, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -17,6 +18,8 @@ export class UniteOrganisationnelleComponent implements OnInit {
   private service = inject(UniteOrganisationnelleService);
   private modalService = inject(NgbModal);
 
+  private readonly translateSvc = inject(TranslateService);
+
   ngOnInit(): void {
     this.load();
   }
@@ -35,21 +38,8 @@ export class UniteOrganisationnelleComponent implements OnInit {
   }
 
   delete(unite: IUniteOrganisationnelle): void {
-    if (confirm(`Supprimer l'unité « ${unite.nom} » ?`)) {
+    if (confirm(this.translateSvc.instant('messages.confirmSupprUnite', { nom: unite.nom }) as string)) {
       this.service.delete(unite.id).subscribe(() => this.load());
-    }
-  }
-
-  niveauLabel(niveau: string | null | undefined): string {
-    switch (niveau) {
-      case 'SERVICE':
-        return 'مصلحة (Service)';
-      case 'DEPARTEMENT':
-        return 'قطاع (Département)';
-      case 'DIRECTION':
-        return 'إدارة (Administration)';
-      default:
-        return niveau ?? '—';
     }
   }
 }

@@ -2,10 +2,10 @@
   "conventionApp": {
     "TypeFacture": {
       "null": "",
-      "NORMALE": "NORMALE",
-      "AVOIR": "AVOIR",
-      "ACOMPTE": "ACOMPTE",
-      "SOLDE": "SOLDE"
+      "NORMALE": "Normale",
+      "AVOIR": "Avoir",
+      "ACOMPTE": "Acompte (signature)",
+      "SOLDE": "Solde (livraison)"
     }
   }
 }

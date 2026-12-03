@@ -2,11 +2,14 @@
   "conventionApp": {
     "StatutConvention": {
       "null": "",
-      "BROUILLON": "BROUILLON",
-      "ACTIVE": "ACTIVE",
-      "SUSPENDUE": "SUSPENDUE",
-      "TERMINEE": "TERMINEE",
-      "ANNULEE": "ANNULEE"
+      "BROUILLON": "Brouillon",
+      "SOUMIS": "Soumise",
+      "APPROUVE_DEPT": "Approuvée (département)",
+      "ACTIVE": "Active",
+      "SUSPENDUE": "Suspendue",
+      "TERMINEE": "Terminée",
+      "ANNULEE": "Annulée",
+      "REJETE": "Rejetée"
     }
   }
 }

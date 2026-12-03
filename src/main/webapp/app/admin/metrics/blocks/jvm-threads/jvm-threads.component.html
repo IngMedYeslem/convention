@@ -48,8 +48,8 @@
   <span>{{ (threadStats().threadDumpBlocked * 100) / threadStats().threadDumpAll | number: '1.0-0' }}%</span>
 </ngb-progressbar>
 
-<div>Total: {{ threadStats().threadDumpAll }}</div>
+<div>{{ 'ui.total' | translate }}: {{ threadStats().threadDumpAll }}</div>
 
 <button class="hand btn btn-primary btn-sm" (click)="open()" data-toggle="modal" data-target="#threadDump">
-  <span>Expand</span>
+  <span>{{ 'ui.expand' | translate }}</span>
 </button>

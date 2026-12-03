@@ -1,0 +1,151 @@
+{
+  "global": {
+    "title": "الاتفاقيات",
+    "browsehappy": "أنت تستخدم متصفحًا <strong>قديمًا</strong>. يرجى <a href=\"http://browsehappy.com/?locale=ar\">تحديث متصفحك</a> لتجربة أفضل.",
+    "menu": {
+      "home": "الرئيسية",
+      "jhipster-needle-menu-add-element": "JHipster will add additional menu entries here (do not translate!)",
+      "entities": {
+        "adminAuthority": "الصلاحية",
+        "main": "البيانات",
+        "jhipster-needle-menu-add-entry": "JHipster will add additional entities here (do not translate!)",
+        "client": "الزبائن",
+        "convention": "الاتفاقيات",
+        "detailConvention": "تفاصيل الاتفاقيات",
+        "facture": "الفواتير",
+        "detailFacture": "تفاصيل الفواتير"
+      },
+      "account": {
+        "main": "الحساب",
+        "settings": "الملف الشخصي",
+        "password": "كلمة المرور",
+        "sessions": "الجلسات",
+        "login": "تسجيل الدخول",
+        "logout": "تسجيل الخروج",
+        "register": "إنشاء حساب"
+      },
+      "admin": {
+        "main": "الإدارة",
+        "userManagement": "إدارة المستخدمين",
+        "tracker": "تتبع المستخدمين",
+        "metrics": "المقاييس",
+        "health": "التشخيص",
+        "configuration": "الإعدادات",
+        "logs": "السجلات",
+        "apidocs": "واجهة API",
+        "database": "قاعدة البيانات",
+        "jhipster-needle-menu-add-admin-element": "JHipster will add additional menu entries here (do not translate!)"
+      },
+      "language": "اللغة"
+    },
+    "form": {
+      "username.label": "اسم المستخدم",
+      "username.placeholder": "اسم المستخدم الخاص بك",
+      "currentpassword.label": "كلمة المرور الحالية",
+      "currentpassword.placeholder": "كلمة المرور الحالية",
+      "newpassword.label": "كلمة المرور الجديدة",
+      "newpassword.placeholder": "كلمة المرور الجديدة",
+      "confirmpassword.label": "تأكيد كلمة المرور الجديدة",
+      "confirmpassword.placeholder": "تأكيد كلمة المرور الجديدة",
+      "email.label": "البريد الإلكتروني",
+      "email.placeholder": "بريدك الإلكتروني"
+    },
+    "messages": {
+      "info": {
+        "authenticated": {
+          "link": "تسجيل الدخول"
+        },
+        "register": {
+          "noaccount": "ليس لديك حساب بعد؟",
+          "link": "إنشاء حساب"
+        }
+      },
+      "error": {
+        "dontmatch": "كلمة المرور الجديدة وتأكيدها غير متطابقين!"
+      },
+      "validate": {
+        "newpassword": {
+          "required": "كلمة المرور مطلوبة.",
+          "minlength": "يجب أن تحتوي كلمة المرور على 4 أحرف على الأقل.",
+          "maxlength": "يجب ألا تتجاوز كلمة المرور 50 حرفًا.",
+          "strength": "قوة كلمة المرور:"
+        },
+        "confirmpassword": {
+          "required": "تأكيد كلمة المرور مطلوب.",
+          "minlength": "يجب أن يحتوي التأكيد على 4 أحرف على الأقل.",
+          "maxlength": "يجب ألا يتجاوز التأكيد 50 حرفًا."
+        },
+        "email": {
+          "required": "البريد الإلكتروني مطلوب.",
+          "minlength": "يجب أن يحتوي البريد على 5 أحرف على الأقل.",
+          "maxlength": "يجب ألا يتجاوز البريد 50 حرفًا.",
+          "invalid": "البريد الإلكتروني غير صالح."
+        }
+      }
+    },
+    "field": {
+      "id": "المعرف"
+    },
+    "ribbon": {
+      "dev": "تطوير"
+    },
+    "item-count": "عرض {{first}} - {{second}} من أصل {{total}} عنصر."
+  },
+  "entity": {
+    "action": {
+      "addblob": "إضافة ملف",
+      "addimage": "إضافة صورة",
+      "back": "رجوع",
+      "cancel": "إلغاء",
+      "edit": "تعديل",
+      "delete": "حذف",
+      "open": "فتح",
+      "save": "حفظ",
+      "view": "عرض",
+      "show": "عرض {{otherEntity}}"
+    },
+    "detail": {
+      "field": "الحقل",
+      "value": "القيمة"
+    },
+    "delete": {
+      "title": "تأكيد الحذف"
+    },
+    "validation": {
+      "required": "هذا الحقل إلزامي.",
+      "minlength": "يجب أن يحتوي هذا الحقل على {{min}} أحرف على الأقل.",
+      "maxlength": "يجب ألا يتجاوز هذا الحقل {{max}} حرفًا.",
+      "min": "يجب أن تكون القيمة أكبر من {{min}}.",
+      "max": "يجب أن تكون القيمة أصغر من {{max}}.",
+      "minbytes": "يجب أن يتجاوز الحجم {{min}} بايت.",
+      "maxbytes": "يجب ألا يتجاوز الحجم {{max}} بايت.",
+      "pattern": "يجب أن يطابق هذا الحقل النمط {{pattern}}.",
+      "number": "يجب أن يكون هذا الحقل رقمًا.",
+      "datetimelocal": "يجب أن يكون هذا الحقل تاريخًا ووقتًا.",
+      "patternLogin": "يمكن أن يحتوي هذا الحقل على أحرف وأرقام فقط."
+    },
+    "filters": {
+      "set": "المرشحات المطبقة",
+      "clear": "إزالة المرشح",
+      "clearAll": "إزالة كل المرشحات"
+    }
+  },
+  "error": {
+    "internalServerError": "خطأ داخلي في الخادم",
+    "server.not.reachable": "تعذر الوصول إلى الخادم",
+    "url.not.found": "غير موجود",
+    "NotNull": "لا يمكن أن يكون الحقل {{fieldName}} فارغًا!",
+    "Size": "الحقل {{fieldName}} لا يحترم الحد الأدنى والأقصى!",
+    "userexists": "اسم المستخدم مستخدم مسبقًا!",
+    "emailexists": "البريد الإلكتروني مستخدم مسبقًا!",
+    "idexists": "لا يمكن أن يكون لكيان {{entityName}} جديد معرف!",
+    "idnull": "معرف غير صالح",
+    "idinvalid": "معرف غير صالح",
+    "idnotfound": "العنصر غير موجود",
+    "file": {
+      "could.not.extract": "تعذر استخراج الملف",
+      "not.image": "يجب أن يكون الملف صورة وليس من نوع \"{{ fileType }}\""
+    }
+  },
+  "footer": "الوكالة الوطنية لسجل السكان والوثائق المؤمنة"
+}

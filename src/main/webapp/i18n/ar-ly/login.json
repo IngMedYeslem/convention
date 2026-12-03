@@ -1,0 +1,19 @@
+{
+  "login": {
+    "title": "تسجيل الدخول",
+    "form": {
+      "password": "كلمة المرور",
+      "password.placeholder": "كلمة المرور الخاصة بك",
+      "rememberme": "تذكرني",
+      "button": "دخول"
+    },
+    "messages": {
+      "error": {
+        "authentication": "<strong>فشل تسجيل الدخول!</strong> يرجى التحقق من بيانات الدخول."
+      }
+    },
+    "password": {
+      "forgot": "هل نسيت كلمة المرور؟"
+    }
+  }
+}

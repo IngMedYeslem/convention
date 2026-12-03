@@ -22,7 +22,6 @@ describe('Navbar Component', () => {
   const account: Account = {
     activated: true,
     authorities: [],
-    email: '',
     firstName: 'John',
     langKey: '',
     lastName: 'Doe',

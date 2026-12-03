@@ -1,0 +1,42 @@
+{
+  "journal": {
+    "titre": "Journal d'audit",
+    "description": "Toutes les opérations sensibles : qui a fait quoi, quand et sur quel objet. Lecture seule ; aucune ligne ne peut être modifiée ni supprimée.",
+    "objet": "Objet",
+    "tous": "Tous",
+    "utilisateur": "Utilisateur",
+    "date": "Date",
+    "reference": "Référence",
+    "action": "Action",
+    "details": "Détails",
+    "vide": "Aucune opération enregistrée.",
+    "objets": {
+      "FACTURE": "Facture",
+      "PAIEMENT": "Paiement",
+      "PARTENAIRE": "Partenaire",
+      "AVENANT": "Avenant",
+      "PARAMETRES_AGENCE": "Données de l'Agence",
+      "UTILISATEUR": "Utilisateur",
+      "CONNEXION": "Connexion"
+    },
+    "actions": {
+      "GENERATION": "Génération",
+      "CREATION_MANUELLE": "Saisie manuelle",
+      "CREATION": "Création",
+      "MODIFICATION": "Modification",
+      "EMISSION": "Émission",
+      "ANNULATION": "Annulation",
+      "SUPPRESSION": "Suppression",
+      "SUPPRESSION_BROUILLON": "Suppression du brouillon",
+      "SIGNATURE": "Signature",
+      "REINITIALISATION_MDP": "Mot de passe réinitialisé",
+      "CHANGEMENT_MDP": "Mot de passe changé",
+      "VERROUILLAGE": "Compte verrouillé"
+    }
+  },
+  "motdepasse": {
+    "provisoire": "Votre mot de passe est provisoire : choisissez-en un nouveau pour continuer.",
+    "politique": "Au moins 10 caractères, dont au moins une lettre et un chiffre ; sans votre identifiant ; différent de l'actuel.",
+    "verrouille": "Trop d'essais infructueux : ce compte est verrouillé pendant {{ minutes }} min."
+  }
+}

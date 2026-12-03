@@ -1,0 +1,31 @@
+{
+  "userManagement": {
+    "home": {
+      "title": "المستخدمون",
+      "refreshListLabel": "تحديث القائمة",
+      "createLabel": "إنشاء مستخدم جديد",
+      "createOrEditLabel": "إنشاء أو تعديل مستخدم"
+    },
+    "created": "تم إنشاء المستخدم {{ param }}.",
+    "updated": "تم تحديث المستخدم {{ param }}.",
+    "deleted": "تم حذف المستخدم {{ param }}.",
+    "delete": {
+      "question": "هل أنت متأكد من حذف المستخدم {{ login }}؟"
+    },
+    "detail": {
+      "title": "المستخدم"
+    },
+    "login": "اسم الدخول",
+    "firstName": "الاسم",
+    "lastName": "اللقب",
+    "email": "البريد الإلكتروني",
+    "activated": "مفعّل",
+    "deactivated": "معطّل",
+    "profiles": "الصلاحيات",
+    "langKey": "اللغة",
+    "createdBy": "أنشئ بواسطة",
+    "createdDate": "تاريخ الإنشاء",
+    "lastModifiedBy": "عُدّل بواسطة",
+    "lastModifiedDate": "تاريخ التعديل"
+  }
+}

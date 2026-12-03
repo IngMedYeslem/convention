@@ -27,6 +27,23 @@
     <include file="config/liquibase/changelog/20260612000001_added_entity_UniteOrganisationnelle.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20260612000002_add_unite_org_to_user.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20260612000003_add_created_by_unite_to_convention.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260629000001_add_categorie_convention_fields.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260629000002_add_categorie_client.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260629000003_migrate_categorie_client_data.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260629000004_deactivate_default_user_account.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260629000005_drop_user_email.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261120000001_update_admin_password.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261124000001_added_entity_SuspensionConvention.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261126000001_added_tarifs_Avenant.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261126000002_added_entity_ParametreAgence.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261127000001_added_motif_Facture.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261127000002_added_entity_HistoriqueStatutConvention.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261127000003_added_entity_JournalAudit.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261127000004_securite_comptes.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261202000001_renommer_categorie_convention.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261202000002_added_base_annuelle_Convention.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261203000001_added_supplements_Convention.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261203000002_added_entity_FactureGlobale.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
     <include file="config/liquibase/changelog/20251118195132_added_entity_constraints_Convention.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20251118195133_added_entity_constraints_DetailConvention.xml" relativeToChangelogFile="false"/>

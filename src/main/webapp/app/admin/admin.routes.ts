@@ -8,6 +8,16 @@ const routes: Routes = [
     title: 'userManagement.home.title',
   },
   {
+    path: 'parametres-agence',
+    loadComponent: () => import('./parametres-agence.component'),
+    title: 'parametresAgence.titre',
+  },
+  {
+    path: 'journal-audit',
+    loadComponent: () => import('./journal-audit.component'),
+    title: 'journal.titre',
+  },
+  {
     path: 'docs',
     loadComponent: () => import('./docs/docs.component'),
     title: 'global.menu.admin.apidocs',

@@ -10,7 +10,7 @@
       @if (threadStateFilter === undefined) {
         <fa-icon icon="check"></fa-icon>
       }
-      All&nbsp;<span class="badge rounded-pill bg-default">{{ threadDumpAll }}</span>
+      {{ 'ui.all' | translate }}<span class="badge rounded-pill bg-default">{{ threadDumpAll }}</span>
     </button>
 
     <button
@@ -21,7 +21,7 @@
       @if (threadStateFilter === ThreadState.Runnable) {
         <fa-icon icon="check"></fa-icon>
       }
-      Runnable&nbsp;<span class="badge rounded-pill bg-default">{{ threadDumpRunnable }}</span>
+      {{ 'ui.runnable' | translate }}<span class="badge rounded-pill bg-default">{{ threadDumpRunnable }}</span>
     </button>
 
     <button
@@ -32,7 +32,7 @@
       @if (threadStateFilter === ThreadState.Waiting) {
         <fa-icon icon="check"></fa-icon>
       }
-      Waiting&nbsp;<span class="badge rounded-pill bg-default">{{ threadDumpWaiting }}</span>
+      {{ 'ui.waiting' | translate }}<span class="badge rounded-pill bg-default">{{ threadDumpWaiting }}</span>
     </button>
 
     <button
@@ -43,7 +43,7 @@
       @if (threadStateFilter === ThreadState.TimedWaiting) {
         <fa-icon icon="check"></fa-icon>
       }
-      Timed Waiting&nbsp;<span class="badge rounded-pill bg-default">{{ threadDumpTimedWaiting }}</span>
+      {{ 'ui.timedWaiting' | translate }}<span class="badge rounded-pill bg-default">{{ threadDumpTimedWaiting }}</span>
     </button>
 
     <button
@@ -54,7 +54,7 @@
       @if (threadStateFilter === ThreadState.Blocked) {
         <fa-icon icon="check"></fa-icon>
       }
-      Blocked&nbsp;<span class="badge rounded-pill bg-default">{{ threadDumpBlocked }}</span>
+      {{ 'ui.blocked' | translate }}<span class="badge rounded-pill bg-default">{{ threadDumpBlocked }}</span>
     </button>
   </div>
 
@@ -116,5 +116,5 @@
   }
 </div>
 <div class="modal-footer">
-  <button type="button" class="btn btn-secondary float-start" data-dismiss="modal" (click)="dismiss()">Done</button>
+  <button type="button" class="btn btn-secondary float-start" data-dismiss="modal" (click)="dismiss()">{{ 'ui.done' | translate }}</button>
 </div>
