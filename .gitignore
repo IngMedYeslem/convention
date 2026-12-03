@@ -152,3 +152,10 @@ Desktop.ini
 coverage/
 .nyc_output/
 /dist/
+
+######################
+# Fichiers locaux (sauvegardes de base, réglages éditeur, guides générés)
+######################
+backup-*.sql
+.vscode/
+/docs/
